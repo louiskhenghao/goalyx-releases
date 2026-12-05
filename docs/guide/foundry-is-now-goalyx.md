@@ -55,7 +55,7 @@ From 4.0.0, Goalyx installed as the app or the binary works only with an active 
 
 Until the key is entered, Goalyx starts no new work (no new goal, no Follow-up, no scheduled run, no Adjustment), and a goal that was at work when you updated waits. Everything you made stays readable.
 
-Enter your key under **Settings → Licence**. The same field is on the Setup page while this computer holds no licence. See [Licence](./settings.md#licence).
+Enter your key under **Settings → Licence**. The same field is on the Setup page while this computer holds no licence. See [Licence](./settings.md#licence). A member of a team enters, in the same field, the pairing code the team's page gives them, and needs no key of their own: see [Working as a team](./working-as-a-team.md#pairing-a-computer).
 
 ## If something went wrong
 

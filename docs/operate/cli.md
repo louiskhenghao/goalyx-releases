@@ -102,9 +102,17 @@ goalyx — drive the host Claude Code or Codex CLI to deliver on goals
   auth [status|login|logout] [--provider claude|codex|agy]
                                           Independent account; running server owns login/logout and protects active work
                                           An explicit GOALYX_URL must be reachable; it never falls back to local auth
-  licence [<key>] [--release] [--json]    the licence on this computer: its mode, when it ends, the computers it is used on and the
-                                          early features it allows; <key> enters a key or replaces the one held, --release
-                                          frees this computer's place on the key and forgets it here
+  licence [<key>|<code>] [--email <email>] [--release] [--json]
+                                          the licence on this computer: its mode, when it ends, the computers it is used on, how it
+                                          connects (subscription, API key) and the early features it allows; for a team's computer
+                                          also the team, your role in it, the seats taken (said to the team's owner) and how the
+                                          connection to the cloud stands.
+                                          <key> enters a key in place of what is held: a team key is entered once, by the team's
+                                          owner, with --email, and pairs this computer. <code> is a team member's pairing code.
+                                          --release frees this computer's place on the key and forgets it here; a team's computer
+                                          leaves its team
+  cloud connect <code>                    pair this computer with your team: the one-time pairing code the team's page gave you
+                                          (the same as licence <code>; the computer's goals stay)
   access [list|add <name>|revoke <id>] [--json]
                                           Who may use this Goalyx from elsewhere: each person a token; once anyone has one,
                                           every request needs one (GOALYX_TOKEN here, the sign-in page in a browser)

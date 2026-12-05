@@ -108,6 +108,10 @@ With Telegram notifications and **Answer from Telegram** on, a round arrives as 
 
 See [Answering from Telegram](../operate/notifications.md#answering-from-telegram). Discord works the same way when a bot is set up, except that **✍️ My own answer…** and **✍️ Add a note…** open a form instead of waiting for a reply: see [Answering from Discord](../operate/notifications.md#answering-from-discord).
 
+## From the cloud
+
+With a team licence, every member of the team can answer a round from the cloud's web app at app.goalyx.ai, on a phone too. The round looks as it does here: the options with the recommended one first, **something else…**, **Anything else?**, **Send answers**, **Accept all recommended** and **Enough — write the Brief**. While the computer is online, its own goal page opens there. While it is offline, the cloud shows the round as the computer last sent it: your answers wait and are sent once it is back, and the round says so until they are taken. A notification about a round opens on it. The goal records who answered. See [Working as a team](./working-as-a-team.md).
+
 ## Tips
 
 - Short answers are fine. "Yes, keep it" is a complete answer.

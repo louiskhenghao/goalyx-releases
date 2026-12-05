@@ -4,6 +4,8 @@
 
 Once you approve the Brief, Goalyx works on its own. It stops and asks you only in the situations on this page. Each one shows up in the **Inbox** (the tray icon next to **New goal**, with the number on it) and on the goal's page. If you set up notifications, you also get a Telegram or Discord message: the **Needs you** switch covers everything in the Inbox, and **Interview round**, **Brief ready**, **Goal finished**, **Delivery**, **Usage pause** and **New version** have their own switches. See [Settings → Notifications](./settings.md#notifications). On Telegram the message also carries the answers as buttons, and a reply to it answers in words: see [Answering from Telegram](../operate/notifications.md#answering-from-telegram). Discord carries the same buttons when a bot is set up: see [Answering from Discord](../operate/notifications.md#answering-from-discord).
 
+With a team licence, every member of the team also sees these items in the Inbox of the cloud's web app, from a browser or a phone, and answers them there; Web Push tells the computer's owner, and the members who follow the goal, on their phones; an answer given while the computer is offline is carried out once it is back. A command outside the workspace is the exception: only the computer's owner approves it from the cloud, with a passkey. See [Working as a team](./working-as-a-team.md).
+
 Each Inbox card carries the full report under **details**. The box scrolls; for a long report, **Open full** (the icon with two diagonal arrows) shows it in a larger window with **Copy**.
 
 Everything else you see while a goal runs is normal and needs nothing from you. The second half of this page explains those messages.
@@ -24,7 +26,7 @@ The item then carries the latest Suggestion under **AI diagnosis**, with a line 
 
 You can:
 
-- **Suggest a hint** — Goalyx reads the task, the failing checks and the last attempt, explains the cause in plain words and fills in a hint. You read it and press **Retry with hint**. It is told the hints the attempts already ran with; should it give one of them again, the card says so and fills in nothing.
+- **Suggest a hint** — Goalyx reads the task, the failing checks and the last attempt, explains the cause in plain words and fills in a hint. You read it and press **Retry with hint**. It is told the hints the attempts already ran with; should it give one of them again, the card says so and fills in nothing. It goes on if you leave the page, and the diagnosis appears on the card wherever the item is shown.
 - **Let AI handle it** — the same, but when the answer is "retry with this hint" it is applied straight away. A hint an attempt already ran with is never applied: the card shows it instead.
 
 The same item shows in the Inbox, on the goal overview and in the task drawer. A hint you are writing, the extra attempts and a running analysis carry over when you switch between them.
@@ -44,7 +46,7 @@ A card headed *Could not start* means the coding agent could not start a session
 
 **Inbox:** *Retries exhausted* with a **merge conflict** tag — lists the files and why each merge attempt failed.
 
-Two tasks edited the same code and Goalyx could not combine them automatically. Press **Resolve manually →** to see both sides of each file, take one side, edit the result or open it in your editor, then **Finish merge**. You can also *Retry with hint* ("keep both, the new field goes after the old one"), *Skip task (dependents continue)* or *Abort goal*.
+Two tasks edited the same code and Goalyx could not combine them automatically. Press **Resolve manually →** to see both sides of each file, take one side, edit the result or open it in your editor, then **Finish merge**. Finishing runs the goal's Must checks, which can take many minutes; it goes on if you leave the page, and the page shows how it ended when you come back. You can also *Retry with hint* ("keep both, the new field goes after the old one"), *Skip task (dependents continue)* or *Abort goal*.
 
 While another task's unfinished work holds the goal's folder (see [Task states](#task-states)), **Resolve manually** and **Finish merge** wait and say which task they wait for: a resolution landed then would end up in that task's commit. A resolution you started is kept as it is meanwhile; finish it once that task has landed, or is skipped or restarted.
 
@@ -91,7 +93,9 @@ A task's check whose command could not start goes back to the worker first. It c
 
 **Inbox:** *Wants to leave the workspace*.
 
-A session tried to push, create or merge a pull request, make a release, publish a package, deploy, change the git remote, or run cloud tools such as `terraform apply`, `kubectl apply`, `docker push` or `aws s3`. Goalyx blocked it. **Approve & run once** runs that one command for it; **Deny** keeps it blocked. It runs while the session that asked can still go on, waiting included (for your answer to its request, for a usage limit, for a pause to end, for its checks): once that session is over for good, its task was skipped, or its task has started a new attempt, the command is not run, Goalyx says so, and the item closes (*Closed: the session that asked had ended, so the command was not run*). Restarting the goal closes the items of the tasks it runs again or skips, as it closes their other items. (Pushing and opening pull requests are normally done by Goalyx itself at delivery, following the policy you chose — see [Getting the result](./getting-the-result.md).)
+A session tried to push, create or merge a pull request, make a release, publish a package, deploy, change the git remote, or run cloud tools such as `terraform apply`, `kubectl apply`, `docker push` or `aws s3`. Goalyx blocked it. **Approve & run once** runs that one command for it; **Deny** keeps it blocked. Your answer is kept at once and the command then runs on its own, for five minutes at most: the item says it is running, and what it printed goes to the goal's activity when it ends. It runs while the session that asked can still go on, waiting included (for your answer to its request, for a usage limit, for a pause to end, for its checks): once that session is over for good, its task was skipped, or its task has started a new attempt, the command is not run, Goalyx says so, and the item closes (*Closed: the session that asked had ended, so the command was not run*). Restarting the goal closes the items of the tasks it runs again or skips, as it closes their other items. (Pushing and opening pull requests are normally done by Goalyx itself at delivery, following the policy you chose — see [Getting the result](./getting-the-result.md).)
+
+The command runs on the computer, so it is approved by whoever sits at it, or by its owner. From a Telegram or Discord message it can only be denied. In a team's cloud, every member sees the item and may **Deny** it; only the computer's owner, the member who paired it, approves it, with **Read the command and approve**, which opens the computer's own Inbox through the cloud while the computer is online, and asks for the owner's passkey (see [Who may do what](./working-as-a-team.md#who-may-do-what)). The cloud never holds the command itself: it is read from the computer then.
 
 ### A tool was denied
 
@@ -145,7 +149,7 @@ The goal pauses for a look in three cases:
 Nothing else starts until you respond. On the goal page you find the preview (start, stop, open), the self-check's screenshots if it is on, and any files produced so far.
 
 - **Continue** if it looks right.
-- Or write what you saw and press **Turn into a plan**. Goalyx proposes what your note becomes — a *hint* for the remaining tasks, *fix tasks* for what is missing or wrong (the milestone then opens once more so you can check), or a *decision* every later task must follow. Change the kind if it guessed wrong, then **Confirm & continue**.
+- Or write what you saw and press **Turn into a plan**. Goalyx proposes what your note becomes — a *hint* for the remaining tasks, *fix tasks* for what is missing or wrong (the milestone then opens once more so you can check), or a *decision* every later task must follow. Change the kind if it guessed wrong, then **Confirm & continue**. Reading your note takes up to a few minutes and goes on if you leave the page; the plan waits on the card.
 
 A milestone pauses at most twice. The second time the card reads **Second look — task name**; anything you write then becomes a hint, and the goal does not pause there again. At the final walkthrough no task is left to take a hint, so what you write there always becomes fix tasks, the second time too.
 

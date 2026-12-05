@@ -1,4 +1,3 @@
-| **Template**（模版） | New goal 表单的起点：留着空白的描述，加上适合这类 goal 的设置。Goalyx 自带一套中英文模版；你自己的是你保存的文件。见 [模版](./templates.zh.md)。 |
 # Goalyx 是做什么的
 
 > [English](./README.md) · 中文
@@ -19,7 +18,7 @@ Goalyx 读你的项目，问你只有你能决定的事，然后写一份叫 **B
 2. **Goalyx 来问。** 它先读项目。如果有只有你能决定的事，它会分几轮简短地问你，每个问题都带一个推荐答案。小而清楚的 goal 会跳过这一步。见 [回答访谈](./answering-the-interview.zh.md)。
 3. **你批准 Brief。** Brief 写明 Goalyx 理解了什么、要做什么、怎么检查结果、预计用时（Claude 还显示费用估算）。改掉你想改的，然后批准。见 [批准 Brief](./approving-the-brief.zh.md)。
 4. **它开始干活。** Goalyx 把 goal 拆成多个任务去跑；互不依赖的任务会同时跑。每个任务都要先经过检查和审查，才会并入其余的工作。见 [运行期间](./while-it-runs.zh.md)。
-5. **里程碑展示每个功能。** Brief 会给每个看得见、可以试的功能设一个里程碑。功能完成时，Goalyx 用任务写好的脚本把它录下来（截图、视频、API 的返回）。所有任务都完成后，最终走查会把每个脚本再跑一遍，然后 goal 暂停让你看。你按 **Continue**，或者说要改什么。
+5. **里程碑展示每个功能。** Brief 会给每个看得见、可以试的功能设一个里程碑。功能完成时，Goalyx 用任务写好的脚本把它录下来（截图、视频、API 的返回）。所有任务都完成后，最终走查会把每个脚本再跑一遍，然后 goal 暂停让你看。你按 **继续**（Continue），或者说要改什么。
 6. **最终审查。** 所有任务都做完后，审查员对照你批准的验收检查，检查整体结果。能修的它自己修。它仍然发现的失败，在到你面前之前，会由另一个会话读代码再复核一遍，试着推翻它。
 7. **你拿到结果。** 做好的东西在你项目里的一个单独分支上，也在一个你随时能打开的文件夹里。如果你选了，Goalyx 还会推送代码或开一个 pull request。见 [拿到结果](./getting-the-result.zh.md)。
 
@@ -39,7 +38,9 @@ Goalyx 读你的项目，问你只有你能决定的事，然后写一份叫 **B
 | **Learnings** | Goalyx 从一个项目文件夹里结束了的 goal 学到的东西，加上你自己添加的。这个文件夹之后的每个 goal 都会拿到，连同你在 **Yours, everywhere** 下为所有文件夹写的东西。见 [Learnings](./learnings.zh.md)。 |
 | **Memory**（记忆） | Learnings 的长篇版：一台 Hindsight 服务器——Goalyx 替你运行的，或者你自己运行的——记下一个文件夹里的 goal 做过、决定过、被驳回过、写过的一切，并在 goal 的每个阶段开始前先回答一句。可选，在 Learnings 页面最上方设置；你自己在该仓库里的会话共用同一个 bank。见 [Memory](./memory.zh.md)。 |
 | **Schedule** | 存下来并加了时间的 New goal 表单：每天、每周或每月，Goalyx 用它生成一个 goal 并自己跑完。见 [Schedules](./schedules.zh.md)。 |
+| **Template**（模版） | New goal 表单的起点：留着空白的描述，加上适合这类 goal 的设置。Goalyx 自带一套中英文模版；你自己的是你保存的文件。见 [模版](./templates.zh.md)。 |
 | **Progress folder**（进度文件夹） | 实际干活的文件夹，就在你的项目旁边：`<project>-goalyx/<goal>/`，或者在 Settings 里设的文件夹下面。它以 goal 的标题（到第一个标点为止，最多 40 个字符）加上 goal id 的最后 6 个字符命名。你随时都能打开。 |
+| **Team**（团队） | 有了团队许可证，在云端的网页应用里看到并替彼此回答 goal 的那些人；每个 goal 仍在创建它的电脑上运行。见 [团队协作](./working-as-a-team.zh.md)。 |
 | **Model preset**（模型预设） | 哪个模型负责规划、任务和审查。两种编码智能体各有独立的 Max、Production、Balanced 和 Economy 预设；Codex 还保存各角色的推理强度。 |
 
 ## 本指南的各页
@@ -57,14 +58,15 @@ Goalyx 读你的项目，问你只有你能决定的事，然后写一份叫 **B
 11. [HyperFrames 影片](./hyperframes.zh.md)：默认的影片引擎 —— 它需要什么、一支片要过的关卡、打分的批评，以及四个模版。
 12. [编辑器](./editor.zh.md)（beta）：从影片 goal 页面打开 HyperFrames 的浏览器编辑器和 motion-studio 的拖条页，改完之后 Re-render。
 13. [Schedules](./schedules.zh.md)：自己运行的 goal，每天、每周或每月。
-14. [设置说明](./settings.zh.md)：用大白话讲 Settings 的每一部分。
-15. [主题](./themes.zh.md)：选择 Goalyx 的样子，以及做一个自己的主题。
-16. [模版](./templates.zh.md)：每种 goal 的起步模式、让 AI 填写，以及你自己的模版。
-17. [费用与用量](./costs-and-usage.zh.md)：哪些要花钱，怎样少花钱。
-18. [搬到新电脑](./moving-to-a-new-computer.zh.md)：把设置、key 和 goal 带到另一个 Goalyx。
-19. [Foundry 现在叫 Goalyx](./foundry-is-now-goalyx.zh.md)：写给用过 Foundry 3.x 的人 —— 更新到 4.0.0 会搬哪些东西、你会注意到什么，以及怎么退回去。
-20. [端口](./ports.zh.md)：哪些端口正在被使用、被谁占着，以及怎样释放。
-21. [常见问题](./faq.zh.md)：常见问题的简短回答。
-22. [带上你自己的设计稿](./bringing-your-own-design.zh.md)：把你设计好的界面交给 goal，以及 Brief 和工人会拿它做什么。
+14. [团队协作](./working-as-a-team.zh.md)：团队许可证 —— 邀请成员、用配对码配对电脑、app.goalyx.ai 上云端的网页应用、电脑离线时什么还能用、谁能做什么、passkey、手机上的通知，以及什么会离开你的电脑。
+15. [设置说明](./settings.zh.md)：用大白话讲 Settings 的每一部分。
+16. [主题](./themes.zh.md)：选择 Goalyx 的样子，以及做一个自己的主题。
+17. [模版](./templates.zh.md)：每种 goal 的起步模式、让 AI 填写，以及你自己的模版。
+18. [费用与用量](./costs-and-usage.zh.md)：哪些要花钱，怎样少花钱。
+19. [搬到新电脑](./moving-to-a-new-computer.zh.md)：把设置、key 和 goal 带到另一个 Goalyx。
+20. [Foundry 现在叫 Goalyx](./foundry-is-now-goalyx.zh.md)：写给用过 Foundry 3.x 的人 —— 更新到 4.0.0 会搬哪些东西、你会注意到什么，以及怎么退回去。
+21. [端口](./ports.zh.md)：哪些端口正在被使用、被谁占着，以及怎样释放。
+22. [常见问题](./faq.zh.md)：常见问题的简短回答。
+23. [带上你自己的设计稿](./bringing-your-own-design.zh.md)：把你设计好的界面交给 goal，以及 Brief 和工人会拿它做什么。
 
-顶栏右侧 ⚙ 菜单里的 **Help** 在 Goalyx 里面直接显示本指南。同一个菜单里还有 **Settings**、**Setup**、**Transfer**、**Ports**、浅色／深色模式、**Appearance**（主题，见 [主题](./themes.zh.md)），以及你运行的版本：⚙ 按钮上的红点表示有新版本，按版本号会打开 **About & updates**（新版本是 Foundry 3.0、而你是从源码或在 Docker 里运行 Foundry 时，那是换成 app（Linux 上是 binary）：对话框会先说明它会做什么、有哪些风险、怎么退回，你的 goal 都会一起带过去）。
+顶栏右侧 ⚙ 菜单里的 **Help** 在 Goalyx 里面直接显示本指南；它的 **EN / 中文** 切换会设定这个浏览器里整个 Goalyx 的语言，和 Settings → Appearance 里的 **语言**（Language）一样。同一个菜单里还有 **Settings**、**Setup**、**Transfer**、**Ports**、**Learnings**、**Schedules**、**Reports**、**Refresh page**（重新载入页面；正在运行的 goal 照常继续）、浅色／深色模式、**Appearance**（主题，见 [主题](./themes.zh.md)），以及你运行的版本：⚙ 按钮上的红点表示有新版本，按版本号会打开 **About & updates**（新版本是 Foundry 3.0、而你是从源码或在 Docker 里运行 Foundry 时，那是换成 app（Linux 上是 binary）：对话框会先说明它会做什么、有哪些风险、怎么退回，你的 goal 都会一起带过去）。

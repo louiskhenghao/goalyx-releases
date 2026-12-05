@@ -12,6 +12,11 @@ stays on loopback, and Tailscale is the only door. Never publish it to the inter
 You need a machine that stays on (a Mac mini, a desktop, a home server, a VPS) with Goalyx already working on it,
 the app on a Mac or the binary on Linux (both in [install.md](./install.md)), and a free Tailscale account.
 
+**Two ways in.** The tailnet below works with any licence, and is the only way with a solo licence. With a team
+licence there is a second: the team's cloud, where every member of the team opens the goals of every paired computer
+from a browser or a phone at `https://app.goalyx.ai` ([The cloud](#the-cloud-with-a-team-licence) below). The two do
+not exclude each other: a team's computer is still reached over its tailnet as before.
+
 ---
 
 ## 1. Put the machine and your devices on one tailnet
@@ -127,7 +132,7 @@ the machine carries on.
 
 ## 5. What you can do remotely
 
-Everything — it is the same UI: create goals, answer the Clarifier, approve Briefs, answer Inbox escalations,
+Over the tailnet, everything — it is the same UI: create goals, answer the Clarifier, approve Briefs, answer Inbox escalations,
 watch live logs, stop sessions from the Agents page, deliver PRs (the machine's own `gh auth login`), and
 update Goalyx itself from the header pill when a new version appears. The UI is responsive; the header
 collapses into a menu on a phone.
@@ -146,6 +151,42 @@ up once while you are at the keyboard: `gh auth login`, or **Sign in** under *Gi
   Tailscale ACL (<https://login.tailscale.com/admin/acls>), e.g. only devices tagged as yours. Sharing the Goalyx
   itself with two or three of them? Give each a token ([above](#give-each-person-a-token)): what each does is then
   recorded under their name, and a lost phone is one revoked token.
+
+## The cloud, with a team licence
+
+With a team licence each paired computer keeps one outbound connection to its team's cloud, at `api.goalyx.ai`, and the
+team opens its goals at `https://app.goalyx.ai`. Nothing on the computer listens for the cloud and no port is opened:
+the connection is the engine's own, as for a Chat Answer. A solo licence opens no connection and sends nothing but the
+licence check; it keeps the tailnet, which this page sets up, as its way in from elsewhere.
+
+How a person pairs a computer and uses the cloud's web app is in the user guide,
+[Working as a team](../guide/working-as-a-team.md). For whoever runs the machine:
+
+- **What it needs.** A team licence on the computer (Settings → Licence, `goalyx licence <key> --email <owner's email>`
+  for the team's owner, `goalyx cloud connect <code>` for a member) and outbound HTTPS to `api.goalyx.ai`. `goalyx
+  licence` says how the connection stands; Settings → Licence shows it under **Cloud** (*Connected*, *Connecting…*,
+  *Not connected*, or the version to update to).
+- **While the computer is away** (asleep, stopped, offline), the team still sees its goals from the mirror: the Goals
+  list, a goal's overview, its interview, its Brief and the Inbox. What a member does there is queued and carried out
+  once, when the engine is back, under its own checks. Every other page of the computer waits until it is online. So the
+  advice in [§3](#3-keep-it-working-while-you-are-away) holds here too: a computer that sleeps runs no goal.
+- **What leaves the computer.** The licence check, and for a team the mirror's metadata: a goal's title, state, tasks,
+  milestones and cost, the repository's folder name, the interview, the Brief whole, and the Inbox items' fields, with
+  what looks like a secret redacted and this computer's folders reduced to their names. Never a diff, a transcript, an
+  attachment, a screenshot, a repository path, Settings, a key, a sign-in, an Access token or a Conversation. A page a
+  member opens while the computer is online is served live through its connection and kept nowhere.
+- **Who may do what** is decided by the engine on the computer, whatever the cloud's page shows (ADR-0137). Every
+  member works on goals; only the computer's owner, the member who paired it, makes goals there and uses what reaches
+  past a goal's workspace (an editor or a terminal opened, a push, a delivery, a revert, a deploy, a preview's start, a
+  deletion); and what changes the computer itself (Settings and the keys in them, the coding agents' sign-ins, Access,
+  installs, the folder browser, updates) needs a passkey that owner confirmed on this computer's own page, Settings →
+  Cloud, each confirmation holding 30 minutes (ADR-0138). Settings → Cloud also lists what was confirmed.
+- **Access tokens are not asked for** on a request from the cloud: the cloud signs the member in, and the engine's
+  lines decide. They still guard the computer's own address and the tailnet as below.
+- **A Transfer never goes through the cloud**, and neither does a file over 95 MB: make those on the computer itself or
+  over the tailnet.
+- **Leaving the team.** Settings → Licence → **Leave the team…** unpairs the computer and forgets its licence; its goals
+  stay, and the cloud keeps what it showed of them for 30 days.
 
 ## Alternatives
 
@@ -169,3 +210,9 @@ up once while you are at the keyboard: `gh auth login`, or **Sign in** under *Gi
 | `tailscale serve` says the feature is not available | older client or plan without serve | update Tailscale, or use the bind-to-`100.x.y.z` alternative in §2 |
 | A preview's tailnet link answers *502* while it works on the machine | the dev server listens on IPv6 loopback only and the proxy was made for `127.0.0.1` (an earlier version, or a serve you added by hand) | start the preview again: Goalyx points the proxy at the address that answers; by hand, `tailscale serve --bg --https=<port> http://[::1]:<port>` |
 | A preview's tailnet link shows *Blocked request. This host ("…ts.net") is not allowed* | the dev server checks the Host header against an allow-list (Vite, Next) | Vite: start the preview again, Goalyx passes the name in `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS`; another server: add the name to its allow-list, or set the variable it reads in the goal's Preview environment |
+| Settings → Licence says **Cloud: Not connected** on a team's computer | the computer cannot reach `api.goalyx.ai`, or its pairing ended (unpaired, or its member removed) | allow outbound HTTPS to `api.goalyx.ai`, then **Check again**; a computer that was unpaired is paired again with a new pairing code |
+| Settings → Licence says *This Goalyx is too old for the cloud* | the cloud no longer reads this version's protocol | update Goalyx; until then the team sees its goals as they last were, and nothing is asked of it from the cloud |
+| In the cloud, a page of a computer says *This page is the owner's* | the page uses the computer itself (a new goal, Settings, Accounts, Schedules), which only the member who paired it may do from the cloud | ask that member, or do it on the computer or over the tailnet |
+| The passkey prompt says no passkey is confirmed | a passkey made in the cloud counts only once confirmed on the computer | on the computer, **Settings → Cloud → Confirm…** the one whose code matches |
+| A page in the cloud says the computer took longer than 100 seconds | a proxy in front of the cloud cut a call that was still running on the computer | look again in a little while: the computer may still be doing it |
+| No notification arrives on a phone | the device was not turned on in the cloud's web app, an iPhone uses Safari instead of the app on its Home Screen, **Push to phones** is off, or the computer was offline when it happened | turn it on under **Team → This device**; add the app to the Home Screen on an iPhone; check Settings → Notifications on the computer |

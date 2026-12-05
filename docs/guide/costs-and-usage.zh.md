@@ -44,8 +44,8 @@ Claude 的数字来自 Claude 自己的用量报告，Claude Code 也用它，�
 | 会话 | 每个会话的上限 |
 |---|---|
 | Clarify（探索你的仓库、访谈、写 Brief） | 每个 Clarify 会话 $6。每一轮访谈、每一次修补 Brief，都是单独的会话。 |
-| Draft with AI（一个任务或一个 Area） | $2 |
-| Revise with answers | $3 |
+| 用 AI 草拟（一个任务），或为一个 Area 草拟任务 | $2 |
+| 根据回答修订 | $3 |
 | 任务尝试 | 默认 $10（Settings → Models & limits），且不超过 goal 剩余的预算 |
 | 任务审查 | $0.80；需要再要一次结论时，最多再加 $0.20 |
 | 合并尝试（合并两个改了同一段代码的任务） | $2 |
@@ -53,9 +53,9 @@ Claude 的数字来自 Claude 自己的用量报告，Claude Code 也用它，�
 | Challenger（对最终审查的失败再复核一遍，每次审查最多一个；见[最终审查没通过](./when-goalyx-needs-you.zh.md#最终审查没通过)） | $3 乘以 goal 的会话上限倍数（Session limits），且不超过 goal 预算还剩下的部分；40 轮、10 分钟 |
 | 完成文档（仅在你开启时） | $3 |
 | 风格样图（一张图） | 每次 $2，每个方向最多 8 张 |
-| Suggest a hint（Inbox） | $1 |
+| 让 AI 给提示（Inbox） | $1 |
 | Goalyx 在盲目重试之前自己要的 Suggestion，每个任务最多两条（[Settings](./settings.zh.md#new-goal-defaults)） | $1 |
-| 里程碑反馈（"Turn into a plan"） | $0.50 |
+| 里程碑反馈（"变成计划"） | $0.50 |
 | 杂活：判断 goal 属于哪一类（类型选 **Auto** 时），或总结一段很长的检查输出 | 每次 $0.10 |
 | Settings 里的 **Sync models** 和 **Test**（每个模型一个很小的会话） | 每个模型 $0.50 |
 | Usage 页面上的 **Refresh signal** | $0.05 |
@@ -73,9 +73,9 @@ Claude 的数字来自 Claude 自己的用量报告，Claude Code 也用它，�
 
 ## 在哪里看花了多少
 
-- **Claude goal** 显示费用估算及每个任务的累计费用。在 Claude Code 回报费用之前就结束的会话（超时、被终止、崩溃）算作**未计量**：它的轮数和 token 从会话自己的记录里统计，美元数未知、不在总数里，也绝不记为 $0。Goalyx 会尽量显示它大约花了多少，标为 **≈**：按同一个模型在已回报费用的会话里的单价计算它的 token（不维护价目表）。goal 的 **Spent** 数字旁边会直接显示这个估算 **+≈$…**，旁边的黄色圆点说明它涵盖了几个会话；估算从不计入总数，也不占用预算。Codex 将美元费用标为不可用。
+- **Claude goal** 显示费用估算及每个任务的累计费用。在 Claude Code 回报费用之前就结束的会话（超时、被终止、崩溃）算作**未计量**：它的轮数和 token 从会话自己的记录里统计，美元数未知、不在总数里，也绝不记为 $0。Goalyx 会尽量显示它大约花了多少，标为 **≈**：按同一个模型在已回报费用的会话里的单价计算它的 token（不维护价目表）。goal 的 **已花费**（Spent）数字旁边会直接显示这个估算 **+≈$…**，旁边的黄色圆点说明它涵盖了几个会话；估算从不计入总数，也不占用预算。Codex 将美元费用标为不可用。
 - **Usage → Claude Code** 按时间显示费用估算。它的两张窗口卡片对你套餐的每个用量窗口显示它的会话最近带回的状态——**within limit**、**nearing limit**（仍然允许，但 Claude 提示这个窗口快到上限）或 **limit reached**——和重置时间。Claude 只是偶尔发送窗口状态（每周窗口大多在快到上限时才发），所以上一个信号的重置时间过了之后，卡片会显示 **no current signal**，不再重复旧的警告。确切的百分比在下面的 **Accounts** 卡片和 Accounts 页上（[账号用量](#账号用量)）。**Refresh signal** 会运行一个很小的会话来更新这个状态。
-- 用量到了上限时，Goalyx 只暂停对应编码智能体的新会话，之后重试。横幅显示的是重试时间（不是今天时会带日期），不保证额度已经恢复。横幅或 Usage 页面上的 **Resume now** 会马上恢复新会话；如果上限仍在，下一个会话会再次暂停。额外用量（overage）用完时，除非会话本来就在用它，否则不会暂停；任何暂停都不会超过一周。这个编码智能体有多个账号时，见 [多个账号](#多个账号)。
+- 用量到了上限时，Goalyx 只暂停对应编码智能体的新会话，之后重试。横幅显示的是重试时间（不是今天时会带日期），不保证额度已经恢复。横幅上的 **立即继续**（Resume now）或 Usage 页面上的 **Resume now** 会马上恢复新会话；如果上限仍在，下一个会话会再次暂停。额外用量（overage）用完时，除非会话本来就在用它，否则不会暂停；任何暂停都不会超过一周。这个编码智能体有多个账号时，见 [多个账号](#多个账号)。
 - **MiniMax**（通过 mmx 做视频和配音）在 **Usage** 页面底部有自己的卡片，打开页面时读取：Token Plan 下每个模型当前窗口和本周还剩多少，或者按量付费 key 的余额。**Refresh** 会重新读取。某个窗口剩下不到 10%，或者余额不到 1 时，顶栏的用量标签上会出现一个黄色小点。只有装了 mmx 时才会显示这张卡片。
 
 ## 多个账号
@@ -86,7 +86,7 @@ Claude Code 和 Codex 可以同时登录你的多个订阅，比如一个个人�
 
 当前账号的用量上限中断了某个会话时：
 
-- **关闭**（默认）：这个编码智能体的新会话照上面说的暂停，账号显示 **limited until** 和重置时间。如果另一个账号可用，横幅（以及 Telegram 或 Discord 消息）会提供 **Switch to *账号* and continue**：把那个账号设为当前账号并解除暂停。
+- **关闭**（默认）：这个编码智能体的新会话照上面说的暂停，账号显示 **limited until** 和重置时间。如果另一个账号可用，横幅会提供 **切换到 *账号* 并继续**（Telegram 或 Discord 消息里是 **Switch to *账号* and continue**）：把那个账号设为当前账号并解除暂停。
 - 勾选 **Switch accounts when a usage limit stops a session**：下一个没有受限的账号会自动成为当前账号，不会暂停。旧账号重置后也不会切回去。只有所有账号都受限时，新会话才会暂停，直到最早重置的那个账号恢复。
 
 无论哪种方式，被用量上限中断的任务都会在当时的当前账号上从中断处接着做：它的改动都在文件夹里，这次尝试不占重试次数，也不会在做到一半时被评审。如果那个账号接不上原来的会话，就由一个新会话接手，并告诉它之前的会话做了什么。工作永远不会转到另一个编码智能体。
@@ -94,6 +94,20 @@ Claude Code 和 Codex 可以同时登录你的多个订阅，比如一个个人�
 有多个账号时，**Usage** 显示的是当前账号的窗口和额度（并注明是哪个账号），并在 **Accounts** 卡片里逐个列出账号（Claude Code 只有一个账号时也显示这张卡片）：每个账号自己的用量窗口，由它的编码智能体报告（[账号用量](#账号用量)），下面是 Goalyx 在每个窗口里在它上面花了多少和它的会话带回的最后一个信号（Claude Code），或者它的会话数和 token（Codex）。读不到用量的账号会说明原因。上面的活动总计仍然统计所有账号。
 
 打开自动切换之前，Goalyx 会先显示提供商条款里的相关内容。Anthropic 写明 Pro 和 Max 的用量上限以普通的个人使用为前提；OpenAI 的条款禁止绕过速率限制。用另一个账号越过上限继续工作，可能被视为违反这些条款，提供商可能限制或封禁这些账号。只添加属于你自己的账号。
+
+### API key
+
+[许可证](./settings.zh.md#licence)允许 API key 时（**连接方式** 里列出了 **API key**），Claude Code 卡片上还有 **Add API key**：粘贴一个 Anthropic API key，Goalyx 先向 Anthropic 核对它（不产生费用），通过后才成为一个账号。在它上面跑的会话用这个 key 而不是订阅，Anthropic 按用量逐次计费，Goalyx 显示的成本就是这个价格。key 只保存在这台电脑上，在数据文件夹的 `account-secrets.json` 里，只有你能读；列表里只显示它的最后四位，**Remove** 会把它忘掉。key 没有用量窗口，所以它那一行不显示用量。同一个 key 不能加两次。
+
+**Endpoint** 用来接不是 Anthropic 的 key：填一个 Anthropic 兼容 API 的地址（服务商自己的、OpenRouter，或者你自己架在任意模型前面的 LiteLLM）。填上这个 endpoint 的 **Default model**（默认模型）；如果某些档位要用别的模型，再填 **fable**、**opus**、**sonnet** 或 **haiku** 对应的模型。Goalyx 的预设按这些档位选模型，没填的档位用默认模型。给每个模型填上价格：每百万 token 的输入、输出、缓存读、缓存写各多少美元，照这个 endpoint 的服务商公布的价格填（不花钱的模型填 0，比如你自己跑的模型）。Claude Code 会把所有模型都当作 Anthropic 的模型来计价，所以这些会话由 Goalyx 自己按这些价格计费，计入 goal 的预算，到预算就停止会话。**Test and add** 会把 key 分别当作 bearer token 和 `x-api-key` 试一次，让每个模型像会话那样调用一次工具并确认它以自己的名字回答，再试一次 extended thinking：总共几百个 token。只有测试通过的 endpoint 才会成为账号；不接受 thinking 的，它的会话就关掉 thinking 运行，那一行会显示 **no thinking**。之后如果某个会话实际跑的模型和它的档位映射的不一致，goal 的日志里会出现 **Model mismatch**，会话照常继续。要改 endpoint，就删掉这个账号再重新添加。
+
+key 没有用量窗口：它那一行显示它的会话在 **Today**（今天）、最近 **7 days** 和 **This month**（本月）各花了多少，按这台电脑的日历算。**Set a monthly cap** 给它设一个美元上限：本月花费达到上限后，这个 key 停用到下个月 1 日；打开了 **Switch accounts when a usage limit stops a session** 时，新会话转到下一个账号，否则暂停，和遇到用量限制时一样。达到上限的那个会话会跑完，所以上限最多会被一个会话超过。**Change cap** 修改上限，留空就是取消。goal 的 **Budget & time** 卡片上，部分用 key 跑的 goal 会分别显示 **在 API key 上按量计费**（按量实际支出）和 **订阅折算**（订阅完成的工作按列表价折算的金额，没有人为此付费）；预算按两者之和算。**Reports** 会单独显示花费里按量计费的部分。
+
+**Codex** 也用同样的方式加 OpenAI API key：在 Codex 卡片上点 **Add API key**，填 Codex 在这个 key 上用的模型；**Endpoint** 留空就是 OpenAI，也可以填一个支持 OpenAI Responses API 的地址（Codex 只支持这一种协议，其他服务要经过 LiteLLM）。Goalyx 会从 OpenAI 官方的价格页面读取价格：只要你有 Codex key，就每天读一次，并显示在价格输入框里；填了别的价格就以你填的为准。Codex 只在会话结束时报告 token 用量，所以 Codex 会话在结束时才计费；goal 超出预算时，会在下一个会话开始前停下，而不是在会话中途停止。key 那一行的 **Edit prices** 可以修改它的价格，Claude Code 和 Codex 都一样；已经记账的会话保持原来的成本。
+
+**Switch accounts when a usage limit stops a session** 会先把新会话转到你的下一个订阅账号。只有勾选了 **Fallback after subscriptions** 的 key 才会被转到，而且要等所有订阅账号都受限之后，因为 key 的每个 token 都要付费。余额用完的 key（Anthropic 的 "credit balance is too low"、OpenAI 的 "exceeded your current quota"、智谱的「余额不足」）会显示 **out of credit**，一直停用，直到你在服务商那里充值、再在这个 key 上点 **Use now**；新会话照遇到用量限制时的方式继续。服务商要求 key 放慢速度（429）时，不会停用这个 key，也不会切走：编码 agent 已经自己重试过了，新会话等五分钟再继续。当前账号是 key 时，[Setup 页面](./your-first-goal.zh.md#检查-setup-页面)上的 **Claude login** 或 **Codex login** 一行会显示正在用哪个 key，而不是让你登录。
+
+许可证不允许的那一类账号会保留，标着 **not in this licence**，不能设为当前账号。许可证不允许订阅登录时，**Add account** 会隐藏，不接受 key 的 Antigravity 也不会出现在 New goal 表单里。如果 Goalyx 运行时许可证不再允许当前账号的类型，新会话会转到上面那个开关会选的账号，不管开关开没开；没有能接手的账号时，这个编码 agent 会暂停，每小时重新问一次许可证，会话恢复后任务从停下的地方继续。
 
 ## 报表
 

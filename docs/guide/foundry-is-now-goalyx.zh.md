@@ -55,7 +55,7 @@
 
 输入密钥之前，Goalyx 不开始新的工作（不能新建 goal，不能开始 Follow-up、定时运行和 Adjustment），更新时还在进行的 goal 会等着。你做出来的东西都还能看。
 
-在 **Settings → Licence** 里输入你的密钥。这台电脑还没有许可证时，Setup 页面上也有同一个输入框。见 [Licence](./settings.zh.md#licence)。
+在 **Settings → Licence** 里输入你的密钥。这台电脑还没有许可证时，Setup 页面上也有同一个输入框。见 [Licence](./settings.zh.md#licence)。团队成员在同一个输入框里输入团队页面给他的配对码，不需要自己的密钥：见 [团队协作](./working-as-a-team.zh.md#配对一台电脑)。
 
 ## 如果出了问题
 

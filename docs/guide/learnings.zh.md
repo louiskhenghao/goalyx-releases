@@ -12,7 +12,7 @@
 - **在 pstack 套件下**，这个会话以 pstack 的 `reflect` 为方法——它的 judgment、tooling、divergent 三个视角，加上"什么该由结构来保证而不是靠一条笔记"——在一个会话里完成，不改任何技能。
 - **来自你。** 你加的或改过的条目就是你的（✎）。Goalyx 从不修改或删除它们。你在每个项目里都想要的东西，写在 **Yours, everywhere** 下面（见下文）。
 
-goal 的 **Activity** 会写明改了什么，例如 *Learnings for this folder: +2 — added how the e2e tests start*。这个会话花几美分，计入 goal 的费用。会话写的条目里看起来像密钥的东西，会存成 `[redacted]`，Activity 会写明换了几处（[详见](./getting-the-result.zh.md#密钥不会随结果离开你的电脑)）；goal 移到一旁的你的文件不会写出文件名，而是写成 "a file of yours"。
+goal 的 **活动**（Activity）标签会写明改了什么，例如 *Learnings for this folder: +2 — added how the e2e tests start*。这个会话花几美分，计入 goal 的费用。会话写的条目里看起来像密钥的东西，会存成 `[redacted]`，**活动** 标签会写明换了几处（[详见](./getting-the-result.zh.md#密钥不会随结果离开你的电脑)）；goal 移到一旁的你的文件不会写出文件名，而是写成 "a file of yours"。
 
 ## 它们的作用
 
@@ -37,9 +37,9 @@ Learnings 是那三十行；[Memory](./memory.zh.md) 是长篇版，就在这个
 ## 查看和编辑
 
 - **⚙ → Learnings** 把每个有 Learnings 的文件夹显示成一张可以折叠的卡片。每条 learning 分两栏：左边是类别，右边是内容，内容下面一行写着它从哪里来（哪个 goal，或 **✎ yours**）。上方的标签（**all**、**build**、**test** …… **pitfall**）只显示一种类别，并标出各自的数量；搜索框在 Learnings、文件夹和 goal 里找字；**expand all** 和 **collapse all** 展开或折叠所有卡片，页面会记住你折叠了哪些。
-- goal 页面上有到它所在文件夹 Learnings 的链接（**Learnings for this folder: N**）。**New goal** 表单在你选好文件夹后，会告诉你这个文件夹有几条。
+- goal 页面上有到它所在文件夹 Learnings 的链接（**这个文件夹的 Learnings：N**）。**New goal** 表单在你选好文件夹后，会告诉你这个文件夹有几条。
 - 文件夹卡片上的 **Add** 会打开一个窗口，写一条新的 learning：选类别，写内容。learning 下面的 **edit** 会在同一个窗口里打开这一条，可以修改（**Save**）或 **Remove**。
-- 在结束了的 goal 上，**More ▾ → Learn from this goal again** 会再为这个 goal 跑一次那个会话。
+- 在结束了的 goal 上（取消的除外），**⋯ → 再从这个 goal 学习一次**（Learn from this goal again）会再为这个 goal 跑一次那个会话。它在后台运行，离开页面也会继续：期间这一项显示为 **正在从这个 goal 学习…**，不能再按一次；之后 goal 的 **活动** 标签会写明学到了什么，或者为什么什么也没学到。
 
 ## 关掉它
 

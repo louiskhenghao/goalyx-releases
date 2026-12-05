@@ -20,7 +20,7 @@
 
 ## 一次运行是什么
 
-一次运行就是一个普通的 goal：有 Brief、任务、检查、审查和交付，也会拿到这个文件夹里之前的 goal 学到的东西（[Learnings](./learnings.zh.md)）。goal 页面的标题下会写 **From schedule**；goal 列表里有一个 ⏰ 标签。运行需要你时，它会像任何 goal 一样进入 Inbox 和你的通知渠道；有只有你能回答的问题的 Brief 会等你，哪怕这个 schedule 会自己批准 Brief。
+一次运行就是一个普通的 goal：有 Brief、任务、检查、审查和交付，也会拿到这个文件夹里之前的 goal 学到的东西（[Learnings](./learnings.zh.md)）。goal 页面的标题下会写 **来自 Schedule**；goal 列表里有一个 ⏰ 标签。运行需要你时，它会像任何 goal 一样进入 Inbox 和你的通知渠道；有只有你能回答的问题的 Brief 会等你，哪怕这个 schedule 会自己批准 Brief。
 
 一次只跑一个：上一次运行还没结束时，schedule 会跳过这一轮，并在页面上说明。Goalyx 关机时错过的运行，会在它回来后补跑一次（标为迟到），之后从那一次开始计算。
 

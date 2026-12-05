@@ -74,7 +74,7 @@ Open the ⚙ menu at the right of the top bar and choose **Setup** (a red dot on
 
 The **Install** buttons use Homebrew on a Mac when you have it, and otherwise put the tool in `~/.local`, so none of them asks for your password.
 
-While this computer holds no licence, a **Licence** card stands above the checks: type or paste your licence key and press **Enter key**. What a licence is, and what happens without one, is under [Licence](./settings.md#licence) in Settings, which has the same field.
+While this computer holds no licence, a **Licence** card stands above the checks: type or paste your licence key and press **Enter key**. A team's member enters the pairing code from the team's page there instead (see [Working as a team](./working-as-a-team.md#pairing-a-computer)). What a licence is, and what happens without one, is under [Licence](./settings.md#licence) in Settings, which has the same field.
 
 When everything needed is in place the page says **Everything is in place** and offers **Create your first goal →**. **Re-run** checks again. If something is missing later, a red **Setup incomplete** banner appears with **Fix in Setup →**. It covers the default coding agent and any other agent an unfinished goal runs on, naming the agent when there are two. For Codex, Setup also checks that the CLI supports hooks, which Goalyx's sessions need.
 

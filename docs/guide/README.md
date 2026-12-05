@@ -1,4 +1,3 @@
-| **Template** | A pattern the New goal form starts from: a description with blanks to fill and the settings that suit that kind of goal. Goalyx ships a set in English and 中文; yours are files you keep. See [Templates](./templates.md). |
 # What Goalyx does
 
 > English · [中文](./README.zh.md)
@@ -39,7 +38,9 @@ Between steps 3 and 7 Goalyx only stops for a short list of reasons. They are al
 | **Learnings** | What Goalyx learned about a project folder from its finished goals, plus what you added. Every later goal in that folder is given it, with what you wrote under **Yours, everywhere** for every folder. See [Learnings](./learnings.md). |
 | **Memory** | The long version of Learnings: a Hindsight server — one Goalyx runs for you, or one you run — keeps everything a folder's goals did, decided, were refused and wrote, and answers each stage of a goal before it starts. Optional, set up at the top of the Learnings page; your own sessions in the repository share the bank. See [Memory](./memory.md). |
 | **Schedule** | The New goal form saved with a time: every day, week or month Goalyx makes a goal from it and runs it by itself. See [Schedules](./schedules.md). |
+| **Template** | A pattern the New goal form starts from: a description with blanks to fill and the settings that suit that kind of goal. Goalyx ships a set in English and 中文; yours are files you keep. See [Templates](./templates.md). |
 | **Progress folder** | The folder where the work happens, next to your project: `<project>-goalyx/<goal>/`, or under the folder set in Settings. It is named after the goal's title (up to its first punctuation mark, at most 40 characters) plus the last 6 characters of the goal's id. You can open it at any time. |
+| **Team** | With a team licence, the people who see and answer for each other's goals from the cloud's web app, each goal still running on the computer that made it. See [Working as a team](./working-as-a-team.md). |
 | **Model preset** | Which model does each job (planning, tasks, reviews). Each coding agent has its own Max, Production, Balanced and Economy presets. Codex also captures each role’s reasoning effort. |
 
 ## The pages of this guide
@@ -57,14 +58,15 @@ Between steps 3 and 7 Goalyx only stops for a short list of reasons. They are al
 11. [HyperFrames films](./hyperframes.md): the default video engine — what it needs, the gates a film goes through, the scored critique, and the four templates.
 12. [Editor](./editor.md) (beta): HyperFrames' browser editor and the motion-studio scrubber page opened from a video goal's page, and Re-render after your edits.
 13. [Schedules](./schedules.md): goals that run on their own, every day, week or month.
-14. [Settings explained](./settings.md): every Settings section in plain words.
-15. [Themes](./themes.md): choosing how Goalyx looks, and making a theme of your own.
-16. [Templates](./templates.md): a pattern for each kind of goal to start from, filling in with AI, and templates of your own.
-17. [Costs and usage](./costs-and-usage.md): what costs money and how to spend less.
-18. [Moving to a new computer](./moving-to-a-new-computer.md): carrying settings, keys and goals to another Goalyx.
-19. [Foundry is now Goalyx](./foundry-is-now-goalyx.md): for people who ran Foundry 3.x — what the update to 4.0.0 moves, what you will notice, and the way back.
-20. [Ports](./ports.md): which ports are in use, who holds them, and freeing one.
-21. [FAQ](./faq.md): short answers to common questions.
-22. [Bringing your own design](./bringing-your-own-design.md): handing a goal the screens you designed, and what the Brief and the workers do with them.
+14. [Working as a team](./working-as-a-team.md): a team licence — inviting members, pairing computers with a code, the cloud's web app at app.goalyx.ai, what works while a computer is offline, who may do what, passkeys, notifications on your phone, and what leaves your computer.
+15. [Settings explained](./settings.md): every Settings section in plain words.
+16. [Themes](./themes.md): choosing how Goalyx looks, and making a theme of your own.
+17. [Templates](./templates.md): a pattern for each kind of goal to start from, filling in with AI, and templates of your own.
+18. [Costs and usage](./costs-and-usage.md): what costs money and how to spend less.
+19. [Moving to a new computer](./moving-to-a-new-computer.md): carrying settings, keys and goals to another Goalyx.
+20. [Foundry is now Goalyx](./foundry-is-now-goalyx.md): for people who ran Foundry 3.x — what the update to 4.0.0 moves, what you will notice, and the way back.
+21. [Ports](./ports.md): which ports are in use, who holds them, and freeing one.
+22. [FAQ](./faq.md): short answers to common questions.
+23. [Bringing your own design](./bringing-your-own-design.md): handing a goal the screens you designed, and what the Brief and the workers do with them.
 
-**Help** in the ⚙ menu at the right of the top bar shows this guide inside Goalyx. The same menu holds **Settings**, **Setup**, **Transfer**, **Ports**, **Learnings**, **Schedules**, the light or dark mode, **Appearance** (the theme; see [Themes](./themes.md)), and the version you run: a red dot on the ⚙ button marks a newer one, and pressing the version opens **About & updates**. When the newer one is Foundry 3.0 and you run Foundry from source or in Docker, it is a switch to the app (or the binary on Linux): the dialog says what it does, the risks and the way back first, and your goals come along.
+**Help** in the ⚙ menu at the right of the top bar shows this guide inside Goalyx; its **EN / 中文** switch sets the language of all of Goalyx in this browser, as **Language** in Settings → Appearance does. The same menu holds **Settings**, **Setup**, **Transfer**, **Ports**, **Learnings**, **Schedules**, **Reports**, **Refresh page** (loads the page again; running goals carry on), the light or dark mode, **Appearance** (the theme; see [Themes](./themes.md)), and the version you run: a red dot on the ⚙ button marks a newer one, and pressing the version opens **About & updates**. When the newer one is Foundry 3.0 and you run Foundry from source or in Docker, it is a switch to the app (or the binary on Linux): the dialog says what it does, the risks and the way back first, and your goals come along.

@@ -1,5 +1,9 @@
 # 设置说明
 
+> [English](./settings.md) · 中文
+
+打开顶栏右侧的 ⚙ 菜单，选 **Settings**。各个部分列在左侧，每个都有自己的颜色（在手机或平板上，是放着 **Save** 的那一栏里的一排标签），每次只打开一个部分：点另一个就切换过去。改了还没保存的内容在切换时会保留，有未保存改动的部分会在名字旁边显示数量；**Save** 一次全部保存。某个部分的名字下方（手机或平板上是名字旁边）出现蓝色的 **Update**，表示这个部分负责安装的东西出了新版本：**Models & limits** 是某个编码智能体的 CLI，**About & updates** 是 Goalyx 本身。把鼠标移到上面可以看到是哪个版本。指向 Settings 的链接会直接打开对应的部分（比如 Settings → Appearance），浏览器的后退按钮回到上一个部分。本页按顺序介绍，用大白话讲你可能想动的控件，以及什么时候动。确切的键名、默认值和环境变量在运维参考 [configuration.md](../operate/configuration.md) 里。
+
 ## 三种编码智能体
 
 **Models & limits** 使用统一的 **Coding agent**（编码智能体） 控件选择 **Claude Code**、**Codex** 或 **Antigravity**，各自拥有独立的模型选项：Claude Code 和 Codex 用预设，Antigravity 用一个模型和一个推理强度。Codex 任务在创建时保存各角色模型、推理强度和备用模型顺序；修改设置只影响新任务。**Claude cost cap per session (USD)** 只适用于 Claude。**Concurrent agent sessions** 是所有编码智能体共用的总并发上限。
@@ -8,16 +12,11 @@
 
 **Setup** 和 **Extensions** 都可独立选择 **Claude Code**、**Codex** 或 **Antigravity**，不再跟随启动配置。安装、更新、回收站、OAuth 和 MCP 权限都操作所选编码智能体。Codex 使用自己的技能目录和共享 `.agents/skills`；autoskills 会把项目技能安装到 `.agents/skills` 并复制到任务 worktree，不进入提交。原生插件的安装和移除改在 **Extensions → Codex → Plugins** 管理。Antigravity 只从 goal 的工作区读取技能：Goalyx 把技能装进共享的 `~/.agents/skills`（Codex 和 skills CLI 也读它），再把已安装的技能链接进每个 goal 的工作区，不进入 git。Antigravity 不接受 Goalyx 安装的插件，所以不能用 text-to-cad；它的 MCP 服务器也由它自己管理（`agy mcp add`、`agy mcp list`），**Extensions → MCP servers** 会说明这一点，而不是列出它们。Codex 和 Antigravity 的技能调用记录不可用，审核依据成果，不能据此判定没有使用技能。
 
-
-> [English](./settings.md) · 中文
-
-打开顶栏右侧的 ⚙ 菜单，选 **Settings**。各个部分列在左侧，每个都有自己的颜色（在手机或平板上，是放着 **Save** 的那一栏里的一排标签），每次只打开一个部分：点另一个就切换过去。改了还没保存的内容在切换时会保留，有未保存改动的部分会在名字旁边显示数量；**Save** 一次全部保存。某个部分的名字下方（手机或平板上是名字旁边）出现蓝色的 **Update**，表示这个部分负责安装的东西出了新版本：**Models & limits** 是某个编码智能体的 CLI，**About & updates** 是 Goalyx 本身。把鼠标移到上面可以看到是哪个版本。指向 Settings 的链接会直接打开对应的部分（比如 Settings → Appearance），浏览器的后退按钮回到上一个部分。本页按顺序介绍，用大白话讲你可能想动的控件，以及什么时候动。确切的键名、默认值和环境变量在运维参考 [configuration.md](../operate/configuration.md) 里。
-
 ## Settings 怎么用
 
 - 改你想改的，然后按顶部栏里的 **Save**（它会显示 **N unsaved**）。**Discard** 放弃你的改动。有一个例外：在 [Skills](#skills) 下选择 skill 包，一点就立即保存。
 - 这一栏左边的 **Search settings…** 能找到任何部分里的设置：输入它的名字、说明文字或对应环境变量里的一个词，选一个结果（也可以用 ↓ ↑ 和 Enter）。它所在的部分会打开，页面滚到这个设置并把它框出来一会儿；放在卡片里的设置（部署目标、key、通知渠道）会连卡片一起展开。各部分的名字本身也是结果。
-- 大多数改动立即生效。少数标着 **restart**：Goalyx 重启后才生效。这时页面顶部的横幅会给出 **Restart now**：等到没有 goal 在跑、也没有会被中途打断的其它工作（部署、服务器配方、回滚、里程碑录制、安装或更新——它会说是哪一项），Goalyx 自己停下再启动，回来后页面自动刷新。还有工作在收尾时（你暂停的 goal 里的任务、一次交付），拒绝提示会说出是哪一项、正在跑什么。用 **Stop now** 暂停的 goal 不会拖住重启：它的会话、检查、审查和合并都会立刻停下。温和暂停的 goal 会先让正在跑的工作做完；在 goal 上按 **Stop now…** 就立刻停下。这类工作可能跑很久（商店构建、安装）：不想等的话，可以退出 Goalyx 再重新打开。退出不会被拦住；被它中途打断的工作在 Goalyx 再次启动时记为失败，到时可以重新运行。
+- 大多数改动立即生效。少数标着 **restart**：Goalyx 重启后才生效。这时页面顶部的横幅会给出 **Restart now**：等到没有 goal 在跑、也没有会被中途打断的其它工作（部署、服务器配方、回滚、里程碑录制、安装或更新——它会说是哪一项），Goalyx 自己停下再启动，回来后页面自动刷新。还有工作在收尾时（你暂停的 goal 里的任务、一次交付），拒绝提示会说出是哪一项、正在跑什么。用 **立即停止**（Stop now）暂停的 goal 不会拖住重启：它的会话、检查、审查和合并都会立刻停下。温和暂停的 goal 会先让正在跑的工作做完；在 goal 上按 **立即停止…** 就立刻停下。这类工作可能跑很久（商店构建、安装）：不想等的话，可以退出 Goalyx 再重新打开。退出不会被拦住；被它中途打断的工作在 Goalyx 再次启动时记为失败，到时可以重新运行。
 - 每个设置都有个小标记：**default**（从没改过）、**saved**（你在这里改过）或 **env**（由安装 Goalyx 的人设定）。已保存的值旁边的 ↺ 箭头会忘掉它，回到默认值。
 
 ## New goal defaults
@@ -180,11 +179,11 @@ Goalyx 启动时，如果发现 Claude Code 自上次同步后更新过，也会
 
 ### Fallbacks
 
-**Fallbacks (in order)**（默认 `opus, sonnet, haiku`）：当某个模型不可用时（已下线、名字打错、不在你的套餐里），Goalyx 会用这个列表里的下一个重跑那个会话，并在这个 goal 里记住这个替代。只有全部都失败时才会问你。发生这种情况时，goal 的 Overview 会显示 **Model fallback** 卡片。
+**Fallbacks (in order)**（默认 `opus, sonnet, haiku`）：当某个模型不可用时（已下线、名字打错、不在你的套餐里），Goalyx 会用这个列表里的下一个重跑那个会话，并在这个 goal 里记住这个替代。只有全部都失败时才会问你。发生这种情况时，goal 的**概览**标签会显示 **备用模型**（Model fallback）卡片。
 
 ### 最后一次尝试换用 Complex tasks 模型
 
-默认开启。一个任务允许两次或更多尝试时，它的最后一次尝试、你从 Inbox 额外给的每一次尝试，以及 Goalyx 凭它的 Suggestion 自己多给的那一次，都用预设里 **Complex tasks** 的模型运行。在较便宜模型上失败的任务，回到你手上之前还能在最强的模型上再试一次。发生时 Activity 标签会说明。只有费用比完成更重要时才关掉它。
+默认开启。一个任务允许两次或更多尝试时，它的最后一次尝试、你从 Inbox 额外给的每一次尝试，以及 Goalyx 凭它的 Suggestion 自己多给的那一次，都用预设里 **Complex tasks** 的模型运行。在较便宜模型上失败的任务，回到你手上之前还能在最强的模型上再试一次。发生时**活动**标签会说明。只有费用比完成更重要时才关掉它。
 
 ### Limits
 
@@ -277,7 +276,7 @@ goal 运行时不会问你，所以只有勾上 **Allowed in goals** 的 server�
 
 **+ add your own server** 填一个名字和一个命令或 URL。命令类的 server 可以按 `NAME=value` 一行一个填 key；URL 类的 server 不填 key，而是在它那一行按 **Sign in** 登录。装好后默认不勾；已装的 server 那一行的 **Change key…** 可以换掉它的 key。server 是给你整个用户账号装的，所以你终端里的 Claude Code 也能用，**Remove** 也会把它从那里删掉。key 由 Claude Code 跟 server 一起保存，Goalyx 不留副本。插件带来的 server 随插件一起删；claude.ai 连接器在 claude.ai 上管理。
 
-如果某个任务因为某个 server 的工具被拒绝而失败，Inbox 会告诉你是哪个 server，并提供 **Allow this server and retry**。
+如果某个任务因为某个 server 的工具被拒绝而失败，Inbox 会告诉你是哪个 server，并提供 **允许这个 server 并重试**（Allow this server and retry）。
 
 ## Git & delivery
 
@@ -309,7 +308,7 @@ Goalyx 怎样跟上你项目的线上副本，以及交付要等多久。
 - **ElevenLabs** 和 **Groq** —— **ElevenLabs API key** 和 **Groq API key**：视频包用到时，分别用于配音声音和视频字幕的语音转文字。
 - **markitdown binary**（在卡片下方）：把附件文档转成文字的转换器。留空。
 
-**VS Code in the browser (code-server)** 显示它装没装；**Install code-server** 把它装进你的用户目录，只需装一次（约 150 MB，不需要管理员权限）。**Open ▾ → VS Code (web)** 启动的就是它。
+**VS Code in the browser (code-server)** 显示它装没装；**Install code-server** 把它装进你的用户目录，只需装一次（约 150 MB，不需要管理员权限）。**打开 ▾ → VS Code (web)** 启动的就是它。
 
 key 对下一个会话生效，不用重启。保存过的 key 不会再显示出来，连这个页面也拿不到：输入框里只显示 `saved: sk-p…9f3a — type to replace`。输入新的 key 就会替换它，按输入框旁边的 ↺ 就会删掉它。Notifications 里的 Telegram token 和 Discord webhook 也一样。更多见 [费用与用量](./costs-and-usage.zh.md#图片类-goal-需要图片-key)。
 
@@ -319,7 +318,7 @@ key 对下一个会话生效，不用重启。保存过的 key 不会再显示�
 
 - **First port** 和 **Last port**（4200 到 4299）：预览使用这个范围内第一个空闲的端口。
 - **Idle minutes**（60）：没人打开这么久的预览会被停止。里程碑在等你时从不停止。
-- **Self-check new goals by default**（关）：为每个新 goal 打开自检。每个 goal 也有自己的开关，在 Brief 的 **How to run it** 部分和它的 Preview 卡片上。
+- **Self-check new goals by default**（关）：为每个新 goal 打开自检。每个 goal 也有自己的开关 **每个任务后自检**（Self-check after each task），在 Brief 的 **怎么运行**（How to run it）部分和它 Overview 上的 **验收** 卡片里。
 - **Install Chromium**：自检需要一个隐藏的浏览器，下载一次（几百 MB）。装好后这一行显示 **Chromium installed**。
 
 什么时候改：如果你的 goal 大多是 web 应用，就默认打开自检。
@@ -328,13 +327,17 @@ key 对下一个会话生效，不用重启。保存过的 key 不会再显示�
 
 有事发生时，Goalyx 可以在 Telegram 或 Discord 上给你发消息，这样你不用一直盯着页面。机器人或 webhook 的设置方法在 [notifications.md](../operate/notifications.md)；设好之后，按 **Send test message**。消息里看起来像密钥的东西（检查的输出可能会引用到）在发出前会换成 `[redacted]`（[详见](./getting-the-result.zh.md#密钥不会随结果离开你的电脑)）。
 
-渠道是一张张卡片：**Telegram**（机器人 token、带 **Detect** 按钮的 chat id，以及 **Answer from Telegram**）、**Discord**（webhook URL 和可选的机器人 token）和 **Tailscale**（tailnet 上的链接，以及这台机器的名字）。每张卡片收起时写着设好没有 —— Tailscale 写的是 **Auto** 或 **Off** —— 展开后是这些值从哪来和输入框本身。**Link base URL** 在卡片下方，再往下是那些开关。
+渠道是一张张卡片：**Telegram**（机器人 token、带 **Detect** 按钮的 chat id，以及 **Answer from Telegram**）、**Discord**（webhook URL 和可选的机器人 token）、**Web Push**（团队成员手机上的通知，见下文）和 **Tailscale**（tailnet 上的链接，以及这台机器的名字）。每张卡片收起时写着设好没有 —— Web Push 写的是 **已开启** 或 **已关闭**，Tailscale 是 **Auto** 或 **Off** —— 展开后是这些值从哪来和输入框本身。**Link base URL** 在卡片下方，再往下是那些开关。
 
 **Link base URL**：你从别处打开 Goalyx 用的地址（局域网地址、域名）。消息里的链接指向它；不设就指向这台电脑（`http://localhost`）。**Tailscale links**（auto）在这台电脑运行 Tailscale 时，额外附上 Goalyx 和预览在你 tailnet 上的链接（CAD Viewer 除外，它只留在这台电脑上），手机上也能打开；**Tailscale name** 可以手动指定这台机器的名字。见 [notifications.md](../operate/notifications.md#links)。
 
 **Answer from Telegram**（默认开）：Telegram 里关于等你处理的事的消息带按钮（Retry、Skip、Continue、Approve……），回复这条消息就是用文字回答。开着时 Goalyx 会读你的机器人收到的消息，所以每个 Goalyx 要用自己的机器人。工作区之外的命令只在 Inbox 里批准。见 [Answering from Telegram](../operate/notifications.md#answering-from-telegram)。
 
 **Discord bot token (buttons)**：可选，和 webhook 一起用。设了之后，等你处理的消息由你的机器人发到 webhook 所在的频道，带同样的按钮；要输入文字时，按钮会打开一个表单。见 [Answering from Discord](../operate/notifications.md#answering-from-discord)。
+
+![Settings 的 Notifications：渠道是一张张卡片，Web Push 卡片展开，显示 Push to phones 开关](images/settings-webpush.png)
+
+**Web Push**，只在持有团队许可证的电脑上：一个开关 **Push to phones**（默认开）。下面那些开关允许的消息，也会发给你团队的云端，由它以通知的形式送到你的手机，以及关注你的 goal 的成员那里；每个人在云端的网页应用里、在每台设备上各自打开通知。这里不用设置什么：没有 token，也没有地址。只有这台电脑和团队保持连接时才有效（Settings → Licence 的 **云端** 一行显示 **已连接**）：断开期间决定要发的通知不会在之后补发。通知带的是聊天消息的文字，不带指向这台电脑的链接，也不带文件。使用单人许可证时，卡片上的开关是锁着的，写着 **需要团队许可证：个人许可证不会发送任何通知。** 并有到 Licence 部分的链接。见 [手机上的通知](./working-as-a-team.zh.md#手机上的通知)。
 
 九个开关，默认全开：
 
@@ -350,7 +353,7 @@ key 对下一个会话生效，不用重启。保存过的 key 不会再显示�
 | **New version** | Goalyx 出了新版本（每个版本一次）。 | 方便时更新，见 [About & updates](#about--updates)。 |
 | **Licence ending** | 这个 Goalyx 的许可证还有 14 天到期时，以及还有 3 天时（各一次）。 | 让它延期，或者在 [Licence](#licence) 里输入另一个密钥。 |
 
-关掉你不想要的。这些开关对所有渠道都一样生效。
+关掉你不想要的。这些开关对所有渠道都一样生效，包括 Web Push；只有 **Licence ending** 例外，它只发到 Telegram 和 Discord。
 
 ## Access
 
@@ -359,6 +362,21 @@ key 对下一个会话生效，不用重启。保存过的 key 不会再显示�
 token 只显示一次；复制下来，私下交给对方。在手机或笔记本上打开 Goalyx 的地址，把它贴进登录页：那个浏览器会记住 90 天（**⚙ → Sign out** 忘掉它）。命令行用 `GOALYX_TOKEN`；`goalyx access` 列出所有人，`goalyx access add <name>` 和 `goalyx access revoke <id>` 和页面上的按钮一样。
 
 Access 打开后，每个人做的事都记在自己名下：goal 页面会写谁要的这个 goal、谁批准了它的 Brief，Inbox 的条目会写谁回答的。从 Telegram 或 Discord 来的回答不带名字。**Revoke** 立刻收回 token，所有设备上都失效；收回最后一个就等于关掉 Access。token 只以指纹形式存在数据旁边的 `access.json` 里，不进事件日志，也不随 Transfer 走。Access 是给已经和你共用一个 tailnet 的人准备的轻量锁，不是把 Goalyx 暴露到公网的理由（见 [remote-access.md](../operate/remote-access.md#give-each-person-a-token)）。
+
+团队成员通过团队的云端打开这台电脑时不需要 token：云端让他登录，由这里的 Goalyx 决定他能做什么（见 [谁能做什么](./working-as-a-team.zh.md#谁能做什么)）。Access 仍然守着这台电脑自己的地址和你的 tailnet。
+
+## Cloud
+
+只在持有团队许可证的电脑上才有，位于 Access 之后。从云端，你的团队能看到这台电脑的 goal 并替它们回答。更改这台电脑本身的事（它的设置和其中的 key、登录、Access、安装、它的文件夹）只属于它的所有者，而且每次都需要一个 passkey：由所有者在云端的网页应用里创建，并在这一页上确认。一次确认有效 30 分钟。这一页本身在这台电脑上打开时不要 passkey。见 [Passkey](./working-as-a-team.zh.md#passkey)。
+
+![Settings 的 Cloud：一个等待确认的 passkey、一个已确认的，以及最近用它确认过的内容](images/settings-cloud.png)
+
+- **等待确认**（Waiting to be confirmed）：在云端创建、还不起作用的 passkey，每个都带名字、一个短代码、谁在什么时候创建的。**确认…** 会先问你：只有当它是你自己刚刚创建的、并且云端页面显示的代码一致时才确认，然后按 **确认通行密钥**。从此持有这个 passkey 的人就能从云端更改这台电脑。同一时间最多有五个在等待。
+- **已确认的通行密钥**（Confirmed passkeys）：起作用的 passkey，每个都写着上次使用的时间。一个都没有时，云端什么也改变不了这台电脑。
+- **移除**（Remove）：在这里忘掉一个 passkey，无论是在等待的还是已确认的。仍然有效的确认立即结束。passkey 本身还留在它所在的手机或电脑上，可以在那里删除。
+- **最近用通行密钥确认的**（Confirmed with a passkey lately）：按从新到旧，列出用 passkey 放行过的内容：每次确认，连同谁请求的、它有效到什么时候，以及它有效期间做的每个更改（只读的调用不列出）。保留最近一百条。云端不会知道这个列表。
+
+从云端来的请求既不能确认也不能移除 passkey：这只能在这里、在这台电脑上做。
 
 ## Safety
 
@@ -374,13 +392,13 @@ Access 打开后，每个人做的事都记在自己名下：goal 页面会写�
 
 从版本 4 起，在应用和二进制安装里，由[许可证](#licence)决定其中哪些可以打开。许可证不允许的功能，它的开关显示为锁定，写着 **Not in this licence**，并带有到 Licence 一节的链接，那里列出许可证允许的功能。这时不管开关怎么设，功能都是关的；开关的值保留不变：许可证允许之后，它就按你原来的设置重新生效。之前用这个功能建的 goal 仍然可以打开，新的会被拒绝。
 
-- **Conversation on the goal page**：goal 页面和它的 Brief 页面右下角的泡泡，打开一条与这个 goal 的 **Explainer** 的 Conversation —— goal 所用编码智能体的一个只读会话，在页面旁边的小窗里回答你关于 goal 的代码和 Goalyx 对它的记录的问题。它用的模型是预设里的 **Conversation** 一行。关着时：没有泡泡，也没有 Conversation 标签页；已有的 Conversation 会保留，再打开时回来。见 [Conversation](./while-it-runs.zh.md#conversation)。
+- **Conversation on the goal page**：goal 页面和它的 Brief 页面右下角的泡泡，打开一条与这个 goal 的 **Explainer** 的 Conversation —— goal 所用编码智能体的一个只读会话，在页面旁边的小窗里回答你关于 goal 的代码和 Goalyx 对它的记录的问题。它用的模型是预设里的 **Conversation** 一行。关着时：没有泡泡，也没有**对话**标签页；已有的 Conversation 会保留，再打开时回来。见 [Conversation](./while-it-runs.zh.md#conversation)。
 - **Motion studio video engine**：影片 goal 在 New goal 表单上多一个 **Engine** 选择，除了 Video skills 那个 pack，还能选 **motion-studio** 引擎（确定性渲染加 critique 循环，见 [动效工作室](./motion-studio.zh.md)）；它自带的 skill 会出现在 Extensions 目录里，doctor 也会为它检查 ffmpeg 和 Chromium。关着时和以前一样，只有 Video skills pack。
 - **Figure goals**：一种自己的 goal 类型 —— 日常物件和机器的可交互等轴测图，每张一个网页，由 Figure 包（Colorfigures 或 iso-glow）画出来，任务落地时由 Goalyx 在无头浏览器里打开检查。开着时：goal 类型里有 **Figures**，Skills 下有 **Figure skills**，命令行接受 `--nature figure`，doctor 会检查相关工具。关着时：这些都不出现；之前做的 figure goal 仍能打开。见 [Figure goal](./figures.zh.md)。
 - **Diagram goals**：一种自己的 goal 类型 —— 编辑风格的图（架构、流程、时序、时间线、图表），每张一个网页加旁边的 SVG，由 Diagram 包（diagram-design）画出来，任务落地时由 Goalyx 在无头浏览器里打开检查；文档和代码 goal 也能带 diagram 任务。开着时：goal 类型里有 **Diagrams**，Skills 下有 **Diagram skills**，命令行接受 `--nature diagram`，doctor 会检查相关工具。关着时：这些都不出现；之前做的 diagram goal 仍能打开。见 [Diagram goal](./diagrams.zh.md)。
 - **Deck goals**：一种自己的 goal 类型 —— 原生可编辑的 PPTX 幻灯片（路演、课件、汇报、文档变幻灯片），由 Deck 包（PPT Master）在 Goalyx 维护的 Python 环境里做出来，Brief 代替技能的两阶段确认。开着时：goal 类型里有 **Slides**，Skills 下有 **Deck skills**，命令行接受 `--nature deck`，doctor 会检查 uv、环境和 Chromium。关着时：这些都不出现；之前做的 deck goal 仍能打开。见 [Deck goal](./decks.zh.md)。
 - **Adjust the result**：已完成 goal 页面上的一张卡片，接收你对结果的意见 —— 要改什么，可以附图片或文件 —— 由 goal 自己去做：当初干活的会话从停下的地方接着来，或者在做完的任务后面加一个任务，或者失败的 goal 把失败的任务重新跑一遍。检查和审查会重新跑，输出文件夹和已开的 pull request 会拿到新结果，改之前的结果会保留。费用算在 goal 上，在它的预算之内。关着时：没有这张卡片；已经做过的调整留在 goal 上。见[调整结果](./getting-the-result.zh.md#调整结果)。
-- **Editor on video goals**：HyperFrames goal 的 **Workspace & preview** 卡片每个项目文件夹多一行 **Editor** —— 由 Goalyx 作为预览应用启动的 HyperFrames 浏览器编辑器（时间轴、检查器、字幕、导出），goal 进行中和完成后都能开，和任何预览一样在你的 tailnet 上；motion-studio goal 则每部片一行，打开拖条页。完成的 HyperFrames goal 多一张 **Re-render** 卡片：你改完之后重新渲染，之前的成果保留，改动提交，新文件交付，不开会话。关着时：没有 Editor 行、没有拖条页、没有 Re-render；已经做的改动留在 goal 的文件夹里。见[编辑器](./editor.zh.md)。
+- **Editor on video goals**：HyperFrames goal 的 **工作区与预览**（Workspace & preview）卡片每个项目文件夹多一行 **编辑器**（Editor）—— 由 Goalyx 作为预览应用启动的 HyperFrames 浏览器编辑器（时间轴、检查器、字幕、导出），goal 进行中和完成后都能开，和任何预览一样在你的 tailnet 上；motion-studio goal 则每部片一行，打开拖条页。完成的 HyperFrames goal 多一张 **重新渲染**（Re-render）卡片：你改完之后重新渲染，之前的成果保留，改动提交，新文件交付，不开会话。关着时：没有编辑器行、没有拖条页、没有重新渲染卡片；已经做的改动留在 goal 的文件夹里。见[编辑器](./editor.zh.md)。
 
 ## Engine (install)
 
@@ -408,24 +426,37 @@ Access 打开后，每个人做的事都记在自己名下：goal 页面会写�
 
 主题和浅色／深色模式，只对这个浏览器生效：每个人、每台设备可以各选各的，改动立即生效，不需要按 **Save**。在某个主题下按 **Make a copy**，会把它写成一个文件，供你手动修改。怎样选主题、怎样做自己的主题，见 [主题](./themes.zh.md)。
 
+![Settings 的 Appearance：内置主题、浅色或深色、语言，以及怎样做自己的主题](images/appearance.png)
+
+**语言**（Language）：**English**、**中文** 或 **跟随这个浏览器**（Same as this browser；默认，浏览器要求中文页面时显示中文，否则显示英文）。它和主题一样保存在这个浏览器里，立即生效，不用刷新。帮助页面上的切换和模版的 **EN / 中文** 改的是同一个设置，所以指南和模版都跟着它走。还没翻译的页面仍然是英文，Goalyx 自己写的东西也是：引擎的消息、Inbox 项的文字、goal 活动记录里各行带的原因和消息（这些行本身跟着语言走），以及命令行。
+
 ## Licence
 
-许可证（licence）决定谁可以在一台电脑上运行 Goalyx：到哪一天为止、可以用在几台电脑上、可以打开哪些试用功能（[Beta](#beta)）。你拿到的是一个密钥：六组，每组五个字母或数字。
+许可证（licence）决定谁可以在一台电脑上运行 Goalyx：哪种模式（单人或团队）、到哪一天为止、可以用在几台电脑上、可以用哪类账号、可以打开哪些试用功能（[Beta](#beta)）。你拿到的是一个密钥：六组，每组五个字母或数字。团队成员拿不到密钥：他们用配对码来配对自己的电脑（[团队协作](./working-as-a-team.zh.md)）。
 
-![Settings 的 Licence：一个有效的 solo 许可证，显示到期日、电脑数和可用的试用功能，以及密钥输入框、Check again 和 Release this computer](images/settings-licence.png)
+![Settings 的 Licence：一个有效的 solo 许可证，显示它允许的账号类型、到期日、电脑数和可用的试用功能，以及密钥输入框、Check again 和 Release this computer](images/settings-licence.png)
 
 这一节先说明许可证在这台电脑上的状态：
 
-- **This computer holds no licence.** 这里没有输入过密钥，或者许可证服务没有接受输入的密钥。
-- **This computer holds an active licence.** 许可证有效。
-- **The licence on this computer has ended**（已到期）、**is suspended**（已暂停）或 **was revoked**（已撤销）。三者效果相同，见下文。
-- **The licence service has not been reached for more than 7 days.** Goalyx 每次启动时和每天各向许可证服务查询一次；没有回音时，许可证还能再用 7 天。让这台电脑连上网，然后按 **Check again**。
+- **这台电脑没有许可证。** 这里没有输入过密钥，或者许可证服务没有接受输入的密钥。签发方给许可证换了新密钥之后，旧密钥会在下一次检查时被拒绝，提示 *This is not a licence key.*：输入新密钥即可，它会重新占用这台电脑原来的名额。
+- **这台电脑有一个有效的许可证。** 许可证有效。
+- **这台电脑上的许可证已到期。**、**这台电脑上的许可证已暂停。** 或 **这台电脑上的许可证已被吊销。** 三者效果相同，见下文。
+- **已经超过 7 天没联系上许可证服务。** Goalyx 每次启动时和每天各向许可证服务查询一次；没有回音时，许可证还能再用 7 天。让这台电脑连上网，然后按 **再检查一次**（Check again）。
 
-下面是许可证的内容：**Mode**（模式）、**Ends**（到期日，没有期限时显示 **No end date**）、**Computers**（已用在几台电脑上，最多几台）、**Early features**（它允许的试用功能）、**Key**（密钥的最后五位）、**This computer**（许可证服务记下的这台电脑的名字）、**Last checked**（上次查询的时间），以及上次查询没成功时的 **Last error**。
+下面是许可证的内容：**模式**、**连接方式**（它允许这台电脑用哪类账号：**订阅登录**，用编码智能体自己的订阅登录的账号；**API key**，一个 API key 加上它自己的 endpoint 的账号；或者两类都可以）、**到期**（到期日，没有期限时显示 **没有到期日**）、**电脑**（已用在几台电脑上，最多几台）、**抢先体验功能**（它允许的试用功能）、**密钥**（密钥的最后五位）、**这台电脑**（许可证服务记下的这台电脑的名字）、**上次检查**（上次查询的时间），以及上次查询没成功时的 **上次出错**。
 
-- **Enter key**：输入或粘贴密钥，大小写都行，带不带连字符都行，输入框会把它显示成五个一组。Goalyx 把密钥连同这台电脑的指纹、名字、Goalyx 的版本和操作系统发给许可证服务，不发送任何 goal 的内容。服务拒绝这个密钥时，原因显示在输入框下面，例如这个密钥已经用满了它允许的电脑数。已经有密钥时，按钮显示为 **Replace key**；服务接受新密钥之前，原来的密钥一直保留。
-- **Check again**：向许可证服务查询许可证现在的状态，例如在它被延期之后。
+- **输入密钥**（Enter key）：一个输入框接受三种东西，按形状区分。输入或粘贴都行，大小写都行，带不带连字符都行；密钥会显示成五个一组。
+  - **单人密钥**：激活这台电脑。
+  - **团队密钥**：由团队所有者输入一次。许可证服务先回答 *This is a team key. Enter it with the email of the team's owner.*，随后出现第二个输入框 **团队所有者的邮箱**：填上后再按一次按钮。这样就在云端创建了团队，并把这台电脑配对为所有者的电脑。
+  - **配对码**：十个字母和数字，团队成员在云端网页应用的团队页面上拿到。它把这台电脑配对为这个成员的电脑。
+
+  Goalyx 把你输入的内容连同这台电脑的指纹、名字、Goalyx 的版本和操作系统发给许可证服务，不发送任何 goal 的内容。服务拒绝时，原因显示在输入框下面，例如这个密钥已经用满了它允许的电脑数。已经持有许可证时，按钮显示为 **更换密钥**；服务接受新的之前，原来的一直保留：一台电脑同一时间只持有一个许可证；单人电脑输入团队密钥或配对码后会变成团队的，goal 都留着。
+- **再检查一次**：向许可证服务查询许可证现在的状态，例如在它被延期之后。
 - **Release this computer…**：让出这台电脑在许可证上占的名额，这样密钥可以用在另一台电脑上；这台电脑上的密钥随之被忘掉。执行前会先问你。
+
+![团队电脑上的 Settings → Licence：团队、你的角色、已占的席位、已连接的云端、Check again 和 Leave the team](images/settings-licence-team.png)
+
+**在团队的电脑上**，这一节还会显示 **团队**、你在其中的角色 **你的角色**（**所有者** 或 **成员**）、已占的 **席位**（只显示给团队所有者，邀请和移除成员的是他），以及 **云端**：和团队云端的连接状态，**已连接**、**正在连接…**、**未连接**，或者 *这个 Goalyx 版本太旧，云端用不了：请更新到 …。* 成员的电脑不持有密钥，所以不显示密钥。**退出团队…**（Leave the team…）取代了 **Release this computer…**：它取消这台电脑的配对并忘掉它的许可证；goal 留在这里，团队页面会把显示过的内容保留 30 天。之后可以输入单人密钥或新的配对码。连不上许可证服务时什么都不会改变：电脑留在团队里，错误信息会说明这一点。
 
 这台电脑没有许可证时，[Setup 页面](./your-first-goal.zh.md#检查-setup-页面)上也有同一个输入框。
 
@@ -441,7 +472,7 @@ Access 打开后，每个人做的事都记在自己名下：goal 页面会写�
 
 更新对话框：
 
-- **Update**：不再启动新会话，运行中的会话跑完，然后 Goalyx 更新并重启。页面会自己重新加载；其他开着的 Goalyx 页面（在这台电脑或手机上）也会在新版本启动后一分钟内自己重新加载。有尚未保存的编辑（Brief、新 goal、文件夹的 Learnings）的页面会改为显示横幅，等你保存或按 **Refresh page** 后才重新加载。下载失败或与发布的校验和不符时，什么都不会改变。换回旧版本不会让数据库回退：升级混合编码智能体数据前先备份；要运行旧程序，必须恢复匹配的升级前备份。新版本用过的数据文件夹，旧版本照样会打开，并显示其中它读得懂的部分。横幅会写 *This data folder was last used by a newer Goalyx (…): update Goalyx to see everything*。含有它读不懂的记录的 goal 会说明有几条记录没有显示；在你更新之前，Goalyx 不会继续处理它。在你更新之前，这样的 goal 不能导出（[Transfer](./moving-to-a-new-computer.zh.md#export)）。
+- **Update**：不再启动新会话，运行中的会话跑完，然后 Goalyx 更新并重启。页面会自己重新加载；其他开着的 Goalyx 页面（在这台电脑或手机上）也会在新版本启动后一分钟内自己重新加载。有尚未保存的编辑（Brief、新 goal、文件夹的 Learnings）的页面会改为显示横幅，等你保存或按 **Refresh page** 后才重新加载。下载失败或与发布的校验和不符时，什么都不会改变。换回旧版本不会让数据库回退：升级混合编码智能体数据前先备份；要运行旧程序，必须恢复匹配的升级前备份。新版本用过的数据文件夹，旧版本照样会打开，并显示其中它读得懂的部分。横幅会写 *这个数据文件夹最后由更新版的 Goalyx（…）使用：更新 Goalyx 后才能看到全部内容。* 含有它读不懂的记录的 goal 会说明有几条记录没有显示；在你更新之前，Goalyx 不会继续处理它。在你更新之前，这样的 goal 不能导出（[Transfer](./moving-to-a-new-computer.zh.md#export)）。
 - **Update immediately without waiting — interrupts running agents**：只有等不了时才勾选。
 - **I understand: update to Goalyx X without a licence**：在应用和二进制安装里，当新版本是一个新的主版本（只有持有许可证才能新建 goal）而这台电脑没有有效许可证时显示。对话框会说明这意味着什么：更新之后，在输入许可证密钥之前，不能新建 goal，也不能开始 Follow-up、定时运行和 Adjustment；进行中的 goal 也会等着，因为更新会重启 Goalyx。可以先在 [Licence](#licence) 里输入密钥，更新后它依然保留。勾选之后 **Update to X** 才可以按。
 - **Not now** 关闭对话框。

@@ -24,7 +24,7 @@ Clarifier 在渲染之前先把一支片需要的东西定下来：主题或产�
 
 每个任务都被评两次：worker 先批评自己的 contact sheet，然后任务审查者打开这些 sheet，给 **七个维度**打 1–10 分（hook、readability、motion、variety、composition、brand、sound）；每个维度都到 8 分以上任务才落地。分数显示在任务抽屉里，并标出比上一次的变化，和 motion-studio 的片一样。
 
-goal 进行中和完成后，它页面上的 **Editor** 一行会在项目上打开 HyperFrames 的浏览器编辑器；goal 结束后，**Re-render** 在你改完之后把片重新做出来。见[编辑器](./editor.zh.md)。
+goal 进行中和完成后，它页面上的 **Editor** 一行会在项目上打开 HyperFrames 的浏览器编辑器；goal 结束后，**重新渲染**（Re-render）在你改完之后把片重新做出来。见[编辑器](./editor.zh.md)。
 
 ## What you get
 
@@ -38,4 +38,4 @@ goal 进行中和完成后，它页面上的 **Editor** 一行会在项目上打
 
 ## Templates
 
-五个内置[模版](./templates.zh.md)用正确的设置开一个 HyperFrames goal：**旁白讲解片**（本机合成的声音、字幕、节奏）、**字幕短片**（你附的录像，剪出字幕和钩子）、**图片影片**（你的图片，一拍一张，每张一句）、**产品 reel（HyperFrames）**和**发布短片（/brag）**。
+五个内置[模版](./templates.zh.md)用正确的设置开一个 HyperFrames goal：**旁白讲解片**（本机合成的声音、字幕、节奏）、**字幕短片**（你附的录像，剪出字幕和钩子）、**图片影片**（你的图片，一拍一张，每张一句）、**产品 reel（HyperFrames）** 和 **发布短片（/brag）**。

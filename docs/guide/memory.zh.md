@@ -43,7 +43,7 @@ Goalyx 建的 bank 还会得到 Hindsight 自带集成所维护的五张 knowled
 
 ## 看到它
 
-- goal 页面在基本信息下面写着 **Memory: 3/4 recalled · wrote back 6**（或者服务器没有回应）。Overview 标签页上的 **Remembered** 展开后能看到每个阶段被告知了什么——bank 的原话，回答没有及时到达的那些标着 **the memories themselves**——以及这个 goal 写回了多少份文档。**Activity** 列出每一次询问和写入。
+- goal 页面在基本信息下面写着 **记忆：召回 3/4 · 写回 6**（或者 **记忆：服务器没有回应**）。**概览** 标签页上的 **记忆召回**（Remembered）展开后能看到每个阶段被告知了什么——bank 的原话，回答没有及时到达的那些标着 **记忆原文**——以及这个 goal 写回了多少份文档。**活动** 标签列出每一次询问和写入。
 - 在 **Learnings** 页面上，最上面的 **Memory** 一行显示服务器的状态，它下面每个文件夹的卡片显示它的 bank（`coding-agent::<folder>`）和一个 **Memory** 开关：关掉后，这个文件夹的 goal 既不读也不写 bank。**Yours, everywhere** 卡片上显示的是你自己的 bank `foundry::person`。
 - Hindsight 自己的控制台（服务器的 9999 端口）能看到各个 bank、里面的记忆，以及整理归纳的结果。
 

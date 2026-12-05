@@ -28,10 +28,10 @@
 - 任务的程序（这次尝试可能会失败）、Docker 服务或容器（整个容器都会停，数据保留）、你自己加的 serve，或者你自己的程序（先收到 SIGTERM，几秒后还在就 SIGKILL）。
 - Goalyx 自己、把 Goalyx 带到你其它设备上的那条 serve（以及你打开这个页面所经过的那条）、系统程序和其它用户的程序都没有按钮：按钮的位置换成一个带锁的灰色标签，写明原因。
 
-停掉属于某个 goal 的东西，会记录在那个 goal 的 **Activity** 里。
+停掉属于某个 goal 的东西，会记录在那个 goal 的 **活动**（Activity）标签里。
 
 ## 从启动不了的 preview 过来
 
-preview 因为 `EADDRINUSE` 停下时，它的卡片会写出是谁占着那个端口，能释放时附带 **Stop & release**，**Ports →** 会打开这个页面并定位到那个端口。Goalyx 不会自己重启 preview：端口空出来后按 **Start preview**。
+preview 因为 `EADDRINUSE` 停下时，它的卡片会写出是谁占着那个端口，能释放时附带 **Stop & release**，**端口 →**（Ports →）会打开这个页面并定位到那个端口。Goalyx 不会自己重启 preview：端口空出来后按 **启动预览**（Start preview）。
 
 在终端里，`goalyx ports` 会打印同样的列表（`--all` 显示全部，`--json` 输出数据）；停止操作在页面上做。

@@ -8,7 +8,7 @@ Goalyx ships a set of templates for each kind of goal, from a bug fix or a READM
 
 ## Starting from a template
 
-On the New goal form, under *What kind of goal is this?*, **Start from a template…** opens the templates in a dialog: by kind, starting on the kind you chose (every kind while the form still says *Auto*), with a search. Each card names the template, says what it is for and how many inputs it asks. **EN / 中文** switches the language the templates are shown in; this browser remembers it.
+On the New goal form, under *What kind of goal is this?*, **Start from a template…** opens the templates in a dialog: by kind, starting on the kind you chose (every kind while the form still says *Auto*), with a search. Each card names the template, says what it is for and how many inputs it asks. **EN / 中文** switches the language the templates are shown in. It is the same choice as **Language** in [Settings → Appearance](./settings.md#appearance): the switch changes the language of the whole of Goalyx in this browser, the form included, without a reload and without losing what you typed. Until you choose, the templates follow the browser's language, Chinese when it asks for Chinese.
 
 Press a card and three things happen:
 

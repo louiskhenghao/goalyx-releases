@@ -14,7 +14,7 @@ What each one means and what to press: [When Goalyx needs you](./when-goalyx-nee
 
 Probably not. Check in this order:
 
-1. **A yellow banner "Usage limit reached"?** The named coding agent reached its usage limit. Goals on the other coding agent can continue. Goalyx retries at the reported time, or after a delay when no reset is supplied; a retry time does not guarantee recovered quota. With another account of that coding agent free, **Switch to *account* and continue** on the banner goes on there ([Several accounts](./costs-and-usage.md#several-accounts)).
+1. **A yellow banner "*Claude Code* usage limit — new sessions paused"?** The coding agent it names reached its usage limit. Goals on the other coding agents can continue. The banner says when Goalyx retries: at the reported time, or after a delay when no reset is supplied; a retry time does not guarantee recovered quota. **Resume now** on the banner starts sessions again at once. With another account of that coding agent free, **Switch to *account* and continue** on the banner goes on there ([Several accounts](./costs-and-usage.md#several-accounts)).
 2. **The Inbox.** A number on the tray icon next to **New goal** means something waits for you.
 3. **The task's live log** (goal page → **Tasks** → click the running task). Claude sessions can show `⏱ sub-agent still working · 5m 10s`; Codex uses separate Goalyx-managed Planner sessions and does not emit that native sub-agent heartbeat. Planning often takes 2 to 8 minutes with little output.
 4. **The Agents page.** Goalyx-owned running sessions show known activity. External Codex history can show **status unknown**; it cannot prove a process is running.
@@ -78,7 +78,7 @@ Goalyx rates each task **simple**, **standard** or **complex** when it writes th
 
 ## Can I use it from my phone?
 
-Yes, if Goalyx's computer stays on and you make it reachable, for example over Tailscale: see [remote-access.md](../operate/remote-access.md). The pages work at phone width. Set **Link base URL** in Settings so notifications link straight to the goal ([Notifications](./settings.md#notifications)).
+Yes, if Goalyx's computer stays on and you make it reachable, for example over Tailscale: see [remote-access.md](../operate/remote-access.md). The pages work at phone width. Set **Link base URL** in Settings so notifications link straight to the goal ([Notifications](./settings.md#notifications)). With a team licence there is a second way: the cloud's web app at app.goalyx.ai, with the team's Inbox, its goals and notifications on the phone, and nothing to set up on your network ([Working as a team](./working-as-a-team.md)).
 
 ## Can I close the browser or turn off the computer?
 

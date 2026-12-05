@@ -68,6 +68,7 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | `workflow.investigationMaxMinutes` | `20` | `GOALYX_INVESTIGATION_MAX_MINUTES` | Time cap of that investigation, in minutes. |
 | `accounts.autoSwitchClaude` | `false` | — | When the current Claude account's usage limit stops a session, new sessions move to the next signed-in Claude account and the stopped session resumes there; off = new sessions pause until the limit resets. Turned on from the Accounts page, which quotes the provider's terms first. |
 | `accounts.autoSwitchCodex` | `false` | — | The same for Codex accounts. |
+| `accounts.monthlyCaps` | — | — | An API key's monthly cap in dollars, by account id, set on the Accounts page. Reached, the key rests until the 1st of next month: new sessions move to the next account with Auto switch on, or pause. |
 
 ## Skills
 
@@ -166,6 +167,7 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | `notifications.tailscale` | `auto` | `GOALYX_TAILSCALE` | auto: when Tailscale runs here, messages and the UI also carry tailnet links, and Goalyx serves its own and the previews' ports with `tailscale serve`; off: never. |
 | `notifications.tailscaleHost` | — | `GOALYX_TAILSCALE_HOST` | This computer's tailnet name, when it should not be read from `tailscale status`. |
 | `notifications.telegramActions` | `true` | — | Telegram messages about something that waits for you carry buttons (Retry, Skip, Continue, Approve…) and take a reply in words; Goalyx reads the bot's updates while it is on. One bot per Goalyx instance. |
+| `notifications.webPush` | `true` | — | Web Push, on a team's Instance: what the switches below allow also goes to the team's cloud, which delivers it to the phones of the members it is for. Does nothing with a solo licence. |
 | `notifications.onEscalation` | `true` | — | Notify when something needs you (Inbox). |
 | `notifications.onInterview` | `true` | — | Notify when Clarify asks an interview round. |
 | `notifications.onBriefReady` | `true` | — | Notify when a Brief waits for your approval (one the engine approves itself never notifies). |
@@ -219,6 +221,7 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | `GOALYX_RELEASES_URL` | The GitHub Releases API address the update check reads (default: the public goalyx-releases repository). |
 | `GOALYX_LICENCE_URL` | In a checkout only: the licence service's address, in place of the one built in (ADR-0131), for developing the licence check. The app and the binary ignore it. |
 | `GOALYX_LICENCE_PUBLIC_KEY` | In a checkout only: the public key (Ed25519, raw, base64url) the licence service's entitlements are read with, in place of the one built in (ADR-0131). The app and the binary ignore it. |
+| `GOALYX_CLOUD_APP_URL` | In a checkout only: the address of the cloud's web app, in place of the one built in (https://app.goalyx.ai), for developing against a cloud of your own (ADR-0138). A passkey then counts only when it is used on a page at that address, and that address's host name is the passkey's relying party. The connection to the cloud follows GOALYX_LICENCE_URL. The app and the binary ignore it. |
 | `GOALYX_ROOT` | The folder with Goalyx's own files (roles, catalog, templates, the built UI) when they are not beside the executable or in the checkout (ADR-0104). |
 | `GOALYX_APP_SHELL` | Set to 1 by the macOS menu bar app (ADR-0105): the engine writes where it listens to ~/.goalyx/app.json, stops when the app does, and a self-update hands the downloaded release to the app to install. |
 | `GOALYX_LOGIN_ITEM` | off = the macOS app does not make itself a login item on its first launch. |

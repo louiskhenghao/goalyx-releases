@@ -32,13 +32,13 @@ Diagrams 是媒体类 goal：表单会切到 **Simple** 并勾上 **Fast mode**�
 
 每张图是一个自包含的 `.html` 页面，**提交在仓库里**，位置是 `docs/diagrams/<name>.html`（除非你的仓库把图放在别处），旁边是它的 SVG `docs/diagrams/<name>.svg`；push、pull request 或自动合并都带着这两个文件。分支上还会记录一份清单：图的种类、展示什么、假设了什么。Goalyx 自己渲染的 PNG（两倍像素）放在进度文件夹的 `artifacts/` 下（从不进 git）；可选的 **Output folder** 会收到它。
 
-任务落地时，Goalyx 自己在无头浏览器里打开页面：抛错、打出错误日志或没有 SVG 的页面会让任务失败、再来一轮；被技能自己的自检拒绝的页面也一样（它检查单文件是否安全、完整、可访问）。**Have a look** 卡片和任务抽屉会显示 Goalyx 拍的截图并链接到页面；抽屉的 **Files** 下列出页面和 SVG。点页面就在预览里运行它，它在一个碰不到 Goalyx 的沙箱里；**Source** 显示文件，**Open in a new tab** 单独打开。
+任务落地时，Goalyx 自己在无头浏览器里打开页面：抛错、打出错误日志或没有 SVG 的页面会让任务失败、再来一轮；被技能自己的自检拒绝的页面也一样（它检查单文件是否安全、完整、可访问）。**看一看**（Have a look）卡片和任务抽屉会显示 Goalyx 拍的截图并链接到页面；抽屉的 **文件（N）** 下列出页面和 SVG。点页面就在预览里运行它，它在一个碰不到 Goalyx 的沙箱里；**源码** 显示文件，**在新标签页打开** 单独打开。
 
 页面打开时会从 Google Fonts 加载字体，除非 Brief 选了系统字体；没有网络时图照样显示，只是用系统字体。在 Goalyx 之外，双击文件就行：它就是一个普通网页。
 
 ## 改一张图
 
-goal 完成后，小改动走 goal 页面上的 **Adjust the result**（beta，见[调整结果](./getting-the-result.zh.md#调整结果)）：*在网关和订单服务之间加上缓存*、*把队列作为重点*。画这张图的会话从停下的地方接着画；Goalyx 再次无头打开页面，并把之前的页面留在 **Before it** 下。要一张不同的图，或者 goal 的工作已经合并了，就用 follow-up：**Continue with a follow-up…**，用文字说明改动。新 goal 从做完的那个开始，所以 worker 能在原处找到页面和品牌文件。
+goal 完成后，小改动走 goal 页面上的 **调整结果**（Adjust the result；beta，见[调整结果](./getting-the-result.zh.md#调整结果)）：*在网关和订单服务之间加上缓存*、*把队列作为重点*。画这张图的会话从停下的地方接着画；Goalyx 再次无头打开页面，并把之前的页面留在 **之前的版本** 下。要一张不同的图，或者 goal 的工作已经合并了，就用 follow-up：**开一个后续 goal…**，用文字说明改动。新 goal 从做完的那个开始，所以 worker 能在原处找到页面和品牌文件。
 
 ## 致谢
 

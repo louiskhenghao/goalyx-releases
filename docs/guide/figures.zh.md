@@ -36,13 +36,13 @@ Colorfigures 的页面不带页脚，标签是技能画出来的那种大写字�
 
 每张图是一个自包含的 `.html` 文件，**提交进仓库**，默认在 `figures/<name>.html`（仓库已有存放此类页面的约定则跟约定），源码放在旁边的 `figures/<name>/` 下，以后的 goal 可以接着改；push、pull request 或自动合并都会带上这个页面。分支上还记录一份清单：这张图展示什么、每个按钮做什么。worker 自己的截图留在进度文件夹的 `artifacts/` 下（不进 git）；可选的 **Output folder** 收到的是这些截图，不是页面。
 
-任务落地时，Goalyx 自己会在无头浏览器里打开这个页面：抛出错误、打印错误或什么都没画出来的页面会让任务失败，于是再来一轮。**Have a look** 卡片和任务抽屉里显示 Goalyx 拍的截图——合起来的物件，以及 Colorfigures 页面的透视图——卡片还直接链接到页面本身；抽屉在 **Files** 下列出它。点它会在预览里打开页面，是能跑的：拖动它、按它的按钮。**Source** 显示文件内容；**Open in a new tab** 单独打开它。页面在一个碰不到 Goalyx 的沙箱里运行，所以一张 figure 永远读不到你的会话，也调不了 Goalyx 的 API。
+任务落地时，Goalyx 自己会在无头浏览器里打开这个页面：抛出错误、打印错误或什么都没画出来的页面会让任务失败，于是再来一轮。**看一看**（Have a look）卡片和任务抽屉里显示 Goalyx 拍的截图——合起来的物件，以及 Colorfigures 页面的透视图——卡片还直接链接到页面本身；抽屉在 **文件（N）** 下列出它。点它会在预览里打开页面，是能跑的：拖动它、按它的按钮。**源码** 显示文件内容；**在新标签页打开** 单独打开它。页面在一个碰不到 Goalyx 的沙箱里运行，所以一张 figure 永远读不到你的会话，也调不了 Goalyx 的 API。
 
 iso-glow 的页面打开时会加载一个网页字体，3D 模式还会从 CDN 加载 three.js；Colorfigures 的页面什么都不加载。在 Goalyx 之外，双击文件就行：它是一个普通网页。
 
 ## 改一张 figure
 
-goal 完成后，小改动走 goal 页面上的 **Adjust the result**（beta，见[调整结果](./getting-the-result.zh.md#调整结果)）：*把门再开大一点*，*加一个退币口*，需要的话附一张图。画这张 figure 的会话从停下的地方接着画；Goalyx 再次在无头浏览器里打开页面检查，并把改之前的页面留在 **Before it** 下。要另一张 figure，或者 goal 的工作已经合并进去了，就用 follow-up 提：**Continue with a follow-up…**，把改动写成一句话。新 goal 从做完的那个接着来，worker 能在原处找到页面和它的源码。
+goal 完成后，小改动走 goal 页面上的 **调整结果**（Adjust the result；beta，见[调整结果](./getting-the-result.zh.md#调整结果)）：*把门再开大一点*，*加一个退币口*，需要的话附一张图。画这张 figure 的会话从停下的地方接着画；Goalyx 再次在无头浏览器里打开页面检查，并把改之前的页面留在 **之前的版本** 下。要另一张 figure，或者 goal 的工作已经合并进去了，就用 follow-up 提：**开一个后续 goal…**，把改动写成一句话。新 goal 从做完的那个接着来，worker 能在原处找到页面和它的源码。
 
 ## 致谢
 

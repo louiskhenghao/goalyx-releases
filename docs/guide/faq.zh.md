@@ -14,9 +14,9 @@ goal 运行起来后，Goalyx 只在少数几种情况下停下来问你：一�
 
 多半没有。按这个顺序检查：
 
-1. **有黄色横幅 "Usage limit reached" 吗？** 横幅所指的编码智能体到了用量上限，另一个编码智能体仍可继续。Goalyx 按报告的时间重试；没有重置信号时延后重试，重试时间不保证额度已经恢复。这个编码智能体的另一个账号可用时，点横幅上的 **Switch to *账号* and continue** 就在那个账号上继续（[多个账号](./costs-and-usage.zh.md#多个账号)）。
+1. **有写着"*Claude Code* 用量达到上限——新会话已暂停"的黄色横幅吗？** 横幅点名的编码智能体到了用量上限，其他编码智能体仍可继续。横幅写着 Goalyx 什么时候重试：按报告的时间；没有重置信号时延后重试，重试时间不保证额度已经恢复。横幅上的 **立即继续** 会马上重新开始会话。这个编码智能体的另一个账号可用时，点横幅上的 **切换到 *账号* 并继续** 就在那个账号上继续（[多个账号](./costs-and-usage.zh.md#多个账号)）。
 2. **Inbox。** **New goal** 旁边的托盘图标上有数字，说明有事在等你。
-3. **任务的实时日志**（goal 页面 → **Tasks** → 点正在运行的任务）。Claude 会话可能显示 `⏱ sub-agent still working · 5m 10s`；Codex 使用 Goalyx 单独管理的 Planner 会话，不会发出这种原生子代理心跳。规划常常要 2 到 8 分钟，期间输出很少。
+3. **任务的实时日志**（goal 页面 → **任务**（Tasks）→ 点正在运行的任务）。Claude 会话可能显示 `⏱ sub-agent still working · 5m 10s`；Codex 使用 Goalyx 单独管理的 Planner 会话，不会发出这种原生子代理心跳。规划常常要 2 到 8 分钟，期间输出很少。
 4. **Agents 页面。** Goalyx 自己运行的会话显示已知活动；外部 Codex 历史可能显示 **status unknown**，不能用它判断进程是否正在运行。
 5. 顶栏右侧的 **⚙ 菜单**显示 **Live**。如果 ⚙ 按钮上有红点、菜单里显示 **Reconnecting…**，说明页面和 Goalyx 失去了联系；刷新页面，并检查 Goalyx 是否还在运行。
 
@@ -26,10 +26,10 @@ goal 运行起来后，Goalyx 只在少数几种情况下停下来问你：一�
 
 Brief 本身不能改：一经批准就固定了。但你可以调整方向：
 
-- **在里程碑时**，写下你想改的，按 **Turn into a plan**。它会变成一条提示、修复任务或一个新决定。
-- **任务 blocked 时**，**Retry with hint** 告诉它换个做法。
-- 在 Overview 标签上**添加附件**；新会话会收到。
-- 从选定的任务 **Restart…** 一个已停止的 goal。
+- **在里程碑时**，写下你想改的，按 **变成计划**（Turn into a plan）。它会变成一条提示、修复任务或一个新决定。
+- **任务受阻时**，**带提示重试**（Retry with hint）告诉它换个做法。
+- 在 **概览** 标签上**添加附件**；新会话会收到。
+- 从选定的任务 **重启…**（Restart…）一个已停止的 goal。
 - 如果真要换方向，取消这个 goal，新建一个。已经做完的工作留在它的分支上。
 
 批准之前，一切都可以改：[批准 Brief](./approving-the-brief.zh.md)。
@@ -47,7 +47,7 @@ Brief 本身不能改：一经批准就固定了。但你可以调整方向：
 ## 我的文件在哪里？
 
 - **你自己的项目文件夹**在 goal 运行期间从不改动。goal 的 pull request 合并后，Goalyx 会（在安全时）把工作带进它，并删掉进度文件夹。
-- **工作成果**在它旁边的进度文件夹 `<project>-goalyx/<goal>/` 里，也在你项目里一个名为 `goal/…` 的分支上。在 goal 页面上用 **Open ▾** 打开。
+- **工作成果**在它旁边的进度文件夹 `<project>-goalyx/<goal>/` 里，也在你项目里一个名为 `goal/…` 的分支上。在 goal 页面上用 **打开 ▾** 打开。
 - **图片、视频和 CAD 导出件**放在你选的输出文件夹里，或者留在进度文件夹的 `artifacts` 文件夹里。
 - **附件**由 Goalyx 自己保存，从不放进你的项目。
 
@@ -59,18 +59,18 @@ Brief 本身不能改：一经批准就固定了。但你可以调整方向：
 
 - 你的文件夹保持原样。结果是一个单独的文件夹，你可以打开、使用、从中复制。
 - 如果 Goalyx 请求 **Initialize git here**，同意就好。它只是开始为这个文件夹记录历史。
-- 交付方式保持 **Local only**，直到有用 GitHub 的人和你一起设置。
+- 交付方式保持 **仅本地**（Local only），直到有用 GitHub 的人和你一起设置。
 
 ## 它会不问就推送吗？
 
-不会。默认的 **Local only** 把成果保留在本地分支；原生模型推理和已连接的工具仍会联系各自的服务。只有你选了 **Push branch**、**Open a PR** 或 **PR + auto-merge**，它才会推送或开 pull request，而且严格按 Delivery 标签上显示的步骤来。做任务的 AI 完全不能推送或部署：它要是试图这样做，Goalyx 会拦下并在 Inbox 里问你。见 [拿到结果](./getting-the-result.zh.md#交付方式)。
+不会。默认的 **仅本地** 把成果保留在本地分支；原生模型推理和已连接的工具仍会联系各自的服务。只有你选了 **推送分支**、**开 PR** 或 **PR + 自动合并**，它才会推送或开 pull request，而且严格按 **交付** 标签上显示的步骤来。做任务的 AI 完全不能推送或部署：它要是试图这样做，Goalyx 会拦下并在 Inbox 里问你。见 [拿到结果](./getting-the-result.zh.md#交付方式)。
 
 ## 怎么撤销？
 
-- **批准之前**：**Cancel goal**。什么都还没做。
-- **运行中或结束后**：你自己的文件夹从没被改过，所以那里没什么要撤销的。删除 goal（**⋯ → Delete goal…**）并勾选 **Also delete the branch**，就能丢掉这些工作。
-- **通过 Goalyx 合并之后**（**Open a PR** 或 **PR + auto-merge**）：在 Delivery 标签上按 **Revert…**。Goalyx 会开一个撤销这次合并的 pull request，你要求的话还会把它合并；见 [撤销已合并的 goal](./getting-the-result.zh.md#撤销已合并的-goal)。你自己合并的 goal：像撤销其它改动一样撤销它，比如在 GitHub 的 pull request 上按 **Revert**。
-- **某个任务出了错**：打开它按 **Restart from here**，或者从那个任务重启 goal。
+- **批准之前**：**取消 goal…**。什么都还没做。
+- **运行中或结束后**：你自己的文件夹从没被改过，所以那里没什么要撤销的。删除 goal（**⋯ → 删除 goal…**）并勾选 **同时从仓库删除分支 …**，就能丢掉这些工作。
+- **通过 Goalyx 合并之后**（**开 PR** 或 **PR + 自动合并**）：在 **交付** 标签上按 **撤销…**。Goalyx 会开一个撤销这次合并的 pull request，你要求的话还会把它合并；见 [撤销已合并的 goal](./getting-the-result.zh.md#撤销已合并的-goal)。你自己合并的 goal：像撤销其它改动一样撤销它，比如在 GitHub 的 pull request 上按 **Revert**。
+- **某个任务出了错**：打开它按 **从这里重启**，或者从那个任务重启 goal。
 
 ## 为什么任务是 "standard"？
 
@@ -78,7 +78,7 @@ Goalyx 写计划时，会把每个任务评为 **simple**、**standard** 或 **c
 
 ## 能在手机上用吗？
 
-能，只要运行 Goalyx 的电脑保持开机，并且你让它可以被访问，比如通过 Tailscale：见 [remote-access.md](../operate/remote-access.md)。页面在手机宽度下也能用。在 Settings 里设好 **Link base URL**，通知就会直接链接到 goal（[Notifications](./settings.zh.md#notifications)）。
+能，只要运行 Goalyx 的电脑保持开机，并且你让它可以被访问，比如通过 Tailscale：见 [remote-access.md](../operate/remote-access.md)。页面在手机宽度下也能用。在 Settings 里设好 **Link base URL**，通知就会直接链接到 goal（[Notifications](./settings.zh.md#notifications)）。有了团队许可证，还有第二种方式：app.goalyx.ai 上云端的网页应用，手机上就有团队的 Inbox、goal 和通知，你的网络上什么都不用设置（[团队协作](./working-as-a-team.zh.md)）。
 
 ## 能关掉浏览器或关机吗？
 
@@ -98,11 +98,11 @@ Goalyx 写计划时，会把每个任务评为 **simple**、**standard** 或 **c
 
 ## "over-delivered" 是什么意思？
 
-所有 **must** 检查都通过了（你要求的），**stretch** 检查也通过了（你在 Brief 上接受的额外项）。"Done" 只表示 must 检查通过了。
+goal 上的 **超额交付**（over-delivered）表示所有 **must** 检查都通过了（你要求的），**stretch** 检查也通过了（你在 Brief 上接受的额外项）。**完成** 只表示 must 检查通过了。
 
 ## goal 开始后还能补充信息吗？
 
-能。在 goal 的 Overview 标签的 **Attachments** 下添加文件或链接；每个新会话都会收到。要改变做出来的东西，用里程碑或提示（见 [批准后还能改计划吗？](#批准后还能改计划吗)）。
+能。在 goal 的 **概览** 标签的 **附件** 下添加文件或链接；每个新会话都会收到。要改变做出来的东西，用里程碑或提示（见 [批准后还能改计划吗？](#批准后还能改计划吗)）。
 
 ## 安装成应用后页面是旧的，也没有刷新按钮
 
@@ -114,7 +114,7 @@ Goalyx 写计划时，会把每个任务评为 **simple**、**standard** 或 **c
 
 ## 许可证到期后会怎样？
 
-从版本 4 起，以应用或二进制方式安装的 Goalyx 在没有有效许可证时不再开始新的工作：不能新建 goal，不能开始 Follow-up、定时运行和 Adjustment。别的都不会停：进行中的 goal 会跑完，停下的 goal 可以恢复，你做出来的东西都还能看。在最后 14 天里，Goals 页面顶部的提示会写明到期日；到期前 14 天和 3 天，各有一条消息发到你的通知渠道。在 Settings 的 [Licence](./settings.zh.md#licence) 里输入另一个密钥，或者在许可证延期后按 **Check again**。
+从版本 4 起，以应用或二进制方式安装的 Goalyx 在没有有效许可证时不再开始新的工作：不能新建 goal，不能开始 Follow-up、定时运行和 Adjustment。别的都不会停：进行中的 goal 会跑完，停下的 goal 可以恢复，你做出来的东西都还能看。在最后 14 天里，Goals 页面顶部的提示会写明到期日；到期前 14 天和 3 天，各有一条消息发到你的通知渠道。在 Settings 的 [Licence](./settings.zh.md#licence) 里输入另一个密钥，或者在许可证延期后按 **再检查一次**（Check again）。
 
 ## Foundry 去哪了？
 

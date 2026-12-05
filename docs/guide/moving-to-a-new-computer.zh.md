@@ -28,12 +28,12 @@
 
 ## Imported goals
 
-导入的 goal 是历史记录：你可以查看它的一切，也可以从它开始一个 Follow-up，但 Goalyx 不会运行、交付或盯着它。它的页面上有 **imported** 标记和一张 **Came from another computer** 卡片：
+导入的 goal 是历史记录：你可以查看它的一切，也可以从它开始一个 Follow-up，但 Goalyx 不会运行、交付或盯着它。它的页面上有 **已导入** 标记和一张 **来自另一台电脑**（Came from another computer）卡片：
 
 ![一个等待 Reattach 的导入 goal：来源、待 map 的仓库和 Reattach 按钮](images/goal-imported.png)
 
-- **Map repository** 把它指向这台电脑上的项目文件夹，并把它的分支放回去。
-- **Reattach**（只有未完成的 goal，且已经 map 之后）在这里给它建一个 progress folder 并继续进行。写出文件时被打断的工作会在新的会话里重新开始，失去的那次尝试也会还给它。已经通过检查、等着并入的任务在这里继续等着：它的分支会随文件一起过来，它会直接并入，不会重跑。如果这个 goal 在另一台电脑上还在跑，两边从此会各走各的：请先在那边停掉。
+- **指定仓库**（Map repository）把它指向这台电脑上的项目文件夹，并把它的分支放回去。
+- **接管**（Reattach；只有未完成的 goal，且已经指定仓库之后）在这里给它建一个 progress folder 并继续进行。写出文件时被打断的工作会在新的会话里重新开始，失去的那次尝试也会还给它。已经通过检查、等着并入的任务在这里继续等着：它的分支会随文件一起过来，它会直接并入，不会重跑。如果这个 goal 在另一台电脑上还在跑，两边从此会各走各的：请先在那边停掉。
 
 ## What does not travel
 

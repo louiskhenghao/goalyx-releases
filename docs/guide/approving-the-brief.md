@@ -2,11 +2,6 @@
 
 > English · [中文](./approving-the-brief.zh.md)
 
-## Limits by coding agent
-
-A Codex or Antigravity Brief shows time and execution limits, with dollar estimates and USD controls hidden. This applies to Simple and Expert views. The provider chosen at goal creation stays fixed when you approve or revise the Brief.
-
-
 The Brief is the plan. Goalyx writes it after reading your project and hearing your answers. Nothing is built until you approve it, and after you approve, Goalyx works on its own.
 
 You can edit almost everything on the Brief. Take five minutes: this is the cheapest moment to change your mind.
@@ -14,6 +9,10 @@ You can edit almost everything on the Brief. Take five minutes: this is the chea
 When a Brief is ready you get a **Brief ready** message, if notifications are set up. On Telegram, and on Discord with a bot, it carries **Approve and run…**, which first says the budget it sets and then approves the Brief as it stands, as **Approve & run** does here. A Brief with a blocking question left gets no such button: answer it on this page. See [Answering from Telegram](../operate/notifications.md#answering-from-telegram).
 
 ![The Brief page in Expert view: Understanding, Decisions, Areas and the plan](images/brief.png)
+
+## Limits by coding agent
+
+A Codex or Antigravity Brief shows time and execution limits, with dollar estimates and USD controls hidden. This applies to Simple and Expert views. The provider chosen at goal creation stays fixed when you approve or revise the Brief.
 
 ## Simple view and Expert view
 
@@ -114,13 +113,13 @@ The box at the bottom of the card is for what no question asked: a constraint, a
 
 ### Revise with answers
 
-Press **Revise with answers** to have Goalyx re-read the Brief and your project in the light of your decisions, notes included. Your unsaved edits are saved first. It proposes changes: tasks added, changed or dropped, checks, Areas, a new understanding. This takes a few minutes. The Claude session has a $3 cap; Codex uses ChatGPT quota without a USD cap.
+Press **Revise with answers** to have Goalyx re-read the Brief and your project in the light of your decisions, notes included. Your unsaved edits are saved first. It proposes changes: tasks added, changed or dropped, checks, Areas, a new understanding. This takes a few minutes, and goes on if you leave the page: the proposal waits on the card. The Claude session has a $3 cap; Codex uses ChatGPT quota without a USD cap.
 
-The proposal appears as a checklist under the card: one row per change, grouped as this page is (Understanding, Areas, Tasks, Checks, Assumptions, Questions), each saying what it does (**new**, **changed**, **dropped**, **filled in**) and what it touches. Untick what you do not want and press **Apply N selected**; nothing changes until you do, and the rows then say **applied** or **skipped**. A row opens its change in a window: every field with the words that went struck through and the words that came marked, as one text (**Inline**) or the old and the new text next to each other (**Side by side**); the window's **Include when applying** is the row's tick. **Discard** closes the proposal untouched. If Goalyx finds nothing to change, press **OK, mark applied**.
+The proposal appears as a checklist under the card: one row per change, grouped as this page is (Understanding, Areas, Tasks, Checks, Assumptions, Questions), each saying what it does (**new**, **changed**, **dropped**, **filled in**) and what it touches. Untick what you do not want and press **Apply N selected**; nothing changes until you do, and the rows then say **applied** or **skipped**. The applied changes are kept once you press **Save edits**. A row opens its change in a window: every field with the words that went struck through and the words that came marked, as one text (**Inline**) or the old and the new text next to each other (**Side by side**); the window's **Include when applying** is the row's tick. **Discard** closes the proposal untouched. If Goalyx finds nothing to change, press **OK, mark applied**.
 
 #### When it asks first
 
-When a decision leaves something open that Goalyx cannot safely assume, it asks before revising: a box titled **Before it revises, the Clarifier asks (round 1 of 2)** appears in the card, with questions in the same form as the [interview](./answering-the-interview.md#a-round): options with the recommended one first, **something else…**, **Anything else?** for a note, and **Send answers**, **Accept all recommended** and **Enough — propose now**. It asks at most two rounds, then proposes. Your answers and note become Decisions like interview answers; the proposal already honours them.
+When a decision leaves something open that Goalyx cannot safely assume, it asks before revising: a box titled **Before it revises, the Clarifier asks (round 1 of 2)** appears in the card, with questions in the same form as the [interview](./answering-the-interview.md#a-round): options with the recommended one first, **something else…**, **Anything else?** for a note, and **Send answers**, **Accept all recommended** and **Enough — propose now**. It asks at most two rounds, then proposes. Your answers and note become Decisions like interview answers; the proposal already honours them. Once you send a round, the revision goes on in the background like any Revise, and that round is closed: another tab or another member cannot answer it a second time.
 
 The round waits for you: it is still there after a reload, and a **Brief ready** goal page shows it too. **Cancel the revision** lets it go, and so does approving the Brief while it is open; the Brief stays as it is.
 
@@ -230,7 +229,7 @@ What to do when it pauses is in [When Goalyx needs you](./when-goalyx-needs-you.
 
 ### Draft with AI
 
-Wrote only a title? Press **Draft with AI** next to **Spec**. Goalyx writes the spec, fills the fields and proposes acceptance checks, from the title, the Brief and your project. If the task already has a spec, the button is **Suggest acceptance** and only proposes checks; your text is never overwritten. Either way Claude has a $2 session cap; Codex consumes ChatGPT quota without a USD cap, and you accept each proposed item with ✓ or all at once with **Accept all**.
+Wrote only a title? Press **Draft with AI** next to **Spec**. Goalyx writes the spec, fills the fields and proposes acceptance checks, from the title, the Brief and your project. If the task already has a spec, the button is **Suggest acceptance** and only proposes checks; your text is never overwritten. Either way Claude has a $2 session cap; Codex consumes ChatGPT quota without a USD cap. The draft is written on Goalyx's computer while you do something else, and the task says a read-only session is at work, with its live output: close the task, leave the page or reload, and its proposal waits on the task until you apply it or close it. A proposal is the same checklist as a Revise's (see [Revise with answers](#revise-with-answers)): every change ticked, one row each; untick what you do not want and press **Apply N selected**, or **Discard** it. Applied changes are on the page only until you press **Save edits**. A proposal nobody applied or closed is gone once Goalyx restarts: ask again. The same holds for **Draft tasks for this Area** on an Area without tasks.
 
 ### Acceptance for a task
 
@@ -316,6 +315,8 @@ At the bottom, in a bar that stays in view while you scroll:
 The bar also warns about Areas with no tasks (red) and decisions not applied to the plan (yellow). You can approve anyway.
 
 After you approve, the Brief can no longer be edited, and you go to the goal page: [While it runs](./while-it-runs.md).
+
+With a team licence, any member of the team can approve from the cloud's web app. While the computer is online, its own Brief page opens there, and everything on this page works as it does on the computer. While it is offline, the cloud shows the Brief as the computer last sent it, with **Approve and run**: the approval waits and is carried out once the computer is back, with the budget its Brief page would set, unless the goal no longer waits by then. Editing the Brief, and answering a question that blocks it, are done on the computer. The goal page says who approved it. See [Working as a team](./working-as-a-team.md#while-a-computer-is-offline).
 
 ## The Simple view of the Brief
 

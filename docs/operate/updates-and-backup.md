@@ -14,6 +14,7 @@ This page says where Goalyx keeps its state, how to back it up and restore it, a
 | **Shared skills** | `~/.agents/skills` | if you customized them |
 | **Your repositories** | wherever they are | your normal backups |
 | **Progress folders**: one per goal, next to each repository | `<repo>-goalyx/<goal>/` (`<repo>-foundry/<goal>/` for a goal made before 4.0.0) | until the goal is deleted |
+| **Home folder**: what belongs to the person, not to a data folder | `~/.goalyx/`: `config.json` (the data folder chosen), `licence.json` (the licence and, for a team's owner, the team key), `pairing.json` (a team's computer's device grant), `passkeys.json` (the passkeys confirmed for the cloud, and what they let through); the last three are readable by your user only | **yes**; a copy on another computer does not make it count as this one, and a team's pairing in it pairs nothing there: enter the team key with its email, or a new pairing code |
 | **GitHub login** (`gh`) | `~/.config/gh` | optional |
 | **Chromium** for the self-check | `~/Library/Caches/ms-playwright` on macOS, `~/.cache/ms-playwright` on Linux | no: **Install Chromium** downloads it again |
 
@@ -34,6 +35,8 @@ On macOS, the Claude login is in the Keychain, not in `~/.claude`.
 | `attachments/` | files and links attached to goals | yes, if you want them |
 | `skills-cache/`, `skills-trash/` | fetched skill sources; uninstalled skills (restorable) | optional |
 | `worktrees/`, `screenshots/` | work of goals created before 0.3.0 (before progress folders) | until those goals are delivered |
+| `folder-id` | the folder's id, which a team's cloud tells its goals apart by; a copy of the folder met on another computer or at another path gets a new one | keep with the whole data folder |
+| `cloud-actions.json` | on a team's computer, the actions members queued in the cloud that this folder has carried out, so none is carried out twice | keep with the whole data folder |
 | `update-restart.log` | output of Goalyx after it restarted itself for an update, where no service manager restarts it | no |
 
 ### Inside a progress folder's parent

@@ -1,8 +1,9 @@
-# Notifications: Telegram and Discord
+# Notifications: Telegram, Discord and Web Push
 
 Goalyx can send a short message to Telegram, Discord or both when something happens that you want to know about
-away from the keyboard. You set it up once in **Settings → Notifications**. This page covers the setup. What each
-kind of message means for the person running goals is in [docs/guide/settings.md](../guide/settings.md).
+away from the keyboard. You set it up once in **Settings → Notifications**. On a computer that holds a team licence
+there is a third channel, Web Push, which needs no setting up here: see [Web Push](#web-push). This page covers the
+setup. What each kind of message means for the person running goals is in [docs/guide/settings.md](../guide/settings.md).
 
 - Every enabled kind of message goes to every configured channel.
 - Leave a channel's fields empty to keep that channel off.
@@ -95,6 +96,35 @@ Treat the bot token like a password. To revoke it, press **Reset Token** again.
 
 ---
 
+## Web Push
+
+On a computer that holds a team licence, the same messages also go to the phones and browsers of the team's members,
+as notifications of the cloud's web app (ADR-0139). The engine decides what to send exactly as for Telegram and
+Discord, by the same switches; the team's cloud delivers it.
+
+- **The switch.** **Settings → Notifications → Web Push** has one switch, **Push to phones**, on by default (`notifications.webPush`). It
+  sends nothing with a solo licence, or none: the card then shows it locked, with a link to the Licence section.
+- **It needs the computer online with its team.** A push leaves over the computer's connection to the cloud, so it is
+  sent only while that connection stands (Settings → Licence says **Cloud: Connected**). One decided while the
+  computer was offline is not sent later; the Inbox in the cloud's web app still shows what waits.
+- **Each person turns it on for each device**, in the cloud's web app at `https://app.goalyx.ai`: the team page, **This
+  device → Notifications on this device → Turn on**. The browser asks for permission then, never when a page loads.
+  An iPhone or an iPad shows notifications only for the app added to the Home Screen (in Safari, Share → **Add to Home
+  Screen**), and the switch says so in a Safari tab.
+- **Who is told.** A push about a goal goes to the member who paired the computer it came from, and to the members who
+  follow that goal or all of that member's goals (**Follow** on the team page, or above another member's goal). One
+  about no goal, such as a usage pause or a new version, goes to the computer's owner alone.
+- **What it carries.** The text of the chat message, with what looks like a secret redacted and this computer's
+  folders reduced to their names; no link to this computer and no file (a milestone's screenshots go to the chats
+  only). A tap opens the Inbox item, the Brief or the interview round it is about. The cloud holds the message only
+  while it delivers it, and keeps nothing of it.
+- **Not pushed**: the reminder that the licence ends, which is about this computer and goes to the chat channels only.
+
+The cloud's side (the VAPID pair a push is signed with) is set up by whoever runs the cloud; without it no browser can
+turn notifications on.
+
+---
+
 ## Links
 
 Every message that is about a page ends with links to it, sent as links (Telegram HTML, Discord masked links), since
@@ -124,7 +154,7 @@ URL** or use Tailscale.
 ## The switches
 
 Below the channels are **Answer from Telegram** (see [Answering from Telegram](#answering-from-telegram)) and nine
-switches, one per kind of message. All are on by default. Turn off the ones you do not want.
+switches, one per kind of message. All are on by default. Turn off the ones you do not want. They apply to Web Push too, except **Licence ending**.
 
 | Switch | Settings key | Sends a message when |
 |---|---|---|
@@ -234,7 +264,8 @@ again. A value saved in the UI wins over the variable.
 - **No pings.** A Discord message mentions no one: an `@everyone`, `@here` or user mention in a goal's title, a file
   name or a model's words is shown as text and notifies nobody.
 - **Send test message** uses the values currently in the fields, saved or not.
-- The doctor (**Setup** page) shows *Notifications (optional)* in amber until at least one channel is configured.
+- The doctor (**Setup** page) shows *Notifications (optional)* in amber until at least one channel is configured. It
+  counts Telegram and Discord only, not Web Push.
 
 ---
 

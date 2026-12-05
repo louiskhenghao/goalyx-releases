@@ -2,6 +2,8 @@
 
 > English · [中文](./settings.zh.md)
 
+Open the ⚙ menu at the right of the top bar and choose **Settings**. The sections are listed on the left, each with its colour (on a phone or a tablet, as a row of chips in the bar that holds **Save**), and one section is open at a time: click another to open it. What you changed but have not saved stays while you switch, and a section with unsaved changes shows their count beside its name; **Save** saves them all. A blue **Update** under a section's name (beside it on a phone or a tablet) says a newer release is out of what that section installs: a coding agent's CLI under **Models & limits**, Goalyx itself under **About & updates**. Point at it to read which version. A link into Settings opens its section (Settings → Appearance, say), and the browser's back button returns to the section before. This page follows the sections in order and explains, in plain words, the controls you might want to touch and when. The exact keys, defaults and environment variables are in the operator reference, [configuration.md](../operate/configuration.md).
+
 ## Three coding agents
 
 **Models & limits** uses the shared **Coding agent** selector for **Claude Code**, **Codex** and **Antigravity**. Each provider has its own model choices: presets for Claude Code and Codex, one model and effort for Antigravity. Codex goals capture their role models, reasoning effort and fallback order when created; edits affect new goals. **Claude cost cap per session (USD)** applies only to Claude. **Concurrent agent sessions** is one total limit across all of them.
@@ -9,9 +11,6 @@
 **Engine (install)** exposes each CLI's path, and the Claude Code and Codex homes. The **Default coding agent** is chosen at launch; it does not restrict the **New goal** selector. Keep the original launch profile when opening an existing data directory so legacy records retain their provenance. Existing separate directories are not automatically merged.
 
 **Setup** and **Extensions** each let you select **Claude Code**, **Codex** or **Antigravity**, independently of the launch profile. Installs, updates, trash, OAuth and MCP permissions target that selection. Codex loads its home skills plus shared `.agents/skills`; its per-goal autoskills installer writes `.agents/skills` and copies them into task worktrees without committing them. Use **Extensions → Codex → Plugins** for native plugin installs and removals. Antigravity reads skills only from a goal's workspace: Goalyx installs them in the shared `~/.agents/skills` (Codex and the skills CLI read it too) and links the installed ones into each goal's workspace, kept out of git. Antigravity takes no plugins from Goalyx, so text-to-cad is not available for it, and it keeps its MCP servers itself (`agy mcp add`, `agy mcp list`): **Extensions → MCP servers** says so instead of listing them. Skill invocation telemetry is unavailable for Codex and Antigravity, so reviewers judge the work rather than infer a skipped invocation.
-
-
-Open the ⚙ menu at the right of the top bar and choose **Settings**. The sections are listed on the left, each with its colour (on a phone or a tablet, as a row of chips in the bar that holds **Save**), and one section is open at a time: click another to open it. What you changed but have not saved stays while you switch, and a section with unsaved changes shows their count beside its name; **Save** saves them all. A blue **Update** under a section's name (beside it on a phone or a tablet) says a newer release is out of what that section installs: a coding agent's CLI under **Models & limits**, Goalyx itself under **About & updates**. Point at it to read which version. A link into Settings opens its section (Settings → Appearance, say), and the browser's back button returns to the section before. This page follows the sections in order and explains, in plain words, the controls you might want to touch and when. The exact keys, defaults and environment variables are in the operator reference, [configuration.md](../operate/configuration.md).
 
 ## How Settings works
 
@@ -319,7 +318,7 @@ The preview is the goal's result running, so you can try it (see [While it runs]
 
 - **First port** and **Last port** (4200 to 4299): previews use the first free port in this range.
 - **Idle minutes** (60): a preview nobody opened for this long is stopped. Never while a milestone waits for you.
-- **Self-check new goals by default** (off): switch the self-check on for every new goal. Each goal also has its own switch, on the Brief's **How to run it** section and on its Preview card.
+- **Self-check new goals by default** (off): switch the self-check on for every new goal. Each goal also has its own switch, **Self-check after each task**, on the Brief's **How to run it** section and on its Overview's **Acceptance** card.
 - **Install Chromium**: the self-check needs a hidden browser, downloaded once (a few hundred MB). The line says **Chromium installed** when it is there.
 
 When to change: turn the self-check on by default if most of your goals are web apps.
@@ -328,13 +327,17 @@ When to change: turn the self-check on by default if most of your goals are web 
 
 Goalyx can message you on Telegram or Discord when something happens, so you do not have to watch the page. Setting up the bot or webhook is in [notifications.md](../operate/notifications.md); after that, press **Send test message**. What looks like a secret in a message (a check's output can quote one) is replaced with `[redacted]` before it is sent ([more](./getting-the-result.md#secrets-stay-out-of-what-leaves-your-computer)).
 
-The channels are cards: **Telegram** (the bot token, the chat id with its **Detect** button, and **Answer from Telegram**), **Discord** (the webhook URL and the optional bot token) and **Tailscale** (the links on your tailnet, and this machine's name). Each says on its closed card whether it is set up — Tailscale says **Auto** or **Off** — and opens on where its values come from and the fields themselves. **Link base URL** sits under the cards, then the switches.
+The channels are cards: **Telegram** (the bot token, the chat id with its **Detect** button, and **Answer from Telegram**), **Discord** (the webhook URL and the optional bot token), **Web Push** (notifications on your team's phones, below) and **Tailscale** (the links on your tailnet, and this machine's name). Each says on its closed card whether it is set up — Web Push says **On** or **Off**, Tailscale **Auto** or **Off** — and opens on where its values come from and the fields themselves. **Link base URL** sits under the cards, then the switches.
 
 **Link base URL**: the address where you open Goalyx from elsewhere (a LAN address, a domain). Messages link to it; without it they link to this computer (`http://localhost`). **Tailscale links** (auto) adds links on your tailnet when Tailscale runs here, for Goalyx and for previews (not the CAD Viewer, which stays on this computer), so they open on your phone; **Tailscale name** overrides the machine's name. See [notifications.md](../operate/notifications.md#links).
 
 **Answer from Telegram** (on by default): Telegram messages about something that waits for you carry buttons (Retry, Skip, Continue, Approve…), and a reply answers in words. Goalyx reads your bot's messages while it is on, so give each Goalyx its own bot. Commands outside the workspace are approved in the Inbox only. See [Answering from Telegram](../operate/notifications.md#answering-from-telegram).
 
 **Discord bot token (buttons)**: optional, beside the webhook. Your bot then posts the messages that wait for you in the webhook's channel, with the same buttons; words are typed in a form the button opens. See [Answering from Discord](../operate/notifications.md#answering-from-discord).
+
+![Settings, Notifications: the channels as cards, the Web Push card open on its Push to phones switch](images/settings-webpush.png)
+
+**Web Push**, on a computer that holds a team licence: one switch, **Push to phones** (on by default). What the switches below allow also goes to your team's cloud, which delivers it as a notification to your phone and to the members who follow a goal of yours; each person turns notifications on in the cloud's web app, on each device. Nothing is set up here: no token, no address. It works only while this computer is connected to its team (Settings → Licence says **Cloud: Connected**): a notification decided on while it was not is not sent later. A notification carries the chat message's text, with no link to this computer and no file. With a solo licence the card shows the switch locked, **Needs a team licence: with a solo licence nothing is sent.**, with a link to the Licence section. See [Notifications on your phone](./working-as-a-team.md#notifications-on-your-phone).
 
 The nine switches, all on by default:
 
@@ -350,7 +353,7 @@ The nine switches, all on by default:
 | **New version** | A newer Goalyx version is out (once per version). | Update when convenient, see [About & updates](#about--updates). |
 | **Licence ending** | This Goalyx's licence ends in 14 days, and again in 3 days (once each). | Have it extended, or enter another key under [Licence](#licence). |
 
-Turn off what you do not want. The switches apply to every channel alike.
+Turn off what you do not want. The switches apply to every channel alike, Web Push included, except **Licence ending**, which goes to Telegram and Discord only.
 
 ## Access
 
@@ -359,6 +362,21 @@ Who may use this Goalyx from another device. With no one on the list — the def
 A token is shown once; copy it and hand it over in private. On a phone or laptop, open Goalyx's address and paste it on the sign-in page: that browser keeps it for 90 days (**⚙ → Sign out** forgets it). For the command line, set `GOALYX_TOKEN`; `goalyx access` lists people, `goalyx access add <name>` and `goalyx access revoke <id>` do what the buttons do.
 
 While Access is on, what a person does is recorded under their name: the goal page says who asked for the goal and who approved its Brief, and an Inbox item says who answered it. Answers from Telegram or Discord carry no name. **Revoke** takes a token back at once, on every device; revoking the last one turns Access off. Tokens are kept as fingerprints in `access.json` beside the data, never in the event log and never in a Transfer. Access is a light lock for people who already share a tailnet with you; it is not a reason to expose Goalyx to the internet (see [remote-access.md](../operate/remote-access.md#give-each-person-a-token)).
+
+A team's member who opens this computer through the team's cloud needs no token: the cloud signs them in, and Goalyx here decides what they may do (see [Who may do what](./working-as-a-team.md#who-may-do-what)). Access still guards this computer's own address and your tailnet.
+
+## Cloud
+
+Only on a computer that holds a team licence; it sits after Access. From the cloud, your team sees this computer's goals and answers for them. What changes the computer itself (its settings and the keys in them, sign-ins, Access, installs, its folders) is its owner's alone, and each time needs a passkey that the owner made in the cloud's web app and confirmed on this page. One confirmation holds 30 minutes. This page itself, on this computer, asks for no passkey. See [Passkeys](./working-as-a-team.md#passkeys).
+
+![Settings, Cloud: a passkey waiting to be confirmed, a confirmed one, and what was confirmed with it lately](images/settings-cloud.png)
+
+- **Waiting to be confirmed**: the passkeys made in the cloud that count for nothing yet, each with its name, a short code, who made it and when. **Confirm…** asks first: confirm one only if you made it yourself just now and the cloud's page shows the same code, then press **Confirm passkey**. From then on whoever holds that passkey can change this computer from the cloud. Five may wait at a time.
+- **Confirmed passkeys**: the ones that count, each with when it was last used. Without one, nothing from the cloud can change this computer.
+- **Remove** forgets a passkey here, waiting or confirmed. A confirmation that still holds ends at once. The passkey itself stays on the phone or computer it lives on, where you can delete it.
+- **Confirmed with a passkey lately**: newest first, what was let through: each confirmation with who asked and until when it held, and each change made while it held (a call that only reads is not listed). The last hundred are kept. The cloud is not told this list.
+
+A request from the cloud can neither confirm nor remove a passkey: that is done here, on this computer.
 
 ## Safety
 
@@ -408,24 +426,37 @@ Each coding agent's own settings file, opened in an editor: Claude Code's `setti
 
 The theme and light or dark mode, for this browser only: each person and each device picks their own, and a change applies at once without **Save**. **Make a copy** under a theme writes it as a file to edit by hand. See [Themes](./themes.md) for choosing one and making your own.
 
+![Settings, Appearance: the built-in themes, light or dark, the language, and how to make a theme of your own](images/appearance.png)
+
+**Language**: **English**, **中文** or **Same as this browser** (the default, which shows Chinese when this browser asks for pages in Chinese, and English otherwise). It is kept in this browser like the theme, and applies at once, without a reload. The Help page's switch and the templates' **EN / 中文** set the same choice, so the guide and the templates follow it. A page that is not translated yet stays in English, and so does what Goalyx itself writes: a message from the engine, an Inbox item's text, the reasons and messages inside a goal's Activity lines (the lines themselves follow the language), and the command line.
+
 ## Licence
 
-A licence says who may run Goalyx on a computer: until when, on how many computers, and which features on trial ([Beta](#beta)) may be switched on. You get it as a key: six groups of five letters and digits.
+A licence says who may run Goalyx on a computer: in which mode (solo or team), until when, on how many computers, by which kinds of account, and which features on trial ([Beta](#beta)) may be switched on. You get it as a key: six groups of five letters and digits. A team's member gets no key: they pair their computer with a pairing code instead ([Working as a team](./working-as-a-team.md)).
 
-![Settings, Licence: an active solo licence with the day it ends, its computers and early features, the key field, Check again and Release this computer](images/settings-licence.png)
+![Settings, Licence: an active solo licence with how it connects, the day it ends, its computers and early features, the key field, Check again and Release this computer](images/settings-licence.png)
 
 The section first says how the licence stands on this computer:
 
-- **This computer holds no licence.** No key was entered here, or the licence service did not take the one that was.
+- **This computer holds no licence.** No key was entered here, or the licence service did not take the one that was. A key whoever issued it has since replaced with a new one is refused at the next check as *This is not a licence key.*: enter the new key, and it takes this computer's place again.
 - **This computer holds an active licence.**
 - **The licence on this computer has ended**, **is suspended** or **was revoked.** The three have the same effect, described below.
 - **The licence service has not been reached for more than 7 days.** Goalyx asks the service at each start and once a day, and a licence stands for 7 days without an answer. Connect this computer to the internet, then press **Check again**.
 
-Under it is what the licence carries: its **Mode**, the day it **Ends** (or **No end date**), the **Computers** it is used on out of how many it allows, the **Early features** it allows, the last five characters of the **Key**, the name of **This computer** as the licence service knows it, when the licence was **Last checked**, and the **Last error** when the last check did not work.
+Under it is what the licence carries: its **Mode**, how it **Connects by** (the kinds of account it lets this computer use: **Subscription sign-in**, an account signed in with a coding agent's own subscription; **API key**, an account that is an API key with its own endpoint; or both), the day it **Ends** (or **No end date**), the **Computers** it is used on out of how many it allows, the **Early features** it allows, the last five characters of the **Key**, the name of **This computer** as the licence service knows it, when the licence was **Last checked**, and the **Last error** when the last check did not work.
 
-- **Enter key**: type or paste the key, in any case, with or without the dashes. The field shows it in groups of five. Goalyx sends the key to the licence service with a fingerprint of this computer, its name, Goalyx's version and the operating system, and nothing of any goal. When the service refuses the key, its reason is shown under the field: for example, that the key is in use on as many computers as it allows. With a key held the button reads **Replace key**, and the held key stays until the service has taken the new one.
+- **Enter key**: one field takes three things, told apart by their shape. Type or paste it, in any case, with or without the dashes; the field shows a key in groups of five.
+  - **A solo key** activates this computer.
+  - **A team key**, entered once by the team's owner. The licence service first answers *This is a team key. Enter it with the email of the team's owner.*, and a second field appears, **The team owner's email**: fill it in and press the button again. This makes the team in the cloud and pairs this computer as the owner's.
+  - **A pairing code**, ten letters and digits that a team's member gets on the team page of the cloud's web app. It pairs this computer as theirs.
+
+  Goalyx sends what you typed to the licence service with a fingerprint of this computer, its name, Goalyx's version and the operating system, and nothing of any goal. When the service refuses it, its reason is shown under the field: for example, that the key is in use on as many computers as it allows. With something held the button reads **Replace key**, and what is held stays until the service has taken the new one: a computer holds one licence at a time, and a solo computer given a team key or a pairing code becomes the team's, with its goals.
 - **Check again** asks the licence service how the licence stands now, for example after it was extended.
 - **Release this computer…** frees this computer's place on the licence, so the key can be entered on another computer, and forgets the key here. It asks first.
+
+![Settings, Licence, on a team's computer: the team, your role, the seats taken, the cloud connected, Check again and Leave the team](images/settings-licence-team.png)
+
+**On a team's computer** the section also shows the **Team**, **Your role** in it (**Owner** or **Member**), the **Seats** taken (to the team's owner only, who invites and removes members), and **Cloud**: how the connection to the team's cloud stands, **Connected**, **Connecting…**, **Not connected**, or *This Goalyx is too old for the cloud: update to …*. A member's computer holds no key, so it shows none. **Leave the team…** takes the place of **Release this computer…**: it unpairs this computer and forgets its licence; its goals stay here, and the team's page keeps what it showed of them for 30 days. A solo key or a new pairing code can be entered afterwards. When the licence service cannot be reached, nothing changes: the computer stays in its team, and the error says so.
 
 The same field is on the [Setup page](./your-first-goal.md#check-the-setup-page) while this computer holds no licence.
 

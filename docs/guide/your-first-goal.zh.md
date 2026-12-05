@@ -72,7 +72,7 @@ Goalyx 运行时，从 Applications 文件夹或 Spotlight 再打开一次 app�
 
 这些 **Install** 按钮在 Mac 上有 Homebrew 时用 Homebrew，否则把工具放进 `~/.local`，所以都不会要你的密码。
 
-这台电脑还没有许可证时，检查项上方会有一张 **Licence** 卡片：输入或粘贴你的许可证密钥，然后按 **Enter key**。许可证是什么、没有它会怎样，见 Settings 里的 [Licence](./settings.zh.md#licence)，那里有同一个输入框。
+这台电脑还没有许可证时，检查项上方会有一张 **Licence** 卡片：输入或粘贴你的许可证密钥，然后按 **输入密钥**（Enter key）。团队成员在这里输入的是团队页面给的配对码（见 [团队协作](./working-as-a-team.zh.md#配对一台电脑)）。许可证是什么、没有它会怎样，见 Settings 里的 [Licence](./settings.zh.md#licence)，那里有同一个输入框。
 
 需要的东西都齐了，页面会显示 **Everything is in place**，并提供 **Create your first goal →**。**Re-run** 会再检查一次。之后如果缺了什么，会出现红色横幅 **Setup incomplete**，上面有 **Fix in Setup →**。它会检查默认的编码智能体，以及还有未完成 goal 在用的另一个智能体；两个都检查时会写明是哪一个。对 Codex，Setup 还会确认 CLI 支持 hooks，Goalyx 的会话需要它。
 
@@ -127,7 +127,7 @@ Goalyx 在一个*仓库*（repository）里工作：也就是由 git 保存历�
 
 选 **Images**、**Video**、**Figures**、**Diagrams** 和 **CAD** 时会多出一个字段：**Output folder**。goal 完成后，做好的文件会复制到那里。按 **Choose…** 选一个文件夹。这是可选的；不选的话文件就留在进度文件夹里。图片类 goal 还需要图片 key，见 [费用与用量](./costs-and-usage.zh.md#图片类-goal-需要图片-key)。
 
-**CAD** goal 需要你所选编码智能体的 text-to-cad 插件。插件缺失时，这一项上会写明；goal 照样保存，然后在它的页面上等着，带一个 **Install text-to-cad** 按钮，直到插件装好（Setup 页有同样的安装，还会检测 uv 和切片软件）。没有插件时，**Auto** 从不把 goal 判定为 CAD：它会被当作代码工作。
+**CAD** goal 需要你所选编码智能体的 text-to-cad 插件。插件缺失时，这一项上会写明；goal 照样保存，然后在它的页面上等着，带一个 **安装 text-to-cad** 按钮，直到插件装好（Setup 页有同样的安装，还会检测 uv 和切片软件）。没有插件时，**Auto** 从不把 goal 判定为 CAD：它会被当作代码工作。
 
 ### How much do you want to see
 
@@ -152,7 +152,7 @@ Goalyx 写 Brief 之前问你问得多深：**Skip**，然后是 **1** 到 **5**
 - **1**：只问猜错了会白做的事。**2** 再加上范围上的取舍。
 - **3**（默认）：会影响结果的决定；小细节作为假设，你可以在 Brief 上改。小 goal 常常一个问题都不问。
 - **4**：至少问一轮，边界情况、错误和空状态、数据规则也会问。
-- **5**：打破沙煲问到底：每个部分的行为、页面、边界情况、数据、权限、性能和安全，一轮接一轮，直到没有需要决定的事，或者你按 **Enough — write the Brief**。
+- **5**：打破沙煲问到底：每个部分的行为、页面、边界情况、数据、权限、性能和安全，一轮接一轮，直到没有需要决定的事，或者你按 **够了——写 Brief 吧**。
 
 问得越深，花你的时间越多，费用也略高。这个默认值可以在 Settings 里改（见 [设置说明](./settings.zh.md#new-goal-defaults)）。更多内容见 [回答访谈](./answering-the-interview.zh.md)。
 
@@ -160,7 +160,7 @@ Goalyx 写 Brief 之前问你问得多深：**Skip**，然后是 **1** 到 **5**
 
 两个开关，默认都关。勾上 **Delegated goals**，planner 就可以把一个本身就是一个项目的步骤——必须先做的调研、代码旁边的 3D 模型或视频、大到一份计划装不下的部分——交给一个独立的 goal：一个*委派 goal*，有自己的 Clarify、Brief 和计划。它从这个 goal 的分支出发，完成后把结果作为那一步的提交落回这个分支，再让需要它的任务开始；之后的任务会被告知它交付了什么。这样的步骤在 Brief 上显示为 kind 是 **goal** 的任务，你可以像改其它任务一样改它们。彼此没有先后关系的委派 goal 会并行跑，数量以这个 goal 的并行上限为准（Budget 里的 *parallel*），各自分得一份预算；它们自己不会再委派，花费记在这个 goal 上。
 
-勾上 **Approve delegated goals' Briefs for me**，它们的 Brief 写好就自动批准，除非留下了只有你能回答的问题。不勾，这个 goal 会停下来，等你亲自批准每个委派 goal 的 Brief。无论哪种，委派 goal 需要你的时候——一个问题、一个 milestone、一条 Inbox 事项——这个 goal 以 **blocked** 状态等待，之后自己继续。运行时你会看到什么，见 [Delegated goals](./while-it-runs.zh.md#delegated-goals)。
+勾上 **Approve delegated goals' Briefs for me**，它们的 Brief 写好就自动批准，除非留下了只有你能回答的问题。不勾，这个 goal 会停下来，等你亲自批准每个委派 goal 的 Brief。无论哪种，委派 goal 需要你的时候——一个问题、一个 milestone、一条 Inbox 事项——这个 goal 以 **受阻** 状态等待，之后自己继续。运行时你会看到什么，见 [Delegated goals](./while-it-runs.zh.md#delegated-goals)。
 
 ### Effort
 
@@ -225,19 +225,19 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 文本框上方的 **From a GitHub issue** 接受一个 issue 链接（`https://github.com/owner/name/issues/12`）、`owner/name#12`，或者在下面选好了带 GitHub 远端的仓库文件夹之后只写 `#12`。按 **Read issue**：issue 的标题和正文会填进标题和文本框（你已经写的文字会保留），整个讨论串（当时的正文和评论）会作为带文本的链接附件附上，这个 goal 的每个会话都能读到。一个小标签标出这个 issue；它的 **×** 取消关联并移除讨论串，你的文字保留。
 
-读取 issue 需要已连接的 GitHub CLI（Setup 页，或 Settings → Git & delivery）。goal 以 **Open a PR** 或 **PR + auto-merge** 交付时，pull request 的描述会以 `Closes #12` 开头，pull request 合并后 GitHub 会关闭这个 issue；每个任务一个 PR 时，由最后一个关闭。Goalyx 不会往 issue 本身写任何东西。goal 页面的标题下会显示 **From issue**，goal 列表会有一个 `#12` 标签。命令行里 `goalyx goal new --issue <链接> --repo <路径>` 做同样的事。
+读取 issue 需要已连接的 GitHub CLI（Setup 页，或 Settings → Git & delivery）。goal 以 **开 PR**（Open a PR）或 **PR + 自动合并**（PR + auto-merge）交付时，pull request 的描述会以 `Closes #12` 开头，pull request 合并后 GitHub 会关闭这个 issue；每个任务一个 PR 时，由最后一个关闭。Goalyx 不会往 issue 本身写任何东西。goal 页面的标题下会显示 **来自 issue**，goal 列表会有一个 `#12` 标签。命令行里 `goalyx goal new --issue <链接> --repo <路径>` 做同样的事。
 
 ### Attachments
 
-文本框下面：**Attach screenshots, PDFs, files or links — or drop / paste them here.** 用 **Files** 选文件，或者用 **Link** 加一个网址，然后按 **Add**。你也可以直接把截图粘贴到页面上。
+文本框下面：**附上截图、PDF、文件或链接——也可以拖到或粘贴到这里。** 用 **文件**（Files）选文件，或者用 **链接**（Link）加一个网址，然后按 **添加**（Add）。你也可以直接把截图粘贴到页面上。
 
 这个 goal 的每个会话都能读到这些附件。一个文件最大 25 MB，音频或视频文件（参考影片、音乐）最大 200 MB，一个 goal 最多 20 个附件。它们永远不会被加进你的项目。文档会在后台转成文本，转好后会显示一个小标签。之后你还可以在 goal 页面上继续添加附件。
 
-**Design reference.** 图片、HTML 导出件或设计稿的 zip 附到代码 goal 上时会被标为 **Design reference**：goal 会照着它画的做。点那个小标签，它就变回普通参考。Claude、Figma、Canva 或 Framer 页面的链接当不了设计稿：那些页面要登录，会话永远看不到；表单会说明这一点并请你导出。见[带上你自己的设计稿](./bringing-your-own-design.zh.md)。
+**设计稿**（Design reference）。图片、HTML 导出件或设计稿的 zip 附到代码 goal 上时会被标为 **设计稿**：goal 会照着它画的做。点那个小标签，它就变回普通参考。Claude、Figma、Canva 或 Framer 页面的链接当不了设计稿：那些页面要登录，会话永远看不到；表单会说明这一点并请你导出。见[带上你自己的设计稿](./bringing-your-own-design.zh.md)。
 
 ### Reference
 
-**+ add a reference** 填入这个 goal 要学习的已发布软件：一个网站、这台电脑上的一个应用（`/Applications/Notes.app`）、一个安装包或解包后的应用，以及要看哪个功能。Clarify 之前，REA（一个逆向工程 server，在 **Extensions → MCP servers** 装一次）会调查每个参考对象，写出带证据的报告：功能怎么实现、哪些没能核实、该做什么。goal 的每个会话都读得到这份报告，它还会以 `docs/reference/<name>.md` 提交到 goal 分支上，Brief 页面会显示它，并带 **Investigate again**。最多五个参考对象；调查的花费和时间上限在 Settings 里。
+**+ add a reference** 填入这个 goal 要学习的已发布软件：一个网站、这台电脑上的一个应用（`/Applications/Notes.app`）、一个安装包或解包后的应用，以及要看哪个功能。Clarify 之前，REA（一个逆向工程 server，在 **Extensions → MCP servers** 装一次）会调查每个参考对象，写出带证据的报告：功能怎么实现、哪些没能核实、该做什么。goal 的每个会话都读得到这份报告，它还会以 `docs/reference/<name>.md` 提交到 goal 分支上，Brief 页面会显示它，并带 **重新调查**。最多五个参考对象；调查的花费和时间上限在 Settings 里。
 
 只能分析你有权分析的软件。goal 会根据证据做自己的版本，绝不拷贝；各个会话也被这样要求。网站、JavaScript 和 Electron 应用、.NET 和 Android 安装包不需要别的东西；原生应用和二进制需要这台电脑上有 Hopper、Ghidra 或 IDA，Setup 页会检查。没装 REA 时调查会跳过，Clarify 照常进行。跳过 Clarify 的 goal（**Skip Clarify (advanced)**）不能带参考对象：调查发生在 Clarify 之前。
 
@@ -247,7 +247,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 ### Repository
 
-**2 · Repository.** 按 **Select folder…** 选项目文件夹，或者直接输入路径。选择器里的 **New folder** 会在当前浏览的位置建一个空文件夹，给还不存在的项目用。**Choose with Finder…** 打开 macOS 的文件夹对话框；从其它设备打开 Goalyx 时不显示，因为那个对话框会出现在 Goalyx 所在的电脑上。
+**2 · Repository.** 按 **Select folder…** 选项目文件夹，或者直接输入路径。选择器里的 **新建文件夹**（New folder）会在当前浏览的位置建一个空文件夹，给还不存在的项目用。**用 Finder 选择…**（Choose with Finder…）打开 macOS 的文件夹对话框；从其它设备打开 Goalyx 时不显示，因为那个对话框会出现在 Goalyx 所在的电脑上。
 
 然后 Goalyx 会显示它发现的情况：分支、有没有 uncommitted changes、最后保存的版本、线上副本（remote，如果有的话），以及提交会以谁的名义做出。如果线上副本比你的文件夹有更新的工作，卡片会说明 goal 从哪里开始（通常是更新的那份），而 **pull into my checkout** 会把你自己的文件夹也更新到最新。
 
@@ -265,7 +265,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 选择器下面的卡片会说明新 goal 从哪里开始。如果之前那个 goal 的工作已经在你的基础分支上（它的 pull request 已经合并），就从那里开始。如果还没有（Local only 的 goal、没合并的 pull request、失败的 goal），就从之前那个 goal 的分支开始，那些改动会随着这个 goal 的 pull request 一起交付。**Start from** 可以在两者之间切换。勾选或取消 **Bring its attachments** 和 **Keep its style direction**，决定是否把附件和风格方向一起带过来。之前的 goal 留下没做完的任务时，卡片还会在 **Carry over its unfinished tasks** 下列出它们并默认勾选：新 goal 原样接手这些任务并跳过 Clarify——见 [接手没做完的任务](./getting-the-result.zh.md#接手没做完的任务)。
 
-在一个已结束的 goal 上按 **Continue with a follow-up…**，会打开已经填好的这个表单，包括该 goal 的 **Workflow suite**、**TDD** 和当前保存的 **Ponytail**。它们优先于文件夹默认值；见 [Continue with a follow-up](./getting-the-result.zh.md#continue-with-a-follow-up)。
+在一个已结束的 goal 上按 **开一个后续 goal…**（Continue with a follow-up…），会打开已经填好的这个表单，包括该 goal 的 **Workflow suite**、**TDD** 和当前保存的 **Ponytail**。它们优先于文件夹默认值；见 [Continue with a follow-up](./getting-the-result.zh.md#continue-with-a-follow-up)。
 
 ### Budget
 
@@ -283,7 +283,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 ### Delivery
 
-**4 · Delivery — what may the engine do with the result?** 它从 Settings → New goal defaults 开始：除非有人在那里改过，否则就是 **Local only**。**Local only** 把工作留在你的电脑上。其它选项允许 Goalyx 在 goal 完成后推送代码或开 pull request。这方面的一切都在 [拿到结果](./getting-the-result.zh.md)。之后你也可以在 goal 页面上改。
+**4 · Delivery — what may the engine do with the result?** 它从 Settings → New goal defaults 开始：除非有人在那里改过，否则就是 **仅本地**（Local only）。**仅本地** 把工作留在你的电脑上。其它选项允许 Goalyx 在 goal 完成后推送代码或开 pull request。这方面的一切都在 [拿到结果](./getting-the-result.zh.md)。之后你也可以在 goal 页面上改。
 
 ### Advanced: skip Clarify
 
@@ -291,7 +291,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 ### 表单上没有的：自检
 
-自检（Goalyx 在一个隐藏的浏览器里打开运行中的结果并截图）在 [Settings → Preview & self-check](./settings.zh.md#preview--self-check) 里设置，也可以在 Brief 页面（**How to run it**）或之后在 goal 页面上为单个 goal 打开。见 [运行期间](./while-it-runs.zh.md#self-check)。
+自检（Goalyx 在一个隐藏的浏览器里打开运行中的结果并截图）在 [Settings → Preview & self-check](./settings.zh.md#preview--self-check) 里设置，也可以在 Brief 页面（**怎么运行**）或之后在 goal 页面上为单个 goal 打开。见 [运行期间](./while-it-runs.zh.md#self-check)。
 
 ### Schedule it
 
@@ -305,7 +305,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 然后你会进入 goal 的 Brief 页面，Goalyx 开始读你的项目：
 
-- 如果它有问题，你会看到 **Round 1 — N questions**。回答它们：[回答访谈](./answering-the-interview.zh.md)。
-- 如果没有，你会看到 **Reading the repository…**，下面是它正在读什么的实时日志（如果 Settings 关掉了访谈，显示的是 **Clarifying…**）。通常要几分钟。Brief 准备好后页面会自己更新。
+- 如果它有问题，你会看到 **第 1 轮——N 个问题**。回答它们：[回答访谈](./answering-the-interview.zh.md)。
+- 如果没有，你会看到 **正在读仓库…**，下面是它正在读什么的实时日志（如果 Settings 关掉了访谈，显示的是 **澄清中…**）。通常要几分钟。Brief 准备好后页面会自己更新。
 
 然后阅读并批准 Brief：[批准 Brief](./approving-the-brief.zh.md)。你批准之前，什么都不会开始做。

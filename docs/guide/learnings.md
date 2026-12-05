@@ -39,7 +39,7 @@ Learnings are the thirty lines; [Memory](./memory.md) is the long version, and i
 - **⚙ → Learnings** shows every folder that has some as a card you can fold. Each learning reads in two columns: its kind, then the text with where it came from under it (the goal, or **✎ yours**). The chips at the top (**all**, **build**, **test**, … **pitfall**) show one kind and count each; the search box finds a word in the learnings, the folders or the goals; **expand all** and **collapse all** open or fold every card, and the page remembers the ones you folded.
 - A goal's page links to its folder's Learnings (**Learnings for this folder: N**). The **New goal** form says how many a folder has once you pick it.
 - **Add** on a folder's card opens a window to write a new learning: its kind and the text. **edit** under a learning opens the same window on that one, to change it (**Save**) or to **Remove** it.
-- On a finished goal, **More ▾ → Learn from this goal again** runs the session for that goal once more.
+- On a finished goal (not a cancelled one), **⋯ → Learn from this goal again** runs the session for that goal once more. It runs in the background, and goes on if you leave the page: meanwhile the item reads **Learning from this goal…** and cannot be pressed again, and the goal's **Activity** then says what it learned, or why it learned nothing.
 
 ## Turning it off
 
