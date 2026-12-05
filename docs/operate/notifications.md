@@ -120,9 +120,6 @@ Discord, by the same switches; the team's cloud delivers it.
   while it delivers it, and keeps nothing of it.
 - **Not pushed**: the reminder that the licence ends, which is about this computer and goes to the chat channels only.
 
-The cloud's side (the VAPID pair a push is signed with) is set up by whoever runs the cloud; without it no browser can
-turn notifications on.
-
 ---
 
 ## Links

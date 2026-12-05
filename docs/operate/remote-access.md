@@ -218,79 +218,28 @@ How a person pairs a computer and uses the cloud's web app is in the user guide,
 
 ### Chat apps and Figma, at the team's MCP address
 
-The cloud answers MCP for the team at `https://app.goalyx.ai/mcp` (and the same at `https://api.goalyx.ai/mcp`), so a
-member can add Goalyx to claude.ai or to Figma as a custom connector by that address alone (ADR-0153). The member's
-side is in the user guide, [Chat apps and Figma](../guide/working-as-a-team.md#chat-apps-and-figma).
+The team's cloud answers MCP at `https://app.goalyx.ai/mcp`, so a member can add Goalyx to claude.ai or to Figma as a
+custom connector by that address alone, signed in with their Goalyx account. How a member connects and what they see
+is in the user guide, [Chat apps and Figma](../guide/working-as-a-team.md#chat-apps-and-figma). For whoever runs the
+machine:
 
-- **Signing an app in.** The cloud is the app's OAuth 2.1 authorization server: an app finds it from the 401 that
-  `/mcp` answers (`/.well-known/oauth-protected-resource`, then `/.well-known/oauth-authorization-server`), registers
-  itself (`POST /oauth/register`, public clients only, limited by address) or names the https address of its own
-  description, and sends the member to `/oauth/authorize`, where they sign in as on the web app and press **Allow**.
-  A request that is wrong is refused on that page: nothing is sent back to the app's address before the member pressed
-  **Allow** or **Deny**, since anyone may register an app with any address. Only the authorization code with PKCE S256
-  is taken. An access token lasts an hour, a refresh token 30 days and
-  changes at each use. A code used twice ends that app's connection, and so does a refresh token used again more than
-  30 seconds after its first use; within those 30 seconds (two refreshes at once, or one retried) it gets new tokens
-  too. The cloud keeps their SHA-256 only. An app's description is fetched from the cloud over https on port 443, from a public address only, without
-  redirects, in 5 seconds and 64 KB at most.
-- **What a call does.** `/mcp` answers `initialize`, `ping` and its own `list_computers` itself. `tools/list` is the
-  tools of a computer of the team that is online, each with a `computer` argument added; `tools/call` goes through the
-  relay to that computer's `/api/mcp-server`, as the member the token is for, exactly as a page they open through the
-  cloud. A call that names no computer goes to the team's **design recipient**, the computer the team's owner chose on
-  the team page. `computer` names a computer, not a Data folder: on one with several folders open, the first that
-  connected answers. A computer that is offline is answered as offline, and nothing is queued. `tools/list` waits 6 seconds for
-  the computer and is `list_computers` alone past that; a tool call waits 90 seconds (a computer answers within 80 and
-  finishes longer work in the background; Cloudflare cuts a request at 100) and past that says the computer did not
-  answer in time, while what was asked may still finish there. The engine on the computer decides what the member may
-  do there.
-- **What a member may do there.** `POST /api/mcp-server` is on the goal line: any member who may open the computer's
-  goal pages may call it, and the engine knows who called. Through the cloud a design cannot be named by a path on the
-  computer; an HTML page is taken up to 100 KB; a title is 200 characters at most and a link 2,048. A Figma link is
-  read with the owner's own token, so from another member it is read only by `send_design_version`, for a file the
-  goal (or the goal it was sent to) holds a Figma design of, and refused before Figma is asked for any other file; a
-  member's `start_from_design` keeps it unread in the Design inbox, and the New goal form offers the owner to read it.
-  A public claude.ai share link (`shareUrl`: https, host `claude.ai`, path `/share/<id>` or `/public/artifacts/<id>`)
-  is opened in the computer's Chromium and photographed whole at 1440 and 390 pixels wide. The page's own navigations
-  to another host are aborted before they load, and nothing is photographed of a page that is no longer a share page
-  after its redirects, that claude.ai answers with 400 or more, or that shows claude.ai's *Page not found* (a missing
-  or private share page is answered with 200). One share page is photographed at a time on the computer, three more
-  wait, and the next is refused as busy; the browser is closed when the 150-second limit fires. `start_from_design`
-  starts a goal only for the computer's owner with a folder that passes the computer's folder rules; any other call
-  puts the design in the computer's **Design inbox** (`<data>/design-inbox/`, 50 at most, a full one refused before
-  anything is read or photographed), whose list, Start and Remove are on the owner line, and tells the owner on their
-  chats and Web Push. A folder a member names is kept as words, never looked up: Start shows it to the owner as the
-  member's suggestion, and fills and checks only the owner's own. A design refused after it was staged leaves nothing
-  staged. An attachment opened on its own (**open original**) that is not a picture, a PDF or a clip is served with
-  `Content-Security-Policy: sandbox`, so a page or SVG a member handed over never runs as Goalyx.
-  `send_design_version` is open to every member, but the Inbox item it makes is applied by the owner alone: another
-  member's **Apply**, answered through the relay or queued while the computer was away, is refused, and **Ignore** is
-  open to all. `list_goals` and `goal_status` answer every member, with links to the goal in the cloud's web app
-  (none when the computer cannot name its folder there). A call that takes longer than 80 seconds is answered as still
-  being prepared and finishes on the computer; the same call again, its arguments in any order, does not make a second
-  goal, and a failure is logged and told to the owner. At most three relayed design calls are prepared at once: a
-  fourth is refused at once as busy. On the computer itself, for Claude Code, Codex or Claude Desktop, a call with no folder puts
-  the design in the Design inbox too, and may hand over a share link; the rest is as before.
+- **Which computer answers.** A call goes to the computer it names, or else to the team's **design recipient**, the
+  computer the team's owner chose on the team page. A computer that is offline is answered as offline, and nothing is
+  queued. On a computer with several Data folders open, the first that connected answers.
+- **What a member may do on this computer** is decided by its engine, as for any page opened through the cloud. Only
+  the computer's owner, naming a folder, starts a goal; any other design waits in the computer's **Design inbox**
+  (the Inbox page, 50 at most), which only the owner starts a goal from or empties, and the owner is told on their
+  chats. A member cannot name a path on this computer. A Figma link is read with the owner's own token, so a member's
+  is read only for a file a goal already holds a design of; any other stays unread in the Design inbox until the owner
+  reads it from the New goal form. A public claude.ai share link is photographed in this computer's Chromium. Only the
+  owner applies a new version of a design; any member may ignore it.
+- **A page a member hands over never runs as Goalyx**: an HTML or SVG file opened on its own is served sandboxed.
 - **Revoking.** Each member sees the apps they connected under **Team → Connected apps** and disconnects each there;
   its tokens stop at once. A member who leaves or is removed takes theirs along.
-- **Figma's webhooks.** A computer that watches a Figma file says so to the cloud. For a file the team has none for
-  yet, one watching computer is handed an address on the API host, `https://api.goalyx.ai/figma/hook/<id>`, and a
-  passcode, and registers Figma's `FILE_VERSION_UPDATE` and `DEV_MODE_STATUS_UPDATE` webhooks with its own Figma token
-  (which needs edit access to the file; refused with a 403, or silent for two minutes, the next computer that watches it
-  tries, while any other failure waits for the computers' next word of what they watch). A team keeps such addresses
-  for 1,000 files at most, and one nobody registered is forgotten after 30 days; past that, a file is left to the
-  computers' own rounds. A webhook once registered is taken as registered for good. Figma then posts there; the
-  cloud checks the passcode, answers at once, and tells every online computer of the team that watches the file, which
-  looks at it sooner; changes posted while a round waits join that round. A computer that was offline looks at all its
-  files when it connects again, once in five minutes at most. The cloud keeps no
-  Figma token and no design: only each file's address and passcode.
-  On the computer: the files it tells the cloud are those its goals' Figma designs come from, none without a Figma
-  token or with `figma.watchMinutes` at 0, sent at each connection and again when they change. It registers each
-  webhook with `POST https://api.figma.com/v2/webhooks` (`context: file`), which needs a token with the
-  `webhooks:write` scope, only for a file it watches (any other is answered as not registered, Figma unasked), and keeps
-  what it registered in `<data>/design-hooks.json`, so asking again registers nothing twice (Figma allows three
-  webhooks a file). Refused, it deletes the event it registered just before (`DELETE /v2/webhooks/<id>`), so no file is
-  left half registered, answers with Figma's status (403: no edit access or no scope), and the watch goes on reading the
-  file every `figma.watchMinutes`.
+- **Figma tells the team at once** when a watching computer's Figma token may write webhooks (the `webhooks:write`
+  scope) and has edit access to the file: that computer registers Figma's webhooks for the file with its own token,
+  and the cloud passes each change on to the computers that watch it. The cloud keeps no Figma token and no design.
+  Without that scope or access, the watch still reads the file every `figma.watchMinutes`.
 
 ## Alternatives
 

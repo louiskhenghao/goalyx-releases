@@ -223,9 +223,6 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | `GOALYX_SUPERVISED` | Set to 1 under launchd / systemd so a self-update exits and lets the supervisor restart Goalyx. |
 | `GOALYX_UPDATE_CHECK` | off = no daily release check. |
 | `GOALYX_RELEASES_URL` | The GitHub Releases API address the update check reads (default: the public goalyx-releases repository). |
-| `GOALYX_LICENCE_URL` | In a checkout only: the licence service's address, in place of the one built in (ADR-0131), for developing the licence check. The app and the binary ignore it. |
-| `GOALYX_LICENCE_PUBLIC_KEY` | In a checkout only: the public key (Ed25519, raw, base64url) the licence service's entitlements are read with, in place of the one built in (ADR-0131). The app and the binary ignore it. |
-| `GOALYX_CLOUD_APP_URL` | In a checkout only: the address of the cloud's web app, in place of the one built in (https://app.goalyx.ai), for developing against a cloud of your own (ADR-0138). A passkey then counts only when it is used on a page at that address, and that address's host name is the passkey's relying party. The connection to the cloud follows GOALYX_LICENCE_URL. The app and the binary ignore it. |
 | `GOALYX_ROOT` | The folder with Goalyx's own files (roles, catalog, templates, the built UI) when they are not beside the executable or in the checkout (ADR-0104). |
 | `GOALYX_APP_SHELL` | Set to 1 by the macOS menu bar app (ADR-0105): the engine writes where it listens to ~/.goalyx/app.json, stops when the app does, and a self-update hands the downloaded release to the app to install. |
 | `GOALYX_LOGIN_ITEM` | off = the macOS app does not make itself a login item on its first launch. |

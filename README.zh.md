@@ -55,6 +55,10 @@ Goalyx 做的就是这部分。
   Goalyx 在本机运行，使用所选 CLI 的账户：Claude 登录，或 Codex 的 ChatGPT 登录。执行任务不需要 API key。工作在独立分支上进行，运行期间不改动你自己的 checkout。
 - **花多少由你定**  
   两种编码智能体各有独立模型预设。时间、尝试次数和并发限制对两者都有效；美元费用上限只适用于 Claude。
+- **从你的设计稿开始**  
+  一个 Figma 链接，或者从 Claude 交过来的设计，就是 goal 的设计稿。设计稿改了，goal 会知道。
+- **一个人用，也能团队用**  
+  团队成员在浏览器或手机上处理彼此的 goal，每个 goal 仍然在创建它的那台电脑上运行。
 
 ## 怎么运作
 
@@ -145,6 +149,10 @@ Goalyx 自己的命令也走它（`goalyx ask`、`goalyx usage`……）。再�
 `Goalyx-<version>-mac-universal.dmg`，把 Goalyx 拖进 Applications。它没有经过 Apple 公证，所以第一次打开时要去
 **System Settings → Privacy & Security → Open Anyway**（[步骤](docs/operate/install.md#the-app-macos)，英文）。它的 Setup 页会装好需要的工具。
 
+**许可证密钥**：Goalyx 要有许可证密钥才能用。还没输入时，Setup 页面会要你输入（Settings → Licence 也可以）：粘贴后按
+**输入密钥**（Enter key）。团队的密钥由团队所有者连同自己的邮箱输入一次；成员用团队页面给的配对码配对自己的电脑
+（[团队协作](docs/guide/working-as-a-team.zh.md)）。
+
 打开 <http://127.0.0.1:4111>，按 **New goal**，选一个仓库，写下你想要的。[Setup](docs/guide/your-first-goal.zh.md#检查-setup-页面)
 页面会检查东西是否都装好了，缺什么可以一键安装。完整步骤和用手机远程访问：见 [安装](docs/operate/install.md)（英文）。
 
@@ -154,6 +162,8 @@ Goalyx 自己的命令也走它（`goalyx ask`、`goalyx usage`……）。再�
 |---|---|
 | **使用 Goalyx** —— goal、访谈、Brief、Inbox、花费 | [用户指南](docs/guide/README.zh.md) |
 | **安装和运行** —— app 和 binary、远程访问、通知、更新、所有设置 | [运维文档](docs/operate/)（英文） |
+| **从设计稿开始** —— Figma 链接、从 Claude 交过来的设计、设计稿的新版本 | [带上你自己的设计稿](docs/guide/bringing-your-own-design.zh.md) |
+| **团队协作** —— 团队的网页应用、配对电脑、谁能做什么 | [团队协作](docs/guide/working-as-a-team.zh.md) |
 | **从 Foundry 3.x 更新** —— 哪些东西会搬、你会注意到什么、怎么退回去 | [Foundry 现在叫 Goalyx](docs/guide/foundry-is-now-goalyx.zh.md) |
 
 Goalyx 用到的词（Goal、Brief、Milestone、Model Preset……）在[用户指南](docs/guide/README.zh.md#你会遇到的词)里有解释。

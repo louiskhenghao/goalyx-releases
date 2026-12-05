@@ -42,6 +42,10 @@ Goalyx does that part.
   Goalyx runs locally and uses the selected CLI's account: Claude login or ChatGPT sign-in for Codex. Agent inference needs no API key. Work happens on its own branch; your checkout stays unchanged while it runs.
 - **You control the spend**  
   Independent model presets pick which model does each job. Time, attempt and concurrency limits apply to both coding agents; USD cost caps apply only to Claude.
+- **Built from your design**  
+  A Figma link, or a design handed over from Claude, becomes the goal's design. When the design changes, the goal hears of it.
+- **On your own or as a team**  
+  A team answers each other's goals from a browser or a phone, while every goal still runs on the computer that made it.
 
 ## How it works
 
@@ -148,6 +152,10 @@ Goalyx's own commands too (`goalyx ask`, `goalyx usage`…). Run the line again,
 notarized, so the first open needs **System Settings → Privacy & Security → Open Anyway**
 ([how](docs/operate/install.md#the-app-macos)). Its Setup page installs the tools.
 
+**Your licence key.** Goalyx works with a licence key. Until one is entered, the Setup page asks for it (so does
+Settings → Licence): paste it and press **Enter key**. A team's owner enters the team key once, with their email; a
+member pairs their computer with a code from the team page ([Working as a team](docs/guide/working-as-a-team.md)).
+
 Open <http://127.0.0.1:4111>, press **New goal**, point it at a repository and describe what you want. The
 [Setup](docs/guide/your-first-goal.md#check-the-setup-page) page checks that everything is in place and installs what is missing with one click. Full steps and
 remote access from your phone: [Install](docs/operate/install.md).
@@ -158,6 +166,8 @@ remote access from your phone: [Install](docs/operate/install.md).
 |---|---|
 | **use Goalyx** — goals, the interview, the Brief, the Inbox, costs | [User guide](docs/guide/) · [中文](docs/guide/README.zh.md) |
 | **install and run it** — the app and the binary, remote access, notifications, updates, every setting | [Operator docs](docs/operate/) |
+| **build from a design** — a Figma link, a design from Claude, a new version of it | [Bringing your own design](docs/guide/bringing-your-own-design.md) · [中文](docs/guide/bringing-your-own-design.zh.md) |
+| **work as a team** — the team's web app, pairing computers, who may do what | [Working as a team](docs/guide/working-as-a-team.md) · [中文](docs/guide/working-as-a-team.zh.md) |
 | **update from Foundry 3.x** — what moves, what you will notice, the way back | [Foundry is now Goalyx](docs/guide/foundry-is-now-goalyx.md) · [中文](docs/guide/foundry-is-now-goalyx.zh.md) |
 
 The words Goalyx uses (Goal, Brief, Milestone, Model Preset …) are explained in the [user guide](docs/guide/README.md#words-you-will-meet).

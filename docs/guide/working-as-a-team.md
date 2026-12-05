@@ -54,6 +54,8 @@ Open <https://app.goalyx.ai> in any browser. It works on a phone: add it to the 
 
 There is no password. Type your email and press **Mail me a link**. If the email is a member's, a link arrives that works once, for 15 minutes, in the browser you open it in; the mail says it in Chinese and in English, and the page it opens has one button, **Sign in** (**登录** in a browser set to Chinese). Whoever asks is told the same, member or not. A sign-in lasts 90 days in that browser, until you press **Sign out** on the team page. Nobody signs up here: an account is a member of a team, and a team is made from its key.
 
+The cloud holds back whoever asks too often in a short time: many sign-in links or pairing codes from one network, or many invitations from one member. The page then says how long to wait.
+
 ### The Inbox
 
 ![The team's Inbox: a milestone to look at and a command outside the workspace on one computer, a budget reached on another that is offline](images/team-inbox.png)
@@ -78,7 +80,7 @@ A call that would take minutes (a Brief drafted with AI, a Revise, a hint sugges
 
 ### The team page
 
-![The team page: members with seats, an invitation, two computers with their owners and versions, pairing a computer, and this device's notifications, language and look](images/team-page.png)
+![The team page: members with seats, an invitation, two computers with their owners and versions, pairing a computer, the team's name, the design recipient, the connected apps with the team's MCP address, and this device's notifications](images/team-page.png)
 
 **Team** holds the members and the seats (to the team's owner: **Invite someone**, **Make owner**, **Remove** and **Withdraw**), the computers (**Open**, **Passkeys** on your own, **Unpair**), **Pair a computer**, and three cards of your own: **You** (your name as the team sees it, the team you are in when you belong to several, **Sign out** and, for a member, **Leave the team…**), **The team** (its name and its licence, for the team's owner), **Design recipient** (for the team's owner, see [Chat apps and Figma](#chat-apps-and-figma)), **Connected apps** (the apps you connected, each with **Disconnect**) and **This device** (notifications, the language and the look of this browser).
 
