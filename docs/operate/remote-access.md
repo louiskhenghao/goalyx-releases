@@ -152,6 +152,34 @@ up once while you are at the keyboard: `gh auth login`, or **Sign in** under *Gi
   itself with two or three of them? Give each a token ([above](#give-each-person-a-token)): what each does is then
   recorded under their name, and a lost phone is one revoked token.
 
+## Goalyx's own MCP server
+
+Goalyx answers MCP at `/api/mcp-server` on its own address (`http://127.0.0.1:4111/api/mcp-server` by default), so an
+agent on this computer can hand it a design and start a goal: Claude Code with a design from Claude Design, for
+example (ADR-0151). It speaks Streamable HTTP without sessions and offers four tools: `start_from_design` (a
+description, the repository folder, and the design as absolute file or folder paths inside the folders Goalyx may
+browse, a Figma link read with the Figma token in Settings (ADR-0150), or a small inline HTML page),
+`send_design_version` (a goal id, a note, and a new version of its design handed over the same ways: a Design update
+for the latest goal of its chain, which the Inbox offers to build once that goal can take it, ADR-0152; refused for a
+cancelled goal, imported history and a Delegated goal), `list_goals` and `goal_status`. Nothing in it approves a Brief,
+builds a design version or spends money:
+a goal it starts goes through Clarify, and its Brief waits for the person on the goal page. A path inside Goalyx's own
+data folder, or a folder that holds it, is refused (its settings hold the keys). A folder is zipped whole, up to 25 MB
+and 2,000 files, without links, `.git`, `node_modules` or `.env` files, before Figma is read.
+
+- **Adding it.** `GET /api/mcp-server/clients` says which MCP clients this computer has and which have it already;
+  `POST /api/mcp-server/install` with `{"client": "claude"}`, `"codex"` or `"claude-desktop"` adds it: to Claude Code
+  at user scope over HTTP, to Codex over HTTP, and to Claude Desktop's `claude_desktop_config.json` as `goalyx mcp`,
+  the stdio bridge ([cli.md](./cli.md)). The desktop file is copied to `<data>/agent-config/claude-desktop/` first.
+- **With Access on**, it needs a token like every other request, and the person who adds it gives it theirs. Claude
+  Code keeps it as an `Authorization` header in `~/.claude.json` and Claude Desktop as `GOALYX_TOKEN` in its config
+  file, both in plain text; Codex reads it from `GOALYX_TOKEN` in the environment Codex starts in, so set it there.
+  Revoking the token stops the client.
+- **Never inside a goal.** A goal's own sessions never reach it: Goalyx drops it from every MCP allowlist it hands
+  Claude Code and Codex, whatever Settings say, and **Allowed in goals** refuses it. Every Claude Code session is also
+  started with `--disallowedTools mcp__goalyx`, so an allow rule in your own Claude Code settings cannot let it in. Antigravity keeps no allowlist,
+  so it is not offered there, and Antigravity's Doctor warns when `agy mcp list` names it.
+
 ## The cloud, with a team licence
 
 With a team licence each paired computer keeps one outbound connection to its team's cloud, at `api.goalyx.ai`, and the
@@ -188,6 +216,82 @@ How a person pairs a computer and uses the cloud's web app is in the user guide,
 - **Leaving the team.** Settings → Licence → **Leave the team…** unpairs the computer and forgets its licence; its goals
   stay, and the cloud keeps what it showed of them for 30 days.
 
+### Chat apps and Figma, at the team's MCP address
+
+The cloud answers MCP for the team at `https://app.goalyx.ai/mcp` (and the same at `https://api.goalyx.ai/mcp`), so a
+member can add Goalyx to claude.ai or to Figma as a custom connector by that address alone (ADR-0153). The member's
+side is in the user guide, [Chat apps and Figma](../guide/working-as-a-team.md#chat-apps-and-figma).
+
+- **Signing an app in.** The cloud is the app's OAuth 2.1 authorization server: an app finds it from the 401 that
+  `/mcp` answers (`/.well-known/oauth-protected-resource`, then `/.well-known/oauth-authorization-server`), registers
+  itself (`POST /oauth/register`, public clients only, limited by address) or names the https address of its own
+  description, and sends the member to `/oauth/authorize`, where they sign in as on the web app and press **Allow**.
+  A request that is wrong is refused on that page: nothing is sent back to the app's address before the member pressed
+  **Allow** or **Deny**, since anyone may register an app with any address. Only the authorization code with PKCE S256
+  is taken. An access token lasts an hour, a refresh token 30 days and
+  changes at each use. A code used twice ends that app's connection, and so does a refresh token used again more than
+  30 seconds after its first use; within those 30 seconds (two refreshes at once, or one retried) it gets new tokens
+  too. The cloud keeps their SHA-256 only. An app's description is fetched from the cloud over https on port 443, from a public address only, without
+  redirects, in 5 seconds and 64 KB at most.
+- **What a call does.** `/mcp` answers `initialize`, `ping` and its own `list_computers` itself. `tools/list` is the
+  tools of a computer of the team that is online, each with a `computer` argument added; `tools/call` goes through the
+  relay to that computer's `/api/mcp-server`, as the member the token is for, exactly as a page they open through the
+  cloud. A call that names no computer goes to the team's **design recipient**, the computer the team's owner chose on
+  the team page. `computer` names a computer, not a Data folder: on one with several folders open, the first that
+  connected answers. A computer that is offline is answered as offline, and nothing is queued. `tools/list` waits 6 seconds for
+  the computer and is `list_computers` alone past that; a tool call waits 90 seconds (a computer answers within 80 and
+  finishes longer work in the background; Cloudflare cuts a request at 100) and past that says the computer did not
+  answer in time, while what was asked may still finish there. The engine on the computer decides what the member may
+  do there.
+- **What a member may do there.** `POST /api/mcp-server` is on the goal line: any member who may open the computer's
+  goal pages may call it, and the engine knows who called. Through the cloud a design cannot be named by a path on the
+  computer; an HTML page is taken up to 100 KB; a title is 200 characters at most and a link 2,048. A Figma link is
+  read with the owner's own token, so from another member it is read only by `send_design_version`, for a file the
+  goal (or the goal it was sent to) holds a Figma design of, and refused before Figma is asked for any other file; a
+  member's `start_from_design` keeps it unread in the Design inbox, and the New goal form offers the owner to read it.
+  A public claude.ai share link (`shareUrl`: https, host `claude.ai`, path `/share/<id>` or `/public/artifacts/<id>`)
+  is opened in the computer's Chromium and photographed whole at 1440 and 390 pixels wide. The page's own navigations
+  to another host are aborted before they load, and nothing is photographed of a page that is no longer a share page
+  after its redirects, that claude.ai answers with 400 or more, or that shows claude.ai's *Page not found* (a missing
+  or private share page is answered with 200). One share page is photographed at a time on the computer, three more
+  wait, and the next is refused as busy; the browser is closed when the 150-second limit fires. `start_from_design`
+  starts a goal only for the computer's owner with a folder that passes the computer's folder rules; any other call
+  puts the design in the computer's **Design inbox** (`<data>/design-inbox/`, 50 at most, a full one refused before
+  anything is read or photographed), whose list, Start and Remove are on the owner line, and tells the owner on their
+  chats and Web Push. A folder a member names is kept as words, never looked up: Start shows it to the owner as the
+  member's suggestion, and fills and checks only the owner's own. A design refused after it was staged leaves nothing
+  staged. An attachment opened on its own (**open original**) that is not a picture, a PDF or a clip is served with
+  `Content-Security-Policy: sandbox`, so a page or SVG a member handed over never runs as Goalyx.
+  `send_design_version` is open to every member, but the Inbox item it makes is applied by the owner alone: another
+  member's **Apply**, answered through the relay or queued while the computer was away, is refused, and **Ignore** is
+  open to all. `list_goals` and `goal_status` answer every member, with links to the goal in the cloud's web app
+  (none when the computer cannot name its folder there). A call that takes longer than 80 seconds is answered as still
+  being prepared and finishes on the computer; the same call again, its arguments in any order, does not make a second
+  goal, and a failure is logged and told to the owner. At most three relayed design calls are prepared at once: a
+  fourth is refused at once as busy. On the computer itself, for Claude Code, Codex or Claude Desktop, a call with no folder puts
+  the design in the Design inbox too, and may hand over a share link; the rest is as before.
+- **Revoking.** Each member sees the apps they connected under **Team → Connected apps** and disconnects each there;
+  its tokens stop at once. A member who leaves or is removed takes theirs along.
+- **Figma's webhooks.** A computer that watches a Figma file says so to the cloud. For a file the team has none for
+  yet, one watching computer is handed an address on the API host, `https://api.goalyx.ai/figma/hook/<id>`, and a
+  passcode, and registers Figma's `FILE_VERSION_UPDATE` and `DEV_MODE_STATUS_UPDATE` webhooks with its own Figma token
+  (which needs edit access to the file; refused with a 403, or silent for two minutes, the next computer that watches it
+  tries, while any other failure waits for the computers' next word of what they watch). A team keeps such addresses
+  for 1,000 files at most, and one nobody registered is forgotten after 30 days; past that, a file is left to the
+  computers' own rounds. A webhook once registered is taken as registered for good. Figma then posts there; the
+  cloud checks the passcode, answers at once, and tells every online computer of the team that watches the file, which
+  looks at it sooner; changes posted while a round waits join that round. A computer that was offline looks at all its
+  files when it connects again, once in five minutes at most. The cloud keeps no
+  Figma token and no design: only each file's address and passcode.
+  On the computer: the files it tells the cloud are those its goals' Figma designs come from, none without a Figma
+  token or with `figma.watchMinutes` at 0, sent at each connection and again when they change. It registers each
+  webhook with `POST https://api.figma.com/v2/webhooks` (`context: file`), which needs a token with the
+  `webhooks:write` scope, only for a file it watches (any other is answered as not registered, Figma unasked), and keeps
+  what it registered in `<data>/design-hooks.json`, so asking again registers nothing twice (Figma allows three
+  webhooks a file). Refused, it deletes the event it registered just before (`DELETE /v2/webhooks/<id>`), so no file is
+  left half registered, answers with Figma's status (403: no edit access or no scope), and the watch goes on reading the
+  file every `figma.watchMinutes`.
+
 ## Alternatives
 
 - **SSH tunnel** (nothing to install, laptop only): `ssh -N -L 4111:127.0.0.1:4111 you@your-machine`, then open
@@ -215,4 +319,12 @@ How a person pairs a computer and uses the cloud's web app is in the user guide,
 | In the cloud, a page of a computer says *This page is the owner's* | the page uses the computer itself (a new goal, Settings, Accounts, Schedules), which only the member who paired it may do from the cloud | ask that member, or do it on the computer or over the tailnet |
 | The passkey prompt says no passkey is confirmed | a passkey made in the cloud counts only once confirmed on the computer | on the computer, **Settings → Cloud → Confirm…** the one whose code matches |
 | A page in the cloud says the computer took longer than 100 seconds | a proxy in front of the cloud cut a call that was still running on the computer | look again in a little while: the computer may still be doing it |
+| A chat app's Goalyx connector offers only `list_computers` | no computer of the team is online, or none answered | start Goalyx on one of the team's computers, then reconnect the connector or start a new chat |
+| A chat app's call says it cannot name files on this computer | through the cloud a design comes as an HTML page, a Figma link or a public claude.ai share link, never a path | ask the chat to send the page itself (up to 100 KB), a Figma link or a share link |
+| A design sent from a chat app started no goal | it was sent to a computer that is not the member's, or with no folder: it waits in that computer's Design inbox | its owner opens the Inbox and presses **Start a goal** |
+| A chat app's call says the computer is busy | it prepares three designs from chat apps at once and photographs one share page at a time, with three waiting | try again in a few minutes |
+| A member's Figma link is refused | the owner's Figma token reads for another member only a file the goal was built from | the owner adds the Figma file to the goal, or the member sends the version as an HTML page or a share link |
+| A share link is refused although it opens in a browser | it is not a shared chat (`/share/…`) or a published artifact (`/public/artifacts/…`), or claude.ai shows it as *Page not found* to someone signed out | share or publish it publicly on claude.ai and send that link |
+| **Apply** on a new version of a design is refused through the cloud | only the computer's owner applies one | ask the owner, or press **Ignore** |
+| A chat app's call says the team has no design recipient | the call named no computer and the team's owner chose none | name a computer in the chat (`list_computers` lists them), or have the owner choose one under **Team → Design recipient** |
 | No notification arrives on a phone | the device was not turned on in the cloud's web app, an iPhone uses Safari instead of the app on its Home Screen, **Push to phones** is off, or the computer was offline when it happened | turn it on under **Team → This device**; add the app to the Home Screen on an iPhone; check Settings → Notifications on the computer |

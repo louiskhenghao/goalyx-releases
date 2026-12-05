@@ -6,11 +6,13 @@ Once you approve the Brief, Goalyx works on its own. It stops and asks you only 
 
 With a team licence, every member of the team also sees these items in the Inbox of the cloud's web app, from a browser or a phone, and answers them there; Web Push tells the computer's owner, and the members who follow the goal, on their phones; an answer given while the computer is offline is carried out once it is back. A command outside the workspace is the exception: only the computer's owner approves it from the cloud, with a passkey. See [Working as a team](./working-as-a-team.md).
 
+A design handed to this computer's MCP server that started no goal waits above the items, in the **Design inbox**: **Start a goal** opens the New goal form filled in with it, **Remove** deletes it. Only the computer's owner sees it, and the **Needs you** switch tells them when one arrives. See [Bringing your own design](./bringing-your-own-design.md#handing-a-design-over-from-claude).
+
 Each Inbox card carries the full report under **details**. The box scrolls; for a long report, **Open full** (the icon with two diagonal arrows) shows it in a larger window with **Copy**.
 
 Everything else you see while a goal runs is normal and needs nothing from you. The second half of this page explains those messages.
 
-## The ten reasons Goalyx stops
+## The eleven reasons Goalyx stops
 
 Each one is a card whose head is a yellow strip, as everything that waits for you is: an icon for the kind of stop, what stopped in large letters, how long it has waited, and one plain sentence; outside its task it also says which goal and task. The details come next, then what your answer carries (a hint and its extra attempts, or new limits). The buttons sit in the card's footer: help from the AI on the left, your answers on the right with the main one last. Once answered, the footer says what was chosen. An item Goalyx closed itself, because the goal was restarted, resumed or cancelled, its task was skipped, its delivery ran again or finished, or the session a held command was for had ended, is tagged **closed** and its footer says which, for example *Closed: the goal was restarted*; the goal's Activity and the Telegram and Discord messages say the same.
 
@@ -152,6 +154,17 @@ Nothing else starts until you respond. On the goal page you find the preview (st
 - Or write what you saw and press **Turn into a plan**. Goalyx proposes what your note becomes — a *hint* for the remaining tasks, *fix tasks* for what is missing or wrong (the milestone then opens once more so you can check), or a *decision* every later task must follow. Change the kind if it guessed wrong, then **Confirm & continue**. Reading your note takes up to a few minutes and goes on if you leave the page; the plan waits on the card.
 
 A milestone pauses at most twice. The second time the card reads **Second look — task name**; anything you write then becomes a hint, and the goal does not pause there again. At the final walkthrough no task is left to take a hint, so what you write there always becomes fix tasks, the second time too.
+
+### A new version of the design arrived
+
+**Inbox:** *New design version*, with **Ignore** and **Apply**: the design the goal has beside the new version, the frames that changed, and what a task of this goal has cost. **Goal page:** the new version among the attachments, its chip **Other design version**.
+
+This one does not stop the goal: it comes when the goal waits anyway, with its Brief waiting for approval and no task started, or once it has finished. A frame marked Ready for dev or a newer named version in Figma, or a version Claude handed over, is attached beside the goal's design and offered here.
+
+- **Apply**: the new version becomes the design. A waiting Brief is clarified again with it; a finished goal is adjusted to it, or a Follow-up builds it when the result cannot be adjusted.
+- **Ignore**: the goal keeps its design, and this version is not offered again.
+
+See [When the design changes](./bringing-your-own-design.md#when-the-design-changes).
 
 ### Before it starts: questions on the Brief
 

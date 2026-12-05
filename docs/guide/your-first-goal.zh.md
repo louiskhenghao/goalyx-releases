@@ -76,7 +76,7 @@ Goalyx 运行时，从 Applications 文件夹或 Spotlight 再打开一次 app�
 
 需要的东西都齐了，页面会显示 **Everything is in place**，并提供 **Create your first goal →**。**Re-run** 会再检查一次。之后如果缺了什么，会出现红色横幅 **Setup incomplete**，上面有 **Fix in Setup →**。它会检查默认的编码智能体，以及还有未完成 goal 在用的另一个智能体；两个都检查时会写明是哪一个。对 Codex，Setup 还会确认 CLI 支持 hooks，Goalyx 的会话需要它。
 
-**Development workflow — Matt Pocock's engineering skills** 这张卡片列出 Goalyx 的执行者遵循的技能（比如先写测试）。如果缺了一些，按 **Install N missing**。该包包含上游现有的八项技能，不再安装已被删除的 `resolving-merge-conflicts`；冲突处理仍由 Goalyx 内置的 Merger 指令负责。
+**Development workflow — Matt Pocock's engineering skills** 这张卡片列出 Goalyx 的 worker 遵循的技能（比如先写测试）。如果缺了一些，按 **Install N missing**。该包包含上游现有的八项技能，不再安装已被删除的 `resolving-merge-conflicts`；冲突处理仍由 Goalyx 内置的 Merger 指令负责。
 
 **Workflow suite — pstack** 这张卡片整套安装 goal 可以选用的第二个套件（见 [Workflow suite](#workflow-suite)）：Goalyx 自己保存的 pstack 插件固定版本副本，不带它的 hooks。装好后它的技能在 Extensions 页显示为一个来源 **pstack suite**。
 
@@ -203,7 +203,7 @@ goal 的每个会话都有自己的美元上限，这样一个失控的会话不
 
 | 选项 | 意思 |
 |---|---|
-| **required** | 执行者必须遵守；Claude 会提供技能调用证据，Codex 根据工作与测试结果审查。这是 Settings 的初始默认值；文件夹和 Follow-up 继承可以替换它。 |
+| **required** | worker 必须遵守；Claude 会提供技能调用证据，Codex 根据工作与测试结果审查。这是 Settings 的初始默认值；文件夹和 Follow-up 继承可以替换它。 |
 | **preferred** | 只是建议。Simple 视图提交这个值，除非开启 Fast mode。 |
 | **off** | 完全不提。 |
 
@@ -233,7 +233,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 这个 goal 的每个会话都能读到这些附件。一个文件最大 25 MB，音频或视频文件（参考影片、音乐）最大 200 MB，一个 goal 最多 20 个附件。它们永远不会被加进你的项目。文档会在后台转成文本，转好后会显示一个小标签。之后你还可以在 goal 页面上继续添加附件。
 
-**设计稿**（Design reference）。图片、HTML 导出件或设计稿的 zip 附到代码 goal 上时会被标为 **设计稿**：goal 会照着它画的做。点那个小标签，它就变回普通参考。Claude、Figma、Canva 或 Framer 页面的链接当不了设计稿：那些页面要登录，会话永远看不到；表单会说明这一点并请你导出。见[带上你自己的设计稿](./bringing-your-own-design.zh.md)。
+**设计稿**（Design reference）。图片、HTML 导出件或设计稿的 zip 附到代码 goal 上时会被标为 **设计稿**：goal 会照着它画的做。点那个小标签，它就变回普通参考。Claude、Figma、Canva 或 Framer 页面的链接当不了设计稿：那些页面要登录，会话永远看不到；表单会说明这一点并请你导出。在 Settings → Tools & keys 存了 Figma token 之后，Figma 链接会被读成设计的快照，成为设计稿（[Figma 链接](./bringing-your-own-design.zh.md#figma-链接)）。见[带上你自己的设计稿](./bringing-your-own-design.zh.md)。
 
 ### Reference
 

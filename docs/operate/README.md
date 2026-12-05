@@ -19,7 +19,7 @@ Until version 4.0.0 Goalyx was called Foundry. An install of Foundry 3.x becomes
 | [codex.md](./codex.md) | ChatGPT-only sign-in, independent model presets, native extensions, quota windows and capability limits. |
 | [antigravity.md](./antigravity.md) | The Antigravity CLI (`agy`) as a third coding agent: terminal sign-in, one model and effort per goal, hooks-based guard, tokens not dollars, what is not verified. |
 | [updates-and-backup.md](./updates-and-backup.md) | Where Goalyx keeps its data, backup and restore, updating from Foundry 3.x, self-update, release channel. |
-| [remote-access.md](./remote-access.md) | Using Goalyx from your phone or laptop over Tailscale, or with a team licence through the team's cloud, and keeping the machine running while you are away. |
+| [remote-access.md](./remote-access.md) | Using Goalyx from your phone or laptop over Tailscale, or with a team licence through the team's cloud, keeping the machine running while you are away, and Goalyx's own MCP server. |
 | [notifications.md](./notifications.md) | Setting up Telegram and Discord messages, and Web Push on a team's computer. |
 | [troubleshooting.md](./troubleshooting.md) | Doctor checks, engine log lines, restarting safely, image-generation keys. |
 | [configuration.md](./configuration.md) | Every setting and the environment variable that seeds it (generated from the code). |

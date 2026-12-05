@@ -4,7 +4,7 @@
 
 ## Why did it stop?
 
-Once the goal runs, Goalyx stops and asks you only for a short list of reasons: a task that failed several times, two tasks that changed the same lines, a failed final review, a command that would leave your computer, a tool that was denied, a budget reached, or a milestone to look at. Each one appears in the **Inbox** (the number in the top bar) with the buttons to continue. Questions only you can answer come earlier, on the Brief page.
+Once the goal runs, Goalyx stops and asks you only for a short list of reasons: a task that failed several times, two tasks that changed the same lines, a failed final review, a command that would leave your computer, a tool that was denied, a budget reached, a milestone to look at, or a new version of the design to build. Each one appears in the **Inbox** (the number in the top bar) with the buttons to continue. Questions only you can answer come earlier, on the Brief page.
 
 ![The Inbox with one item: a task that used all its attempts, with Suggest a hint and Retry with hint](images/inbox.png)
 

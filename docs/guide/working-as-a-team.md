@@ -60,7 +60,7 @@ There is no password. Type your email and press **Mail me a link**. If the email
 
 The Inbox is the home page: what waits for a person on every computer of the team, each item with the computer it is on and a dot for how that computer stands (green online, hollow offline). It is read from the cloud, so it opens whether the computers are on or not.
 
-The answers are the Inbox's own: **Retry with hint**, **Skip task**, **Abort goal**, **Raise budget**, **Continue**, **Send feedback**, **Retry delivery**, **Mark as delivered**, **Send what I wrote**, **Continue without it**, **Deny**. Your answer goes to that computer, at once when it is online, or as soon as it is back, and the item says how far it got: queued, sent, done on the computer, or refused there with its reason. Feedback on a milestone is read into a plan on the computer, which waits on the goal's page for someone to apply it: nothing changes unseen.
+The answers are the Inbox's own: **Retry with hint**, **Skip task**, **Abort goal**, **Raise budget**, **Continue**, **Send feedback**, **Retry delivery**, **Mark as delivered**, **Send what I wrote**, **Continue without it**, **Apply**, **Ignore**, **Deny**. Your answer goes to that computer, at once when it is online, or as soon as it is back, and the item says how far it got: queued, sent, done on the computer, or refused there with its reason. Feedback on a milestone is read into a plan on the computer, which waits on the goal's page for someone to apply it: nothing changes unseen.
 
 Two answers are not given here. **Resolve manually** is done on the computer's own pages. **Approve & run once**, for a command outside the workspace, is the computer owner's alone, with a passkey: see [Who may do what](#who-may-do-what).
 
@@ -80,7 +80,7 @@ A call that would take minutes (a Brief drafted with AI, a Revise, a hint sugges
 
 ![The team page: members with seats, an invitation, two computers with their owners and versions, pairing a computer, and this device's notifications, language and look](images/team-page.png)
 
-**Team** holds the members and the seats (to the team's owner: **Invite someone**, **Make owner**, **Remove** and **Withdraw**), the computers (**Open**, **Passkeys** on your own, **Unpair**), **Pair a computer**, and three cards of your own: **You** (your name as the team sees it, the team you are in when you belong to several, **Sign out** and, for a member, **Leave the team…**), **The team** (its name and its licence, for the team's owner) and **This device** (notifications, the language and the look of this browser).
+**Team** holds the members and the seats (to the team's owner: **Invite someone**, **Make owner**, **Remove** and **Withdraw**), the computers (**Open**, **Passkeys** on your own, **Unpair**), **Pair a computer**, and three cards of your own: **You** (your name as the team sees it, the team you are in when you belong to several, **Sign out** and, for a member, **Leave the team…**), **The team** (its name and its licence, for the team's owner), **Design recipient** (for the team's owner, see [Chat apps and Figma](#chat-apps-and-figma)), **Connected apps** (the apps you connected, each with **Disconnect**) and **This device** (notifications, the language and the look of this browser).
 
 ## While a computer is offline
 
@@ -134,6 +134,46 @@ The cloud's web app can show Goalyx's notifications on your phone or computer. O
 On an iPhone or an iPad, notifications work only for the app on the Home Screen: in Safari, tap Share, then **Add to Home Screen**, open Goalyx from there and turn them on.
 
 What you are told follows the switches on the computer the goal is on, the same as for Telegram and Discord ([Settings → Notifications](./settings.md#notifications)), and the **Push to phones** switch of its **Web Push** card. You are told about the goals on your own computers. To hear about a colleague's, press **Follow** beside them on the team page (every goal they start) or above one of their goals (that goal). A notification about no goal, such as a usage pause, goes to the computer's owner alone. A tap opens the Inbox item, the Brief or the interview round it is about. A notification is sent only while its computer is online; one it decided on while offline is not sent later, and the Inbox shows what waits.
+
+## Chat apps and Figma
+
+A chat app such as Claude, or Figma, can work with your team's computers: list them, look at their goals, and hand a design to one of them, as you.
+
+### Adding Goalyx to an app
+
+1. Copy the address under **Team → Connected apps**: `https://app.goalyx.ai/mcp`.
+2. In the app, add a custom connector with that address. On claude.ai it is under **Settings → Connectors**.
+3. The app opens a Goalyx page. Sign in with your team's email if it asks, check the app's name and the site it sends you back to, and press **Allow**.
+
+The app gets no key and no password of yours: what it holds lasts an hour and is renewed while you keep it connected.
+
+### Which computer a design goes to
+
+Each of the app's Goalyx tools takes a `computer`, and the chat may name one of the team's computers by its name. **list_computers** lists them, says which are online and which is the design recipient. A call that names no computer goes to the team's **design recipient**, which the team's owner chooses under **Team → Design recipient**; with none chosen, the chat is told to name a computer. A computer that is offline is answered as offline: nothing waits for it.
+
+What a call may do on a computer is that computer's to decide, as for a page you open through the cloud ([Who may do what](#who-may-do-what)): a design you send to a computer that is not yours waits in its Design inbox for its owner.
+
+### What a design from a chat app becomes
+
+**How it travels.** Through the cloud, a design is handed over as an HTML page (100 KB at most), a Figma link, or the public share link of a claude.ai chat or published artifact, which the computer opens and photographs whole at 1440 and 390 pixels wide. A call cannot name files or folders on a computer: those stay with its owner.
+
+**A Figma link is read with the owner's token.** So on a computer that is not yours, a Figma link you send is taken only as a new version of a Figma file the goal was built from; any other file is refused, and its owner can add it to the goal. A Figma link you send with `start_from_design` waits in the Design inbox unread, and the owner reads it when they start the goal.
+
+**On your own computer, with a folder, a goal starts.** Its Brief waits for you, as for a design handed over in Claude Code ([Handing a design over from Claude](./bringing-your-own-design.md#handing-a-design-over-from-claude)). With no folder, or on a computer that is not yours, the design waits in that computer's **Design inbox**, at the top of its Inbox page, and its owner is told on their chats and phones. A folder you name is shown to the owner as your suggestion, which they copy in if they agree. The owner presses **Start a goal**, which opens the New goal form filled in with it, or **Remove**.
+
+**A new version of a design.** Any member can send a goal a newer version of its design (`send_design_version`). The Inbox item it makes is applied by the computer's owner alone: another member may press **Ignore**, and an **Apply** from them is refused, also when it was pressed while the computer was offline.
+
+**When it takes a while.** A Figma snapshot or a share page photographed can take more than a minute. After 80 seconds the chat is told the design is still being prepared: do not send it again. `list_goals` shows the goal once it is made; if preparing it fails, the computer's owner is told.
+
+**When the computer is busy.** A computer prepares three designs from chat apps at a time and photographs one share page at a time; past that, the chat is told the computer is busy, to try again shortly. A Design inbox holds 50 designs; when it is full, the chat is told at once.
+
+**Following your goals from the chat.** `list_goals` and `goal_status` answer every member, and their links open the goal in the cloud's web app.
+
+**Figma tells the team at once.** A computer that watches a Figma file registers Figma's webhooks for it, so a newer version is looked at as soon as Figma says so instead of at the next `figma.watchMinutes`. For that, its Figma token needs write access to webhooks (`webhooks:write`), and its Figma account edit access to the file; without them, the watch still looks every `figma.watchMinutes`.
+
+### Disconnecting an app
+
+**Team → Connected apps** lists the apps you connected, when, and when each was last used. **Disconnect** ends one at once; it asks you to allow it again the next time. Leaving the team, or being removed from it, disconnects them all.
 
 ## What leaves your computer
 

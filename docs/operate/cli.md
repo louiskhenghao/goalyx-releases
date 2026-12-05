@@ -48,6 +48,8 @@ goalyx — drive the host Claude Code or Codex CLI to deliver on goals
   watch <goalId>                          tail live stream + events for a goal
   ask <goalId> "<question>" [--new]       ask the goal's Explainer (Conversation, beta: Settings → Beta); the answer streams here;
                                           --new starts another Conversation instead of going on with the newest
+  mcp                                     Goalyx's MCP server over stdio, for Claude Desktop: each JSON-RPC line read is sent
+                                          to this Goalyx (GOALYX_URL, GOALYX_TOKEN) and its answer written back as one line
   diff <goalId>                           print the goal branch diff
   dossier <goalId | folder>              write the Dossier for a finished goal that has none (for a folder: its newest
                                           finished goal): AGENTS.md, ARCHITECTURE.md, the notes and the skills it used

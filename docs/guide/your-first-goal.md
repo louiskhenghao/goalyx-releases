@@ -235,7 +235,7 @@ Below the text box: **Attach screenshots, PDFs, files or links — or drop / pas
 
 Every session of the goal can read the attachments. A file may weigh up to 25 MB, an audio or video file (a reference film, a music track) up to 200 MB, and a goal holds up to 20 attachments. They are never added to your project. Documents are converted to text in the background; a small tag shows when that is done. You can add more attachments later from the goal page.
 
-**Design reference.** A picture, an HTML export or a zip of your design is marked **Design reference** when you attach it to a code goal: the goal builds what it shows, as it shows it. Click the chip to make it an ordinary reference. A link to a Claude, Figma, Canva or Framer page cannot be the design: those pages need a sign-in, so the sessions never see them; the form says so and asks for an export. See [Bringing your own design](./bringing-your-own-design.md).
+**Design reference.** A picture, an HTML export or a zip of your design is marked **Design reference** when you attach it to a code goal: the goal builds what it shows, as it shows it. Click the chip to make it an ordinary reference. A link to a Claude, Figma, Canva or Framer page cannot be the design: those pages need a sign-in, so the sessions never see them; the form says so and asks for an export. With a Figma token saved under Settings → Tools & keys, a Figma link is read into a snapshot of the design instead, which becomes the design reference ([Figma links](./bringing-your-own-design.md#figma-links)). See [Bringing your own design](./bringing-your-own-design.md).
 
 ### Reference
 

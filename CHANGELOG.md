@@ -1,5 +1,31 @@
 # Goalyx releases
 
+## 4.2.0 — 2026-12-05
+
+**Design links: build a goal from a Figma or Claude design, and hear when the design changes.**
+
+- **A Figma link becomes the goal's design.** Save a Figma personal access token under Settings → Tools & keys → Figma. A Figma link on the New goal form then becomes a snapshot of the design:
+  - each frame as a picture at 2x, with its sizes, colours and type;
+  - the images and icons the frames use.
+
+  The link can point at a frame, a page, or the whole file, where you pick the frames. The coding sessions build from the snapshot and never open Figma.
+- **When the design changes, the goal hears of it.** Goalyx watches the Figma files that goals were built from, every 5 minutes by default.
+  - A change counts when a frame is newly marked Ready for dev, or a newer named version arrives, and it differs from the goal's version. Ordinary edits count for nothing.
+  - It arrives in the Inbox as a **Design update**: both versions side by side, the frames that changed, and an estimate.
+  - **Apply** re-runs Clarify while the Brief is waiting, or adjusts a finished goal. **Ignore** closes it.
+- **Goalyx's own MCP server.** Claude Code, Codex or Claude Desktop can hand Goalyx a design and start a goal from it, send a goal a new version of its design, or ask how goals stand. Add it with one click under Settings → Tools & keys → Goalyx MCP. A goal's own sessions never reach it, and it cannot approve anything or spend money.
+- **On a team, connect claude.ai or Figma to the team's cloud** as a custom connector, signed in with your Goalyx account.
+  - A design sent from there goes to the computer the owner picked as the team's design recipient.
+  - The owner's own design starts a goal. A member's design waits in the owner's **Design inbox**.
+  - If the Figma token may also write webhooks, Figma tells the team about a new version right away.
+- **Renew the Figma token in time.** A Figma token lasts 90 days at most. Goalyx keeps the day it expires, and from 7 days before, reminds whoever may renew it: a banner at the top of each page, and a dot on the ⚙ menu that stays until the token is renewed.
+
+**Also**
+
+- Escape closes a dialog, and focus goes back to where it was.
+- Signing in to the team's web app no longer forwards you to another site.
+- In Chinese, "worker" stays "worker", and judgement calls read 自行判断.
+
 ## 4.1.0 — 2026-12-05
 
 **Teams: a few people answer for each other's goals, from a browser or a phone.** Every goal still runs on the computer that made it.

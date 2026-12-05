@@ -11,7 +11,7 @@ goal 完成后，它的工作在你电脑上的两个地方：
 
 goal 页面会用大白话告诉你："工作在你仓库的分支 … 上。还没有任何东西离开你的电脑。" 接下来会发生什么，取决于你选的交付方式。
 
-goal 页面还会告诉你结果本身看不出来的事。它的 **Disclosure** 卡片用智能体自己的话列出：它们没做的、说了却没有命令证实的（**没有命令证实**），以及在任务没说清的地方自己拿的主意。这些内容只是给你看的，不会据此采取任何行动：想改变结果，见 [调整结果](#调整结果) 或 [Continue with a follow-up](#continue-with-a-follow-up)。pull request 的描述会在 **Disclosure** 一节里带上同样的列表。每个任务一个 PR 时，每个 pull request 带上自己那个任务的内容，最后一个还会带上那些没有自己 pull request 的任务的内容（比如没有提交任何改动的任务）。**Goal finished** 消息会说明一共有多少条。见 [Disclosure](./while-it-runs.zh.md#disclosure)。
+goal 页面还会告诉你结果本身看不出来的事。它的 **Disclosure** 卡片用智能体自己的话列出：它们没做的、说了却没有命令证实的（**没有命令证实**），以及在任务没说清的地方自行做的判断。这些内容只是给你看的，不会据此采取任何行动：想改变结果，见 [调整结果](#调整结果) 或 [Continue with a follow-up](#continue-with-a-follow-up)。pull request 的描述会在 **Disclosure** 一节里带上同样的列表。每个任务一个 PR 时，每个 pull request 带上自己那个任务的内容，最后一个还会带上那些没有自己 pull request 的任务的内容（比如没有提交任何改动的任务）。**Goal finished** 消息会说明一共有多少条。见 [Disclosure](./while-it-runs.zh.md#disclosure)。
 
 ## 无法核实的检查
 

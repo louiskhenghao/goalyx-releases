@@ -191,9 +191,11 @@ to reach your computer from the internet.
 | **Needs you**: a command outside the workspace | **Deny** | — |
 | **Have a look** (a milestone) | **Continue**, **Give feedback…** | Goalyx says what it makes of it, then you **Apply** or **Drop** that |
 | **Needs you**: the delivery stopped | **Retry delivery**, **Mark as delivered…** | — |
+| **Needs you**: a new version of the design | **Apply**, **Ignore** | — |
+| **Needs you**: a task needs something only you have (a file, a key, an account) | **Continue without it**, **Skip task** | your words are what it needed; files go through the web |
 | **Interview round** | one message per question with its options, then **Accept all recommended**, **✍️ Add a note…**, **Send answers**, **Enough — write the Brief** | a reply to a question is your own answer; a reply to the round's last message is a note (what the questions missed), sent with the answers |
 | **Brief ready** | **Approve and run…** | — |
-| **Usage pause** | **Resume now** | — |
+| **Usage pause** | **Resume now**, and **Switch to …** when another account of that agent can take over | — |
 
 - The buttons give the Inbox's, the interview's and the Brief page's own answers. The same checks apply, and what
   Goalyx refuses is shown as an alert under the button.
