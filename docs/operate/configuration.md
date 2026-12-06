@@ -216,6 +216,12 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | `engine.claudeHome` *(restart)* | — | `GOALYX_CLAUDE_HOME (or CLAUDE_CONFIG_DIR)` | Claude home (skills, plugins, settings); empty = ~/.claude or CLAUDE_CONFIG_DIR. |
 | `engine.workspacesRoot` | — | `GOALYX_WORKSPACES_ROOT` | Where progress folders go: empty = next to each repository as <repo>-goalyx/, or <root>/<repo>/ under this folder. |
 
+## Office
+
+| Setting | Default | Environment variable | What it does |
+|---|---|---|---|
+| `office.run` | `true` | — | Goalyx runs the Goalyx Office it installed (Settings → Office): it starts it with itself on 127.0.0.1, on the port Office kept (else 4123, or the next free one up to 4142), gives it a new app token each time, serves it on your tailnet beside Goalyx, and stops it with itself. Nothing runs while Office is not installed, or while the installed version does not work with this Goalyx. Off = Office stays installed and stopped. Set with Run Office in Settings → Office. |
+
 ## Other environment variables
 
 | Variable | What it does |

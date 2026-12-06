@@ -432,11 +432,15 @@ The theme and light or dark mode, for this browser only: each person and each de
 
 **Language**: **English**, **中文** or **Same as this browser** (the default, which shows Chinese when this browser asks for pages in Chinese, and English otherwise). It is kept in this browser like the theme, and applies at once, without a reload. The Help page's switch and the templates' **EN / 中文** set the same choice, so the guide and the templates follow it. A page that is not translated yet stays in English, and so does what Goalyx itself writes: a message from the engine, an Inbox item's text, the reasons and messages inside a goal's Activity lines (the lines themselves follow the language), and the command line.
 
+## Office
+
+Goalyx Office, the add-on app a licence can carry, on this computer: shown when this computer's licence carries it or it is installed. **Install** fetches the build for this computer from the licence service, checks it and unpacks it; **Update to …** appears when the service offers a newer one; **Remove…** stops it and deletes it (its data too, if you tick **Remove its data too**). **Run Office** (on by default) runs it whenever Goalyx runs, on `127.0.0.1` on its own port (4123 first), and stops it with Goalyx. The section shows its state, version, port and address, an **Open** button, and the last lines of its log. See [Goalyx Office](./office.md).
+
 ## Licence
 
-A licence says who may run Goalyx on a computer: in which mode (solo or team), until when, on how many computers, by which kinds of account, and which features on trial ([Beta](#beta)) may be switched on. You get it as a key: six groups of five letters and digits. A team's member gets no key: they pair their computer with a pairing code instead ([Working as a team](./working-as-a-team.md)).
+A licence says who may run Goalyx on a computer: in which mode (solo or team), until when, on how many computers, by which kinds of account, which features on trial ([Beta](#beta)) may be switched on, and which add-ons, apps sold on their own, it carries. You get it as a key: six groups of five letters and digits. A team's member gets no key: they pair their computer with a pairing code instead ([Working as a team](./working-as-a-team.md)).
 
-![Settings, Licence: an active solo licence with how it connects, the day it ends, its computers and early features, the key field, Check again and Release this computer](images/settings-licence.png)
+![Settings, Licence: an active solo licence with how it connects, the day it ends, its computers, early features and add-ons, the key field, Check again and Release this computer](images/settings-licence.png)
 
 The section first says how the licence stands on this computer:
 
@@ -445,7 +449,7 @@ The section first says how the licence stands on this computer:
 - **The licence on this computer has ended**, **is suspended** or **was revoked.** The three have the same effect, described below.
 - **The licence service has not been reached for more than 7 days.** Goalyx asks the service at each start and once a day, and a licence stands for 7 days without an answer. Connect this computer to the internet, then press **Check again**.
 
-Under it is what the licence carries: its **Mode**, how it **Connects by** (the kinds of account it lets this computer use: **Subscription sign-in**, an account signed in with a coding agent's own subscription; **API key**, an account that is an API key with its own endpoint; or both), the day it **Ends** (or **No end date**), the **Computers** it is used on out of how many it allows, the **Early features** it allows, the last five characters of the **Key**, the name of **This computer** as the licence service knows it, when the licence was **Last checked**, and the **Last error** when the last check did not work.
+Under it is what the licence carries: its **Mode**, how it **Connects by** (the kinds of account it lets this computer use: **Subscription sign-in**, an account signed in with a coding agent's own subscription; **API key**, an account that is an API key with its own endpoint; or both), the day it **Ends** (or **No end date**), the **Computers** it is used on out of how many it allows, the **Early features** it allows, the **Add-ons** it carries (**Goalyx Office**, or **None**), the last five characters of the **Key**, the name of **This computer** as the licence service knows it, when the licence was **Last checked**, and the **Last error** when the last check did not work.
 
 - **Enter key**: one field takes three things, told apart by their shape. Type or paste it, in any case, with or without the dashes; the field shows a key in groups of five.
   - **A solo key** activates this computer.

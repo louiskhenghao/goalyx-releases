@@ -1,5 +1,43 @@
 # Goalyx releases
 
+## 4.4.0 — 2026-12-06
+
+- fix(escalation): Refuse an answer the engine would refuse before recording it
+- fix(usage): Mark the token-renewing /usage run as Goalyx's session
+- fix(office): Refuse Install while Office is installed
+- fix(office): Stop an Office download past its size, and fetch only http(s)
+- fix(office): Hand Office the address Goalyx's server is bound at
+- fix(web): Show a licence without add-ons from an older Instance
+- fix(office): Look for a newer Office once the kept licence is read
+- fix(office): Release the app token and tailnet port when Office crashes
+- fix(office): Serve Office on the tailnet only while Goalyx is served there
+- fix(test): Let the env guard tell a list of names from a read
+- fix(memory): Read the crash log line as the Hindsight server: <what happened>
+- fix(office): Read the crash log line as Goalyx Office: <what happened>
+- feat(cloud): Hand each Goalyx the newest Office build its version can run
+- docs(office): Goalyx Office in the guide, CONTEXT and ADR-0155
+- feat(web): Settings → Office and the header's Office button
+- feat(office): Office's state, Install, Update and Remove over HTTP
+- feat(office): Run Goalyx Office beside Goalyx
+- feat(office): Install and update Goalyx Office from the licence service
+- docs(cloud): How Goalyx Office's builds are handed out and uploaded
+- feat(cloud): Hand Goalyx Office's latest build to a licence that carries the add-on
+- refactor(cloud): Find a licence by its key, or a paired computer by its device token, in one place each
+- feat(licence): The contract for fetching Goalyx Office's build from the licence service
+- fix(licence): The signed entitlement goes to an app token only
+- docs: Add-on in the glossary, and ADR-0154 accepted
+- docs(guide): Settings → Licence names the add-ons a licence carries
+- docs: App token in the glossary, ADR-0156 accepted
+- feat(cloud): the console ticks a licence's add-ons and the service signs them
+- feat(access): App tokens, held to the Office line while Access is on
+- feat(licence): GET /api/licence/entitlement gives the signed entitlement held
+- feat(web): Settings → Licence lists the add-ons under the early features
+- feat(licence): the entitlement and GET /api/licence carry add-ons
+- feat(engine): Every session carries GOALYX_SESSION, the goal's id or goalyx
+- docs: The Office line includes the folder picker a new goal needs
+- docs(adr): ADR-0154 to ADR-0156 for Goalyx Office, proposed
+- docs(prd): Goalyx Office as a licensed add-on, settled with the maintainer
+
 ## 4.3.0 — 2026-12-06
 
 **A tidier team web app, and Settings without what you do not need.**

@@ -59,14 +59,15 @@ Between steps 3 and 7 Goalyx only stops for a short list of reasons. They are al
 12. [Editor](./editor.md) (beta): HyperFrames' browser editor and the motion-studio scrubber page opened from a video goal's page, and Re-render after your edits.
 13. [Schedules](./schedules.md): goals that run on their own, every day, week or month.
 14. [Working as a team](./working-as-a-team.md): a team licence — inviting members, pairing computers with a code, the cloud's web app at app.goalyx.ai, what works while a computer is offline, who may do what, passkeys, notifications on your phone, and what leaves your computer.
-15. [Settings explained](./settings.md): every Settings section in plain words.
-16. [Themes](./themes.md): choosing how Goalyx looks, and making a theme of your own.
-17. [Templates](./templates.md): a pattern for each kind of goal to start from, filling in with AI, and templates of your own.
-18. [Costs and usage](./costs-and-usage.md): what costs money and how to spend less.
-19. [Moving to a new computer](./moving-to-a-new-computer.md): carrying settings, keys and goals to another Goalyx.
-20. [Foundry is now Goalyx](./foundry-is-now-goalyx.md): for people who ran Foundry 3.x — what the update to 4.0.0 moves, what you will notice, and the way back.
-21. [Ports](./ports.md): which ports are in use, who holds them, and freeing one.
-22. [FAQ](./faq.md): short answers to common questions.
-23. [Bringing your own design](./bringing-your-own-design.md): handing a goal the screens you designed, and what the Brief and the workers do with them.
+15. [Goalyx Office](./office.md): the 3D office add-on — installing it from Settings → Office, running it beside Goalyx, opening it from the top bar or the tailnet, updates, and removing it.
+16. [Settings explained](./settings.md): every Settings section in plain words.
+17. [Themes](./themes.md): choosing how Goalyx looks, and making a theme of your own.
+18. [Templates](./templates.md): a pattern for each kind of goal to start from, filling in with AI, and templates of your own.
+19. [Costs and usage](./costs-and-usage.md): what costs money and how to spend less.
+20. [Moving to a new computer](./moving-to-a-new-computer.md): carrying settings, keys and goals to another Goalyx.
+21. [Foundry is now Goalyx](./foundry-is-now-goalyx.md): for people who ran Foundry 3.x — what the update to 4.0.0 moves, what you will notice, and the way back.
+22. [Ports](./ports.md): which ports are in use, who holds them, and freeing one.
+23. [FAQ](./faq.md): short answers to common questions.
+24. [Bringing your own design](./bringing-your-own-design.md): handing a goal the screens you designed, and what the Brief and the workers do with them.
 
 **Help** in the ⚙ menu at the right of the top bar shows this guide inside Goalyx; its **EN / 中文** switch sets the language of all of Goalyx in this browser, as **Language** in Settings → Appearance does. The same menu holds **Settings**, **Setup**, **Transfer**, **Ports**, **Learnings**, **Schedules**, **Reports**, **Refresh page** (loads the page again; running goals carry on), the light or dark mode, **Appearance** (the theme; see [Themes](./themes.md)), and the version you run: a dot on the ⚙ button marks a newer one in blue (red when Setup is incomplete, the engine cannot be reached or the [Figma token](./bringing-your-own-design.md#figma-links) has expired, yellow when that token expires within 7 days), and pressing the version opens **About & updates**. When the newer one is Foundry 3.0 and you run Foundry from source or in Docker, it is a switch to the app (or the binary on Linux): the dialog says what it does, the risks and the way back first, and your goals come along.
