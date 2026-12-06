@@ -1,5 +1,25 @@
 # Goalyx releases
 
+## 4.3.0 — 2026-12-06
+
+**A tidier team web app, and Settings without what you do not need.**
+
+- **The team's Goals can be filtered by computer.** **Filter by computer** sits under the title whenever there are goals, with each computer's online dot and goal count.
+  - **Working** and **Finished** show 20 goals a page, with previous and next under each board.
+  - The filter and the pages stay in the address, so a refresh or the back button keeps them.
+- **The team page is in tabs.**
+  - **Members**: seats, invitations and inviting.
+  - **Computers**: pairing a computer, then the list.
+  - **Connected apps**: the team's MCP address, now with a copy button, and the design recipient.
+  - **You**, **The team** and **This device** sit at the top on the right.
+- **Who is signed in shows in the top bar.** Your initial and your name open a menu with your email, the team switch when you belong to more than one team, and **Sign out**. A phone shows the initial alone.
+- **Access leaves Settings while nobody holds a token.** One person on their own computer and tailnet needs no lock, and a team signs in to its cloud. For a tailnet or a LAN you share, turn it on with `goalyx access add <name>`, or open `/settings#access`. Once someone holds a token, the section is listed again.
+
+**Also**
+
+- A copy button says "copied" once the text is on the clipboard.
+- Menu rows are 44px tall on a touch screen.
+
 ## 4.2.0 — 2026-12-05
 
 **Design links: build a goal from a Figma or Claude design, and hear when the design changes.**

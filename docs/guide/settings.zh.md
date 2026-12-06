@@ -359,17 +359,17 @@ key 对下一个会话生效，不用重启。保存过的 key 不会再显示�
 
 ## Access
 
-谁可以从另一台设备使用这个 Goalyx。名单上没人时 —— 默认如此 —— 没有登录这回事：一个人用自己的电脑、自己的 tailnet，不需要。**Add the first person** 给这个人生成一个 token 并打开 Access：从此每个请求都要带 token，这台电脑上也一样；生成第一个 token 的浏览器会自动用它登录，所以没人会被锁在外面。
+谁可以从另一台设备使用这个 Goalyx。名单上没人时 —— 默认如此 —— 没有登录这回事：一个人用自己的电脑、自己的 tailnet，不需要；团队则在它的云端碰面，每个成员在那里登录。所以在有人持有 token 之前，这一节不出现在列表里。它是给你和别人共用的 tailnet 或局域网准备的：那种情况下，在这台电脑上用 `goalyx access add <name>` 打开它，或者在 Settings 打开 `/settings#access`。**Add the first person** 给这个人生成一个 token 并打开 Access：从此每个请求都要带 token，这台电脑上也一样；生成第一个 token 的浏览器会自动用它登录，所以没人会被锁在外面。
 
 token 只显示一次；复制下来，私下交给对方。在手机或笔记本上打开 Goalyx 的地址，把它贴进登录页：那个浏览器会记住 90 天（**⚙ → Sign out** 忘掉它）。命令行用 `GOALYX_TOKEN`；`goalyx access` 列出所有人，`goalyx access add <name>` 和 `goalyx access revoke <id>` 和页面上的按钮一样。
 
-Access 打开后，每个人做的事都记在自己名下：goal 页面会写谁要的这个 goal、谁批准了它的 Brief，Inbox 的条目会写谁回答的。从 Telegram 或 Discord 来的回答不带名字。**Revoke** 立刻收回 token，所有设备上都失效；收回最后一个就等于关掉 Access。token 只以指纹形式存在数据旁边的 `access.json` 里，不进事件日志，也不随 Transfer 走。Access 是给已经和你共用一个 tailnet 的人准备的轻量锁，不是把 Goalyx 暴露到公网的理由（见 [remote-access.md](../operate/remote-access.md#give-each-person-a-token)）。
+Access 打开后，每个人做的事都记在自己名下：goal 页面会写谁要的这个 goal、谁批准了它的 Brief，Inbox 的条目会写谁回答的。从 Telegram 或 Discord 来的回答不带名字。**Revoke** 立刻收回 token，所有设备上都失效；收回最后一个就等于关掉 Access，这一节也随之离开列表。token 只以指纹形式存在数据旁边的 `access.json` 里，不进事件日志，也不随 Transfer 走。Access 是给已经和你共用一个 tailnet 的人准备的轻量锁，不是把 Goalyx 暴露到公网的理由（见 [remote-access.md](../operate/remote-access.md#give-each-person-a-token)）。
 
 团队成员通过团队的云端打开这台电脑时不需要 token：云端让他登录，由这里的 Goalyx 决定他能做什么（见 [谁能做什么](./working-as-a-team.zh.md#谁能做什么)）。Access 仍然守着这台电脑自己的地址和你的 tailnet。
 
 ## Cloud
 
-只在持有团队许可证的电脑上才有，位于 Access 之后。从云端，你的团队能看到这台电脑的 goal 并替它们回答。更改这台电脑本身的事（它的设置和其中的 key、登录、Access、安装、它的文件夹）只属于它的所有者，而且每次都需要一个 passkey：由所有者在云端的网页应用里创建，并在这一页上确认。一次确认有效 30 分钟。这一页本身在这台电脑上打开时不要 passkey。见 [Passkey](./working-as-a-team.zh.md#passkey)。
+只在持有团队许可证的电脑上才有，位于 Notifications 之后（Access 打开时在 Access 之后）。从云端，你的团队能看到这台电脑的 goal 并替它们回答。更改这台电脑本身的事（它的设置和其中的 key、登录、Access、安装、它的文件夹）只属于它的所有者，而且每次都需要一个 passkey：由所有者在云端的网页应用里创建，并在这一页上确认。一次确认有效 30 分钟。这一页本身在这台电脑上打开时不要 passkey。见 [Passkey](./working-as-a-team.zh.md#passkey)。
 
 ![Settings 的 Cloud：一个等待确认的 passkey、一个已确认的，以及最近用它确认过的内容](images/settings-cloud.png)
 

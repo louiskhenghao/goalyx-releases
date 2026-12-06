@@ -4,7 +4,7 @@
 
 With a team licence, a few people who each run Goalyx on their own computer see each other's goals and answer for them, from a browser or a phone, at <https://app.goalyx.ai>. Every goal still runs on the computer that made it, with that computer's coding agents and accounts. The team's cloud shows the goals, carries your answers to the computer, and sends notifications to your phone. It runs no model and holds no code.
 
-![The team's Goals page in the cloud: every goal of both computers, what needs someone at the top, each with the computer it is on and whether that computer is online](images/team-goals.png)
+![The team's Goals page in the cloud: the filter by computer under the title, then every goal of both computers, what needs someone at the top, each with the computer it is on and whether that computer is online](images/team-goals.png)
 
 ## What a team is
 
@@ -35,14 +35,14 @@ The person who is invited opens the link and presses **Join the team**: that sig
 
 ## Pairing a computer
 
-Each member pairs their own computers. Install Goalyx on the computer first ([install](../operate/install.md)). Then, in the cloud's web app, open **Team** and press **Get a pairing code** under **Pair a computer**. The code is ten letters and digits, works once, and only for ten minutes. Enter it on the computer:
+Each member pairs their own computers. Install Goalyx on the computer first ([install](../operate/install.md)). Then, in the cloud's web app, open **Team**, then its **Computers** tab, and press **Get a pairing code** under **Pair a computer**. The code is ten letters and digits, works once, and only for ten minutes. Enter it on the computer:
 
 - in **Settings → Licence**, in the same field as a licence key, or on the Setup page of a fresh install, which says *Enter your licence key, or the pairing code your team gave you*;
 - or in a terminal: `goalyx cloud connect <code>` (the same as `goalyx licence <code>`).
 
 The computer joins the team as yours and connects to the cloud. A computer that held a solo licence becomes the team's: its goals stay where they are, and from then on the team sees them. A computer holds one licence at a time.
 
-A member pairs as many computers as the licence gives each person (three unless it says otherwise). The team page lists every computer with its owner, its Goalyx version, its system, and whether it is **online** or **offline**.
+A member pairs as many computers as the licence gives each person (three unless it says otherwise). The team page's **Computers** tab lists every computer with its owner, its Goalyx version, its system, and whether it is **online** or **offline**.
 
 ## The cloud's web app
 
@@ -52,7 +52,9 @@ Open <https://app.goalyx.ai> in any browser. It works on a phone: add it to the 
 
 ![The sign-in page: an email, and a link mailed to it](images/team-sign-in.png)
 
-There is no password. Type your email and press **Mail me a link**. If the email is a member's, a link arrives that works once, for 15 minutes, in the browser you open it in; the mail says it in Chinese and in English, and the page it opens has one button, **Sign in** (**登录** in a browser set to Chinese). Whoever asks is told the same, member or not. A sign-in lasts 90 days in that browser, until you press **Sign out** on the team page. Nobody signs up here: an account is a member of a team, and a team is made from its key.
+There is no password. Type your email and press **Mail me a link**. If the email is a member's, a link arrives that works once, for 15 minutes, in the browser you open it in; the mail says it in Chinese and in English, and the page it opens has one button, **Sign in** (**登录** in a browser set to Chinese). Whoever asks is told the same, member or not. A sign-in lasts 90 days in that browser, until you press **Sign out**. Nobody signs up here: an account is a member of a team, and a team is made from its key.
+
+Your initial and your name, at the right of the bar at the top, open your menu: your email, the teams you belong to when there are several (choose one to switch to it), **You and this device**, which leads to your own cards on the team page, and **Sign out**. On a phone the bar shows your initial alone. With a theme that puts the menu in a column at the side, the same button sits at the foot of that column.
 
 The cloud holds back whoever asks too often in a short time: many sign-in links or pairing codes from one network, or many invitations from one member. The page then says how long to wait.
 
@@ -68,11 +70,11 @@ Two answers are not given here. **Resolve manually** is done on the computer's o
 
 ### Goals
 
-The Goals page lists every goal of every computer, as the Goals page on your computer does: what needs someone hangs as a sign at the top, then the goals at work, then the finished ones. The chips under the title show one computer's goals at a time. A goal opens on its computer's own page while that computer is online; while it is offline, it opens from what the cloud last heard ([While a computer is offline](#while-a-computer-is-offline)).
+The Goals page lists every goal of every computer, as the Goals page on your computer does: what needs someone hangs as a sign at the top, then the goals at work, then the finished ones. **Filter by computer**, under the title, shows one computer's goals, or **Every computer**'s; each choice says how many goals it has, and with one chosen, the line under the title says how many of all the goals are shown. **Working** and **Finished** show 20 goals a page, with **Previous page** and **Next page** under a board that has more. The filter and the pages are kept in the page's address: a refresh keeps them, the browser's back button steps back through them, and a link you send opens the same view. A goal opens on its computer's own page while that computer is online; while it is offline, it opens from what the cloud last heard ([While a computer is offline](#while-a-computer-is-offline)).
 
 ### A computer's own pages
 
-While a computer is online, **Open** beside it on the team page, or a goal of it, shows the pages that computer serves, the same as on the computer itself: the goal page with its live log, the Brief page, its Inbox. A strip above them says which computer it is and leads back to the team. Every call goes through that computer's own connection to the cloud and is answered by the computer; nothing of it is kept in the cloud.
+While a computer is online, **Open** beside it on the team page's **Computers** tab, or a goal of it, shows the pages that computer serves, the same as on the computer itself: the goal page with its live log, the Brief page, its Inbox. A strip above them says which computer it is and leads back to the team. Every call goes through that computer's own connection to the cloud and is answered by the computer; nothing of it is kept in the cloud.
 
 On a goal of someone else's computer, **Follow** in that strip sends you its notifications too. A page that is the computer owner's (a new goal, Schedules, Agents, Extensions, Accounts, Settings) tells another member that it is the owner's, and leads back to the computer's goals.
 
@@ -80,9 +82,15 @@ A call that would take minutes (a Brief drafted with AI, a Revise, a hint sugges
 
 ### The team page
 
-![The team page: members with seats, an invitation, two computers with their owners and versions, pairing a computer, the team's name, the design recipient, the connected apps with the team's MCP address, and this device's notifications](images/team-page.png)
+![The team page: the Members tab with the seats, two members and an invitation, beside the cards You, The team and This device](images/team-page.png)
 
-**Team** holds the members and the seats (to the team's owner: **Invite someone**, **Make owner**, **Remove** and **Withdraw**), the computers (**Open**, **Passkeys** on your own, **Unpair**), **Pair a computer**, and three cards of your own: **You** (your name as the team sees it, the team you are in when you belong to several, **Sign out** and, for a member, **Leave the team…**), **The team** (its name and its licence, for the team's owner), **Design recipient** (for the team's owner, see [Chat apps and Figma](#chat-apps-and-figma)), **Connected apps** (the apps you connected, each with **Disconnect**) and **This device** (notifications, the language and the look of this browser).
+**Team** keeps the team's parts in three tabs, each with an address of its own, so a link opens the tab it names:
+
+- **Members**: the seats, the members and the invitations, with **Follow** beside a member; to the team's owner also **Invite someone**, **Make owner**, **Remove** and **Withdraw**.
+- **Computers**: **Pair a computer** first, then every computer, with **Open**, **Passkeys** on your own, and **Unpair**.
+- **Connected apps**: the team's MCP address with **copy**, the apps you connected, each with **Disconnect**, and for the team's owner **Design recipient** (see [Chat apps and Figma](#chat-apps-and-figma)).
+
+Beside the tabs are your own cards: **You** (your name as the team sees it, the team you are in when you belong to several, **Sign out** and, for a member, **Leave the team…**), **The team** (its name and its licence, for the team's owner) and **This device** (notifications, the language and the look of this browser). On a phone they come after the tab's cards.
 
 ## While a computer is offline
 
@@ -113,7 +121,7 @@ A passkey is how the computer's owner confirms, from the cloud, a change to the 
 
 ### Making one
 
-On the team page, press **Passkeys** beside your computer (it must be online), name the passkey, and press **Make a passkey**. Your browser asks you to save it. The page then shows a short code, two groups of four letters and digits.
+On the team page's **Computers** tab, press **Passkeys** beside your computer (it must be online), name the passkey, and press **Make a passkey**. Your browser asks you to save it. The page then shows a short code, two groups of four letters and digits.
 
 The passkey counts for nothing yet. Go to the computer itself, open **Settings → Cloud**, and under **Waiting to be confirmed** press **Confirm…** on the passkey whose code matches the one the cloud's page showed, then **Confirm passkey**. Remove one you did not make.
 
@@ -151,7 +159,7 @@ The app gets no key and no password of yours: what it holds lasts an hour and is
 
 ### Which computer a design goes to
 
-Each of the app's Goalyx tools takes a `computer`, and the chat may name one of the team's computers by its name. **list_computers** lists them, says which are online and which is the design recipient. A call that names no computer goes to the team's **design recipient**, which the team's owner chooses under **Team → Design recipient**; with none chosen, the chat is told to name a computer. A computer that is offline is answered as offline: nothing waits for it.
+Each of the app's Goalyx tools takes a `computer`, and the chat may name one of the team's computers by its name. **list_computers** lists them, says which are online and which is the design recipient. A call that names no computer goes to the team's **design recipient**, which the team's owner chooses under **Team → Connected apps**, in **Design recipient**; with none chosen, the chat is told to name a computer. A computer that is offline is answered as offline: nothing waits for it.
 
 What a call may do on a computer is that computer's to decide, as for a page you open through the cloud ([Who may do what](#who-may-do-what)): a design you send to a computer that is not yours waits in its Design inbox for its owner.
 

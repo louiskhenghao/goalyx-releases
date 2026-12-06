@@ -63,8 +63,8 @@ To undo: `tailscale serve reset`.
 
 ### Give each person a token
 
-One tailnet, two or three people? Turn on **Access** (Settings → Access, or `goalyx access add <name>` on the
-machine): each person gets a token, shown once. From then on every request to Goalyx needs one — the sign-in page
+One tailnet, two or three people? Turn on **Access** (`goalyx access add <name>` on the machine, or Settings at
+`/settings#access`; Settings lists the section only while someone holds a token): each person gets a token, shown once. From then on every request to Goalyx needs one — the sign-in page
 takes it in a browser and keeps it in a cookie for 90 days; the CLI reads `GOALYX_TOKEN` — and a goal, a Brief
 approval or an Inbox answer is recorded under the person's name (the goal page says *asked by Ada, Brief approved by
 Bob*). The first token signs in the browser that made it, so turning Access on locks no one out; revoke a token to
@@ -275,5 +275,5 @@ machine:
 | A member's Figma link is refused | the owner's Figma token reads for another member only a file the goal was built from | the owner adds the Figma file to the goal, or the member sends the version as an HTML page or a share link |
 | A share link is refused although it opens in a browser | it is not a shared chat (`/share/…`) or a published artifact (`/public/artifacts/…`), or claude.ai shows it as *Page not found* to someone signed out | share or publish it publicly on claude.ai and send that link |
 | **Apply** on a new version of a design is refused through the cloud | only the computer's owner applies one | ask the owner, or press **Ignore** |
-| A chat app's call says the team has no design recipient | the call named no computer and the team's owner chose none | name a computer in the chat (`list_computers` lists them), or have the owner choose one under **Team → Design recipient** |
+| A chat app's call says the team has no design recipient | the call named no computer and the team's owner chose none | name a computer in the chat (`list_computers` lists them), or have the owner choose one under **Team → Connected apps**, in **Design recipient** |
 | No notification arrives on a phone | the device was not turned on in the cloud's web app, an iPhone uses Safari instead of the app on its Home Screen, **Push to phones** is off, or the computer was offline when it happened | turn it on under **Team → This device**; add the app to the Home Screen on an iPhone; check Settings → Notifications on the computer |
