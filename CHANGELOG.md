@@ -1,5 +1,11 @@
 # Goalyx releases
 
+## 4.4.3 — 2026-12-07
+
+- feat(web): The Disclosure card stays short however much the agents said: one row per task with how many lines it has in each list; a row opens the task's lines in a window, and the arrows (or ← and →) step through the other tasks
+- feat(web): The Disclosure card moves under Skills on the Overview, so the goal, its review and the cards after them are no longer pushed down by it
+- docs(guide): The Disclosure card under Skills, its rows and its window, with a picture of the window
+
 ## 4.4.2 — 2026-12-07
 
 - fix(web): A member handed the team key is told it is the owner's alone, and where the pairing code for their own computer comes from (Team → Computers in the cloud's web app)
