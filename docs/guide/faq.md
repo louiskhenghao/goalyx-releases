@@ -34,6 +34,10 @@ Not the Brief itself: it is fixed once approved. But you can steer:
 
 Before approving, everything is editable: [Approving the Brief](./approving-the-brief.md).
 
+## I ticked Fast mode or Delegated goals, or picked a folder, by mistake. Do I have to start over?
+
+No. The switches sit on the goal page, under **Acceptance** on the Overview, and on the Brief. **Fast mode** changes until the goal is over, for the tasks and reviews that start afterwards. **Delegated goals** changes until you approve the Brief; once the planner has started, the change makes Clarify start over, keeping your Decisions. The **Repository folder** beside them changes until you approve the Brief too, with **Change…**; once Clarify has looked at the first folder, it starts over in the new one. A setting that can no longer change says why. More in [Repository](./your-first-goal.md#repository), [Fast mode](./your-first-goal.md#fast-mode) and [Delegated goals](./your-first-goal.md#delegated-goals).
+
 ## How do I make it cheaper?
 
 - Pick the **Economy** or **Balanced** model preset (**Models** on the New goal form, or [Settings → Models & limits](./settings.md#preset-per-goal-type)).

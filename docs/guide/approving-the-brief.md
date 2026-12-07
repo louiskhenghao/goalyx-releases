@@ -261,7 +261,7 @@ The workers read what they are judged on. A task's worker is given each reviewer
 
 ## How to run it
 
-**How to run it** tells Goalyx how to start the result, for the preview at milestones and for the self-check. Leave it empty for most projects: Goalyx reads the start script from `package.json`, or one per app from its workspaces. Its last line is the goal's **Self-check after each task** switch, so you can turn the self-check on before the work starts.
+**How to run it** tells Goalyx how to start the result, for the preview at milestones and for the self-check. Leave it empty for most projects: Goalyx reads the start script from `package.json`, or one per app from its workspaces. Its last lines are the goal's switches, each saved at once, without **Save edits**: **Repository folder** with **Change…**, **Fast mode**, **Delegated goals** (and, while that is on, **Approve delegated goals' Briefs for me**), **Self-check after each task**, **Have a look: pause at milestones** and **Ponytail**. So you can put any of them right before the work starts. Changing **Delegated goals** here makes Clarify start over, since the plan on this page was made with it: Goalyx asks first, and your Decisions go with it (see [Delegated goals](./your-first-goal.md#delegated-goals)). So does another folder: Clarify starts over in it (see [Repository](./your-first-goal.md#repository)).
 
 | Field | What it is |
 |---|---|

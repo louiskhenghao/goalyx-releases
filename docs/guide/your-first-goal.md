@@ -146,6 +146,8 @@ Ticked: once you approve the Brief, Goalyx skips its own extra AI reviews. The a
 
 Unticked (the default for code, unless Settings sets the pace to fast): Goalyx reviews each task and the whole result on top of your checks, and can add fix tasks.
 
+Ticked by mistake, or the other way round? Change it on the goal page, under **Acceptance** on the Overview, or on the Brief, until the goal is done, cancelled or failed. The change reaches the task attempts and goal reviews that start afterwards; one already at work finishes as it started. TDD follows it: off in Fast mode, and back to what the goal had before when you untick it (for a goal created in Fast mode, what a new goal would get). Once the Brief is approved, the completion documents stay as you approved them.
+
 ### Interview depth
 
 How deep Goalyx questions you before it writes the Brief: **Skip**, then **1** to **5**. It sets how thoroughly Goalyx probes, not a number of rounds; each round still asks only what your project cannot answer.
@@ -163,6 +165,8 @@ Deeper interviews take more of your time and cost a little more. Settings can ch
 Two switches, both off by default. Tick **Delegated goals** and the planner may hand a step that is a project of its own — research that must come first, a 3D model or a video next to the code, a part too large for one plan — to a goal of its own: a *delegated goal* with its own Clarify, Brief and plan. It starts from this goal's branch and lands its result back on it, as that step's commit, before the tasks that need it start; the tasks after it are told what it delivered. Such steps appear on the Brief as tasks of kind **goal**, and you can change them like any other task. Delegated goals run side by side when nothing orders them, as many at a time as the goal's parallel limit allows (Budget → *parallel*), each with a share of the budget; they never delegate again, and what they cost counts on this goal.
 
 Tick **Approve delegated goals' Briefs for me** and their Briefs are approved as soon as they are written, unless a question is left that only you can answer. Off, this goal pauses until you approve each delegated goal's Brief yourself. Either way, while a delegated goal needs you — a question, a milestone, an Inbox item — this goal waits as **blocked** and goes on by itself afterwards. What you see while they run is in [Delegated goals](./while-it-runs.md#delegated-goals).
+
+Both switches can change after the goal is created, beside Fast mode on the goal page and on the Brief. **Delegated goals** changes until you approve the Brief, because the planner reads it when it makes the plan. Changed before the planner starts, it simply holds. Changed once the planner is at work, while you see the Brief's outline or the Brief itself, Goalyx asks first, then Clarify starts over with it: the Brief is written again, and the Decisions you made go with it, so you are not asked them again. A delegated goal never delegates, and a goal with companion folders keeps it on (their parts are delegated goals), so neither can change it. **Approve delegated goals' Briefs for me** changes until the goal is over and reaches the delegated goals created afterwards.
 
 ### Effort
 
@@ -256,6 +260,8 @@ Goalyx then shows what it found: the branch, whether there are uncommitted chang
 If the folder is not a repository, press **Initialize git here**. If you picked a folder inside a repository, Goalyx offers the repository's top folder instead.
 
 When earlier goals ran in this folder, a line under the card says how many [Learnings](./learnings.md) Goalyx has for it: what those goals taught about the project. The plan is written with them.
+
+Picked the wrong folder? Until you approve the Brief, **Change…** beside **Repository folder** on the goal page (on the Overview, under **Acceptance**) or on the Brief picks another, checked the same way. If Clarify has not yet made the goal's branch and progress folder in the first one, the goal simply works in the new one. If it has, Goalyx asks first, then Clarify starts over in the new folder with your Decisions and interview answers. The old progress folder goes to the Trash and the goal's branch there is deleted; a commit of yours on that branch stops the change until you move it to a branch of your own. A follow-up and a delegated goal keep their folder. A GitHub repository the delivery creates, still named after the old folder, is named after the new one; when the new folder lacks the remote the delivery pushes to, Activity says so.
 
 ### Also change: companion folders
 

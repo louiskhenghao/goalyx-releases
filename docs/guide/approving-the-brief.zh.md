@@ -261,7 +261,7 @@ worker 会读到它被评判的依据。任务的 worker 会拿到它任务里�
 
 ## How to run it
 
-**怎么运行**（How to run it）告诉 Goalyx 怎么启动结果，用于里程碑的预览和自检。大多数项目留空就行：Goalyx 会从 `package.json` 读启动脚本，或者从它的 workspaces 里为每个应用各读一个。最后一行是这个 goal 的 **每个任务之后自检** 开关，所以在工作开始前就可以打开自检。
+**怎么运行**（How to run it）告诉 Goalyx 怎么启动结果，用于里程碑的预览和自检。大多数项目留空就行：Goalyx 会从 `package.json` 读启动脚本，或者从它的 workspaces 里为每个应用各读一个。最后几行是这个 goal 的开关，一改就保存，不用按 **保存修改**：带 **更改…** 的 **仓库文件夹**、**快速模式**、**委派 goal**（开着时还有 **替我批准委派 goal 的 Brief**）、**每个任务之后自检**、**看一看：在里程碑处暂停** 和 **Ponytail**。所以工作开始前，哪个选错了都能改。在这里改 **委派 goal** 会让 Clarify 从头来，因为这页上的计划是按原来的设定排的：Goalyx 会先问你，你的 Decisions 会一起带过去（见 [Delegated goals](./your-first-goal.zh.md#delegated-goals)）。换文件夹也一样：Clarify 会在新文件夹里从头来（见 [Repository](./your-first-goal.zh.md#repository)）。
 
 | 字段 | 是什么 |
 |---|---|

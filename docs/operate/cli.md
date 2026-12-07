@@ -34,6 +34,11 @@ goalyx — drive the host Claude Code or Codex CLI to deliver on goals
                                           Clarify gets its prompt, Brief and outcomes; starts from its branch unless merged
        [--follow]                         tail the goal's live stream after creating it
        [--deliver push|pr|pr-automerge [--remote origin] [--remote-url URL]]   delivery policy (default local)
+  goal set <goalId> [--pace thorough|fast] [--delegate on|off] [--delegate-auto-approve on|off] [--repo <path>]
+                                          change a goal's settings after creating it: Fast mode until the goal is over (what
+                                          starts afterwards runs at it); Delegated goals until its Brief is approved (once the
+                                          planner has started, Clarify starts over with it); the approval of their Briefs until
+                                          the goal is over (it holds for the Delegated goals created afterwards)
   templates [list] [--json]               the Templates: Goalyx's own (English and 中文) and yours, each with its kind and inputs
   templates export <id> [--lang en|zh] [--out <file>]   write a template's file, to keep or pass on
   templates import <file>                 bring a template file in (checked first; a name already taken gets a number)

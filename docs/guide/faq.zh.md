@@ -34,6 +34,10 @@ Brief 本身不能改：一经批准就固定了。但你可以调整方向：
 
 批准之前，一切都可以改：[批准 Brief](./approving-the-brief.zh.md)。
 
+## Fast mode、Delegated goals 勾错了，或者文件夹选错了，要重新开一个 goal 吗？
+
+不用。这两个开关在 goal 页面上（Overview 的 **验收** 下面，叫 **快速模式** 和 **委派 goal**），Brief 上也有。**快速模式** 在 goal 结束之前都能改，影响之后才开始的任务和审查。**委派 goal** 在你批准 Brief 之前都能改；planner 开始之后再改，Clarify 会从头来，你的 Decisions 保留。旁边的 **仓库文件夹** 在你批准 Brief 之前也能用 **更改…** 换；Clarify 已经看过原来的文件夹时，会在新文件夹里从头来。已经不能改的设定会写明原因。详见 [Repository](./your-first-goal.zh.md#repository)、[Fast mode](./your-first-goal.zh.md#fast-mode) 和 [Delegated goals](./your-first-goal.zh.md#delegated-goals)。
+
 ## 怎样更省钱？
 
 - 选 **Economy** 或 **Balanced** 模型预设（New goal 表单上的 **Models**，或 [Settings → Models & limits](./settings.zh.md#preset-per-goal-type)）。

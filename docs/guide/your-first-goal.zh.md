@@ -19,7 +19,7 @@
 
 **Setup** 可选择 **Claude Code** 或 **Codex**；检查、登录、修复及技能安装均针对所选编码智能体。**Create your first goal** 会保留该选择。
 
-创建任务时，在 **Coding agent**（编码智能体）中选择 Claude Code、Codex 或 Antigravity。同一 Goalyx 实例可以运行三种编码智能体；选定后，澄清、执行、重试、审核等会话始终使用该编码智能体，不会把会话交给另一种 CLI 恢复。两种编码智能体在 **Models** 下各有独立预设。Codex 创建任务时会保存预设中的各角色模型、推理强度和备用模型顺序。
+创建任务时，在 **编码智能体**（Coding agent）中选择 Claude Code、Codex 或 Antigravity。同一 Goalyx 实例可以运行三种编码智能体；选定后，澄清、执行、重试、审核等会话始终使用该编码智能体，不会把会话交给另一种 CLI 恢复。两种编码智能体在 **模型**（Models）下各有独立预设。Codex 创建任务时会保存预设中的各角色模型、推理强度和备用模型顺序。
 
 Codex 的预算选项只有时间、尝试次数和并发限制，没有美元上限。**Accounts** 列出了目前的适配限制。
 
@@ -86,69 +86,71 @@ Goalyx 运行时，从 Applications 文件夹或 Spotlight 再打开一次 app�
 
 Goalyx 在一个*仓库*（repository）里工作：也就是由 git 保存历史的项目文件夹。你不需要懂 git。要紧的是：
 
-- 任何文件夹都行。如果它还不是仓库，Goalyx 会提供 **Initialize git here**，替你搞定。
+- 任何文件夹都行。如果它还不是仓库，Goalyx 会提供 **在这里初始化 git**（Initialize git here），替你搞定。
 - Goalyx 干活时从不改动你文件夹里的文件。它在旁边的一个副本里干活，也就是进度文件夹（见 [运行期间](./while-it-runs.zh.md#进度文件夹)）。
 - 如果文件夹里有还没保存进 git 的改动（"uncommitted changes"），没关系。Brief 会问你怎么处理。
 
 ## The New goal form
 
-按顶栏上的 **New goal**。右上角的四个编号步骤（**Goal**、**Repository**、**Budget**、**Delivery**）显示你填到哪了。描述了 goal，**Goal** 就变成实心；选好一个可用的文件夹，**Repository** 就变成实心。**Budget** 和 **Delivery** 一直是实心的：它们的默认值就能用。表单开头是三张选项卡片（编码代理、goal 的类型、想看到多少），后面是编号 **1** 到 **4** 的卡片。表单的各个部分列在左侧的菜单里，屏幕窄时是顶部的一排标签：每一项写着它现在的情况（选了哪个代理、哪种 goal、哪种视图、预算和交付方式），还要你填的东西（比如 goal 的描述或文件夹）用黄色标出。点一项就跳过去。
+按顶栏上的 **New goal**，打开 **新建 goal** 表单。右上角的四个编号步骤（**Goal**、**仓库**、**预算**、**交付**）显示你填到哪了。描述了 goal，**Goal** 就变成实心；选好一个可用的文件夹，**仓库** 就变成实心。**预算** 和 **交付** 一直是实心的：它们的默认值就能用。表单开头是三张选项卡片（编码智能体、goal 的类型、视图），后面是编号 **1** 到 **4** 的卡片。表单的各个部分列在左侧的菜单里，屏幕窄时是顶部的一排标签：每一项写着它现在的情况（选了哪个编码智能体、哪种 goal、哪种视图、预算和交付方式），还要你填的东西（比如 goal 的描述或文件夹）用黄色标出。点一项就跳过去。
 
-有几项选择从 [Settings → New goal defaults](./settings.zh.md#new-goal-defaults) 开始：视图、**Fast mode**、TDD、Ponytail、工作流套件，以及交付方式和粒度。你可以为这个 goal 修改它们。
+有几项选择从 [Settings → New goal defaults](./settings.zh.md#new-goal-defaults) 开始：视图、**快速模式**（Fast mode）、TDD、Ponytail、工作流套件，以及交付方式和粒度。你可以为这个 goal 修改它们。
 
-选好可用的仓库文件夹后，未改过的 **Workflow suite**、**TDD** 和 **Ponytail** 会从完全相同路径下按创建时间最新的 goal 继承。仍属于导入历史记录的 goal 不参与选择。继承的是 goal 当前保存的值，包括创建后对 Ponytail 的修改。你在这个页面上改过的每个字段都会保留你的选择。Expert 视图在 **Powered by** 下方以淡色显示来源：`from the last goal in this folder: <title>`。只要这三项中还有一项继承自该 goal，这条提示就保留。
+选好可用的仓库文件夹后，未改过的 **工作流套件**（Workflow suite）、**TDD** 和 **Ponytail** 会从完全相同路径下按创建时间最新的 goal 继承。仍属于导入历史记录的 goal 不参与选择。继承的是 goal 当前保存的值，包括创建后对 Ponytail 的修改。你在这个页面上改过的每个字段都会保留你的选择。专家视图在 **技能来自**（Powered by）下方以淡色显示来源：`来自这个文件夹里最近的 goal：<title>`。只要这三项中还有一项继承自该 goal，这条提示就保留。
 
 选择另一个文件夹时，未改过的字段会立即重置为 Settings 默认值，并隐藏旧的来源提示。验证进行中、文件夹无效或没有提交、文件夹没有更早的 goal 时，都使用 Settings 默认值。验证成功后才应用该文件夹的最新值；拉取或初始化后重新验证也会刷新它们。
 
-从 goal 页面打开的 **Follow-up** 则优先从所选的较早 goal 预填这三项，即使文件夹里已有更新的 goal。稍后返回的 Settings 或文件夹验证结果不会覆盖它们，也不会显示文件夹来源提示。创建前仍可手动修改。页面上的 **Follows** 选择器只建立关联。Simple 视图保留继承的套件和 Ponytail，但提交 **preferred** TDD；**Fast mode** 不提交 TDD，由引擎默认设为 **off**。
+从 goal 页面打开的 **Follow-up** 则优先从所选的较早 goal 预填这三项，即使文件夹里已有更新的 goal。稍后返回的 Settings 或文件夹验证结果不会覆盖它们，也不会显示文件夹来源提示。创建前仍可手动修改。页面上的 **接续自**（Follows）选择器只建立关联。简单视图保留继承的套件和 Ponytail，但提交 **建议**（preferred）TDD；**快速模式** 不提交 TDD，由引擎默认设为 **关闭**（off）。
 
-如果 Follow-up 草稿返回前你已经改过 **TDD** 或 **Ponytail**，这些修改会保留。草稿返回时，它的 **Workflow suite** 会替换当前套件。
+如果 Follow-up 草稿返回前你已经改过 **TDD** 或 **Ponytail**，这些修改会保留。草稿返回时，它的 **工作流套件** 会替换当前套件。
 
 ![New goal 表单，使用统一的 Coding agent 选择控件](images/new-goal.png)
 
 ### What kind of goal is this
 
-选这个 goal 要产出什么。拿不准就留在 **Auto**。
+在 **这是什么类型的 goal？** 里选这个 goal 要产出什么。拿不准就留在 **自动**（Auto）。
 
 | 选项 | 适用于 |
 |---|---|
-| **Auto** | Goalyx 读你的描述后自己决定。 |
-| **Code** | 软件：功能、修复、整个应用。 |
-| **Documents** | 提案、合同、教程、文章。 |
-| **Research** | 一次调查，最后给出一份带来源的报告。 |
-| **Images** | 海报、logo、插画。 |
-| **Video** | 生成的视频或带旁白的演示。 |
-| **Figures** | 物件与机器的可交互等轴测图，每张一个网页。Beta：Settings → Beta → Figure goals 打开后才显示；见 [Figure goal](./figures.zh.md)。 |
-| **Diagrams** | 编辑风格的图：架构、流程、时序、时间线、图表；每张一个网页加一份 SVG。Beta：Settings → Beta → Diagram goals 打开后才显示；见 [Diagram goal](./diagrams.zh.md)。 |
-| **Slides** | 幻灯片：路演、课件、汇报、文档变幻灯片；每套一个原生 PPTX。Beta：Settings → Beta → Deck goals 打开后才显示；见 [Deck goal](./decks.zh.md)。 |
+| **自动**（Auto） | Goalyx 读你的描述后自己决定。 |
+| **代码**（Code） | 软件：功能、修复、整个应用。 |
+| **文档**（Documents） | 提案、合同、教程、文章。 |
+| **调研**（Research） | 一次调查，最后给出一份带来源的报告。 |
+| **图片**（Images） | 海报、logo、插画。 |
+| **视频**（Video） | 生成的视频或带旁白的演示。 |
+| **等轴测图**（Figures） | 物件与机器的可交互等轴测图，每张一个网页。Beta：Settings → Beta → Figure goals 打开后才显示；见 [Figure goal](./figures.zh.md)。 |
+| **图解**（Diagrams） | 编辑风格的图：架构、流程、时序、时间线、图表；每张一个网页加一份 SVG。Beta：Settings → Beta → Diagram goals 打开后才显示；见 [Diagram goal](./diagrams.zh.md)。 |
+| **幻灯片**（Slides） | 幻灯片：路演、课件、汇报、文档变幻灯片；每套一个原生 PPTX。Beta：Settings → Beta → Deck goals 打开后才显示；见 [Deck goal](./decks.zh.md)。 |
 | **CAD** | 3D 零件和装配体（STEP，按需也出 STL、3MF 或 GLB）、工程图、DXF 切割轮廓、URDF/SRDF/SDF 机器人文件。需要 text-to-cad，在 Setup 页安装。 |
 
-选 **Documents**、**Research**、**Images**、**Video**、**Figures**、**Diagrams** 或 **Slides** 会把视图切到 **Simple**。选 **Images**、**Video**、**Figures**、**Diagrams** 或 **Slides** 还会勾上 **Fast mode**，除非你已经自己改过它。**Figures** 会多出一行 **Style**：Settings 里的默认风格，或两个 figure 技能之一。**CAD** 保留你的默认值：它是带几何内核的代码工作，所以 Brief 的检查很要紧；它的 TDD 要求是 *preferred*（几何检查写在模型之前），Ponytail 也适用。
+选 **文档**、**调研**、**图片**、**视频**、**等轴测图**、**图解** 或 **幻灯片** 会把视图切到 **简单**。选 **图片**、**视频**、**等轴测图**、**图解** 或 **幻灯片** 还会勾上 **快速模式**，除非你已经自己改过它。**等轴测图** 会多出一行 **风格**（Style）：Settings 里的默认风格，或两个 figure 技能之一。**CAD** 保留你的默认值：它是带几何内核的代码工作，所以 Brief 的检查很要紧；它的 TDD 要求是 *建议*（几何检查写在模型之前），Ponytail 也适用。
 
-选 **Images**、**Video**、**Figures**、**Diagrams** 和 **CAD** 时会多出一个字段：**Output folder**。goal 完成后，做好的文件会复制到那里。按 **Choose…** 选一个文件夹。这是可选的；不选的话文件就留在进度文件夹里。图片类 goal 还需要图片 key，见 [费用与用量](./costs-and-usage.zh.md#图片类-goal-需要图片-key)。
+选 **图片**、**视频**、**等轴测图**、**图解** 和 **CAD** 时会多出一个字段：**输出文件夹**（Output folder）。goal 完成后，做好的文件会复制到那里。按 **选择…** 选一个文件夹。这是可选的；不选的话文件就留在进度文件夹里。图片类 goal 还需要图片 key，见 [费用与用量](./costs-and-usage.zh.md#图片类-goal-需要图片-key)。
 
-**CAD** goal 需要你所选编码智能体的 text-to-cad 插件。插件缺失时，这一项上会写明；goal 照样保存，然后在它的页面上等着，带一个 **安装 text-to-cad** 按钮，直到插件装好（Setup 页有同样的安装，还会检测 uv 和切片软件）。没有插件时，**Auto** 从不把 goal 判定为 CAD：它会被当作代码工作。
+**CAD** goal 需要你所选编码智能体的 text-to-cad 插件。插件缺失时，这一项上会写明；goal 照样保存，然后在它的页面上等着，带一个 **安装 text-to-cad** 按钮，直到插件装好（Setup 页有同样的安装，还会检测 uv 和切片软件）。没有插件时，**自动** 从不把 goal 判定为 CAD：它会被当作代码工作。
 
 ### How much do you want to see
 
 | 视图 | 你会看到 |
 |---|---|
-| **Simple** | 一份大白话写的 Brief。你回答它的问题，然后批准。之后你会看到一个进度条，以及需要你处理的事。 |
-| **Expert** | 所有控制项：Area、任务图、验收检查、每次尝试的日志、合并处理。 |
+| **简单**（Simple） | 一份大白话写的 Brief。你回答它的问题，然后批准。之后你会看到一个进度条，以及需要你处理的事。 |
+| **专家**（Expert） | 所有控制项：Area、任务图、验收检查、每次尝试的日志、合并处理。 |
 
 一开始选中哪个，来自 Settings（**Default goal view**）。底层做的工作是一样的。任何 goal 之后都能一键切到另一种视图。本指南两种都会讲。
 
 ### Fast mode
 
-勾上：你批准 Brief 后，Goalyx 会跳过它自己额外的 AI 审查。你批准的验收检查照常运行。适合图片、视频和快活儿，也更省钱。
+勾上 **快速模式**：你批准 Brief 后，Goalyx 会跳过它自己额外的 AI 审查。你批准的验收检查照常运行。适合图片、视频和快活儿，也更省钱。
 
 不勾（代码类的默认，除非 Settings 把节奏设成了 fast）：除了你的检查，Goalyx 还会审查每个任务和整体结果，并且可以追加修复任务。
 
+勾错了，或者忘了勾？在 goal 页面上改：Overview 的 **验收**（Acceptance）下面，或者 Brief 上，名字和这里一样。goal 完成、取消或失败之前都能改。改动影响之后才开始的任务尝试和 goal 审查；已经在做的照原样做完。TDD 跟着变：快速模式下关掉，取消勾选就回到勾选之前的值（创建时就开着快速模式的 goal，回到新 goal 会拿到的值）。Brief 批准后，完成时的文档保持你批准时的样子。
+
 ### Interview depth
 
-Goalyx 写 Brief 之前问你问得多深：**Skip**，然后是 **1** 到 **5**。它决定 Goalyx 追问的深入程度，不是轮数；每一轮仍然只问项目本身回答不了的事。
+**访谈深度**（Interview depth）是 Goalyx 写 Brief 之前问你问得多深：**跳过**（Skip），然后是 **1** 到 **5**。它决定 Goalyx 追问的深入程度，不是轮数；每一轮仍然只问项目本身回答不了的事。
 
-- **Skip**：不问，直接写 Brief。
+- **跳过**：不问，直接写 Brief。
 - **1**：只问猜错了会白做的事。**2** 再加上范围上的取舍。
 - **3**（默认）：会影响结果的决定；小细节作为假设，你可以在 Brief 上改。小 goal 常常一个问题都不问。
 - **4**：至少问一轮，边界情况、错误和空状态、数据规则也会问。
@@ -158,72 +160,74 @@ Goalyx 写 Brief 之前问你问得多深：**Skip**，然后是 **1** 到 **5**
 
 ### Delegated goals
 
-两个开关，默认都关。勾上 **Delegated goals**，planner 就可以把一个本身就是一个项目的步骤——必须先做的调研、代码旁边的 3D 模型或视频、大到一份计划装不下的部分——交给一个独立的 goal：一个*委派 goal*，有自己的 Clarify、Brief 和计划。它从这个 goal 的分支出发，完成后把结果作为那一步的提交落回这个分支，再让需要它的任务开始；之后的任务会被告知它交付了什么。这样的步骤在 Brief 上显示为 kind 是 **goal** 的任务，你可以像改其它任务一样改它们。彼此没有先后关系的委派 goal 会并行跑，数量以这个 goal 的并行上限为准（Budget 里的 *parallel*），各自分得一份预算；它们自己不会再委派，花费记在这个 goal 上。
+两个开关，默认都关。勾上 **委派 goal**（Delegated goals），planner 就可以把一个本身就是一个项目的步骤——必须先做的调研、代码旁边的 3D 模型或视频、大到一份计划装不下的部分——交给一个独立的 goal：一个*委派 goal*，有自己的 Clarify、Brief 和计划。它从这个 goal 的分支出发，完成后把结果作为那一步的提交落回这个分支，再让需要它的任务开始；之后的任务会被告知它交付了什么。这样的步骤在 Brief 上显示为 kind 是 **goal** 的任务，你可以像改其它任务一样改它们。彼此没有先后关系的委派 goal 会并行跑，数量以这个 goal 的并行上限为准（Budget 里的 *parallel*），各自分得一份预算；它们自己不会再委派，花费记在这个 goal 上。
 
-勾上 **Approve delegated goals' Briefs for me**，它们的 Brief 写好就自动批准，除非留下了只有你能回答的问题。不勾，这个 goal 会停下来，等你亲自批准每个委派 goal 的 Brief。无论哪种，委派 goal 需要你的时候——一个问题、一个 milestone、一条 Inbox 事项——这个 goal 以 **受阻** 状态等待，之后自己继续。运行时你会看到什么，见 [Delegated goals](./while-it-runs.zh.md#delegated-goals)。
+勾上 **替我批准委派 goal 的 Brief**，它们的 Brief 写好就自动批准，除非留下了只有你能回答的问题。不勾，这个 goal 会停下来，等你亲自批准每个委派 goal 的 Brief。无论哪种，委派 goal 需要你的时候——一个问题、一个 milestone、一条 Inbox 事项——这个 goal 以 **受阻** 状态等待，之后自己继续。运行时你会看到什么，见 [Delegated goals](./while-it-runs.zh.md#delegated-goals)。
+
+这两个开关在 goal 创建后也能改，就在 goal 页面和 Brief 上快速模式的旁边，名字和这里一样。**委派 goal** 在你批准 Brief 之前都能改，因为 planner 排计划时才读它。planner 开始之前改，直接生效。planner 已经在干活（你看到的是 Brief 的大纲或者 Brief 本身）时改，Goalyx 先问你，再带着新设定让 Clarify 从头来：Brief 重新写，你做过的 Decisions 一起带过去，不会再问一遍。委派 goal 自己从不委派，带 companion 文件夹的 goal 必须开着（那些部分就是委派 goal），所以这两种都改不了。**替我批准委派 goal 的 Brief** 在 goal 结束之前都能改，影响之后才创建的委派 goal。
 
 ### Effort
 
-这个 goal 的会话思考得有多用力。明确选择一个值会覆盖所有角色。可选的档位就是你的 coding agent 接受的那些：Claude Code 的档位由 Goalyx 在每次模型同步时从已安装的 CLI 读出来，新版 Claude Code 新增或改名的档位会自己出现在这里，用旧档位创建的 goal 会以 CLI 还接受的最接近档位运行。Codex 的 **Default** 使用预设中各角色的强度；当模型支持时，也可选择 **none**、**minimal** 或 **ultra**。表单初始填入 Settings 中配置的强度；主动选 **Default** 会恢复 Codex 角色设置。已知不兼容的模型与强度组合必须修正后才能创建任务。
+**推理强度**（Effort）：这个 goal 的会话思考得有多用力。明确选择一个值会覆盖所有角色。可选的档位就是你的 coding agent 接受的那些：Claude Code 的档位由 Goalyx 在每次模型同步时从已安装的 CLI 读出来，新版 Claude Code 新增或改名的档位会自己出现在这里，用旧档位创建的 goal 会以 CLI 还接受的最接近档位运行。Codex 的 **默认**（Default）使用预设中各角色的强度；当模型支持时，也可选择 **none**、**minimal** 或 **ultra**。表单初始填入 Settings 中配置的强度；主动选 **默认** 会恢复 Codex 角色设置。已知不兼容的模型与强度组合必须修正后才能创建任务。
 
 | 选项 | 什么时候用 |
 |---|---|
-| **Default** | Codex：各角色预设强度。Claude：Settings 中设置的 effort。 |
+| **默认** | Codex：各角色预设强度。Claude：Settings 中设置的 effort。 |
 | **low** | 小而明显、需要较少推理的改动。 |
 | **medium**、**high** | 介于两者之间。 |
 | **xhigh**、**max** | 给牵涉项目多部分的难活分配更多推理。需要模型支持。 |
 
 ### Models
 
-这个 goal 用哪个模型预设，由 **Coding agent** 决定使用 [Claude 预设](./settings.zh.md#presets) 还是 [Codex 预设](./settings.zh.md#codex-预设与模型)（Antigravity goal 则只有[一个模型和 effort](./settings.zh.md#antigravity-model)）。**Default** 使用 Settings 为代码、文档或媒体类 goal 选定的预设；后面的名字就是那个预设，例如 **Default · Production**。换 goal 类型时它会跟着变。选 **Max**、**Production**、**Balanced**、**Economy** 或自定义预设，只为这个 goal 覆盖默认值。切换编码智能体会分别保留各自的选择。
+**模型**（Models）：这个 goal 用哪个模型预设，由 **编码智能体** 决定使用 [Claude 预设](./settings.zh.md#presets) 还是 [Codex 预设](./settings.zh.md#codex-预设与模型)（Antigravity goal 则只有[一个模型和 effort](./settings.zh.md#antigravity-model)）。**默认** 使用 Settings 为代码、文档或媒体类 goal 选定的预设；后面的名字就是那个预设，例如 **默认 · Production**。换 goal 类型时它会跟着变。选 **Max**、**Production**、**Balanced**、**Economy** 或自定义预设，只为这个 goal 覆盖默认值。切换编码智能体会分别保留各自的选择。
 
-Codex 的 **View … role assignments** 展开各角色将使用的模型与强度。勾选 **Use one model for every role in this goal**，才会把所有角色改为同一个模型；不勾选就保留预设中的各角色模型。可以从本机目录选择模型，也可用 **Custom model ID…** 输入具体 ID。覆盖选项中的 **CLI default model** 使用本机 Codex 配置。不覆盖时，预设中的 **Default model · from Settings** 使用 Settings 的 **Default Codex model**。覆盖模型后，仍保留各角色强度，除非你同时选择全任务 effort。
+Codex 的 **查看 … 的角色分配**（View … role assignments）展开各角色将使用的模型与强度。勾选 **这个 goal 的所有角色都用同一个模型**（Use one model for every role in this goal），才会把所有角色改为同一个模型；不勾选就保留预设中的各角色模型。可以从本机目录选择模型，也可用 **Custom model ID…** 输入具体 ID。覆盖选项中的 **CLI 默认模型**（CLI default model）使用本机 Codex 配置。不覆盖时，预设中的 **Default model · from Settings** 使用 Settings 的 **Default Codex model**。覆盖模型后，仍保留各角色强度，除非你同时选择全任务 effort。
 
 Codex 任务创建后保留这些设置；以后编辑或删除预设不会改变已有任务。如果后续任务引用的预设已被删除，表单会要求重新选择可用预设。Codex 预设名称表示推理强度分配，不表示美元价格，也不保证账户一定可用。
 
-**Auto** 类型的 **Default · By goal type** 会保存 Code、Docs & research 和 Media 的配置默认表。角色预览初始显示 Code；分类后使用对应类型的已保存表。明确选择一个预设时，分类不会改变所选预设。
+**自动** 类型的 **默认 · 按 goal 类型** 会保存 Code、Docs & research 和 Media 的配置默认表。角色预览初始显示 Code；分类后使用对应类型的已保存表。明确选择一个预设时，分类不会改变所选预设。
 
 ### Session limits
 
-goal 的每个会话都有自己的美元上限，这样一个失控的会话不会花光整个 goal 的预算：一次 attempt $10（Settings → **Models & limits**），goal review 至少 $6，复核失败 goal review 的 Challenger $3，planner $10，merge $2，task review $0.80。更强的模型或想得更久的 effort，做同样的事会更贵；一个会话被上限停下，表现出来就是重试、被截断的计划，或没有结论的 review。**Session limits**（只对 Claude Code 的 goal，因为只有 Claude Code 报告美元）把这个 goal 的所有这些上限乘上一个倍数：
+goal 的每个会话都有自己的美元上限，这样一个失控的会话不会花光整个 goal 的预算：一次 attempt $10（Settings → **Models & limits**），goal review 至少 $6，复核失败 goal review 的 Challenger $3，planner $10，merge $2，task review $0.80。更强的模型或想得更久的 effort，做同样的事会更贵；一个会话被上限停下，表现出来就是重试、被截断的计划，或没有结论的 review。**会话上限**（Session limits；只对 Claude Code 的 goal，因为只有 Claude Code 报告美元）把这个 goal 的所有这些上限乘上一个倍数：
 
-- **Default** 跟随 Settings → Models & limits → **Session limits**，按钮上会写出在这里等于多少。
-- **Auto** 跟随预设：**Max** ×3，**Production** ×2，**Balanced** 和 **Economy** ×1（你自己的预设按它所基于的那个算），effort 为 **xhigh** 或 **max** 时再 ×1.5。Production 加 xhigh 就是 ×3：一次 attempt 最多可花 $30。
+- **默认** 跟随 Settings → Models & limits → **Session limits**，按钮上会写出在这里等于多少。
+- **自动** 跟随预设：**Max** ×3，**Production** ×2，**Balanced** 和 **Economy** ×1（你自己的预设按它所基于的那个算），effort 为 **xhigh** 或 **max** 时再 ×1.5。Production 加 xhigh 就是 ×3：一次 attempt 最多可花 $30。
 - **×1**、**×1.5**、**×2**、**×3** 由你自己定倍数。
 
 上限永远不会超过 goal 自己的[预算](#budget)还剩下的部分。goal 会保留它的选择；之后改 Settings 不会影响已经建好的 goal。在终端里：`goalyx goal create … --session-limits auto|<0.5–5>`。
 
 ### Workflow suite
 
-选择器只在 Expert 视图里显示。**pstack** 要先在 Setup 页装好才可选（**Workflow suite — pstack** 这张卡片会安装 Goalyx 自己保存的一个固定版本副本，不带插件的 hooks；Claude 每个会话加载它，Codex 则把它的技能链接进 goal 的工作区）。装好之前这个选项是灰的；从文件夹或 Follow-up 继承的 pstack 选择会保留，并显示安装提示；引擎仍使用现有的回退规则。**Powered by** 选这个 goal 的各角色遵循谁的技能：**mattpocock**（Settings 的初始默认值：Matt Pocock 的套件——功能先写测试，bug 先诊断，最后做 code review）、**pstack**（pstack 的套件，它没有的由 Matt Pocock 的技能补上）或 **plain**（没有规则：会话只知道装了哪些技能）。goal 创建时就定下来了；从 goal 页面打开的 Follow-up 从所选较早 goal 的选择开始，delegated goal 沿用主 goal 的。Simple 和 Expert 视图使用相同的套件继承规则，以 Settings 为回退值。较早的 goal 没有保存套件时，继承的套件使用当前 Settings 值。goal 页面和 Brief 上会显示一个 **Powered by** 标签。
+选择器只在专家视图里显示。**pstack** 要先在 Setup 页装好才可选（**Workflow suite — pstack** 这张卡片会安装 Goalyx 自己保存的一个固定版本副本，不带插件的 hooks；Claude 每个会话加载它，Codex 则把它的技能链接进 goal 的工作区）。装好之前这个选项是灰的；从文件夹或 Follow-up 继承的 pstack 选择会保留，并显示安装提示；引擎仍使用现有的回退规则。**技能来自**（Powered by）选这个 goal 的各角色遵循谁的技能：**mattpocock**（Settings 的初始默认值：Matt Pocock 的套件——功能先写测试，bug 先诊断，最后做 code review）、**pstack**（pstack 的套件，它没有的由 Matt Pocock 的技能补上）或 **plain**（没有规则：会话只知道装了哪些技能）。goal 创建时就定下来了；从 goal 页面打开的 Follow-up 从所选较早 goal 的选择开始，delegated goal 沿用主 goal 的。简单和专家视图使用相同的套件继承规则，以 Settings 为回退值。较早的 goal 没有保存套件时，继承的套件使用当前 Settings 值。goal 页面和 Brief 上会显示一个 **技能来自** 标签。
 
 ### Engineering discipline (TDD)
 
-只在 Expert 视图里有。TDD 的意思是先写测试，再写让测试通过的代码。
+**工程纪律——TDD**（Engineering discipline — TDD）只在专家视图里有。TDD 的意思是先写测试，再写让测试通过的代码。
 
 | 选项 | 意思 |
 |---|---|
-| **required** | worker 必须遵守；Claude 会提供技能调用证据，Codex 根据工作与测试结果审查。这是 Settings 的初始默认值；文件夹和 Follow-up 继承可以替换它。 |
-| **preferred** | 只是建议。Simple 视图提交这个值，除非开启 Fast mode。 |
-| **off** | 完全不提。 |
+| **必须**（required） | worker 必须遵守；Claude 会提供技能调用证据，Codex 根据工作与测试结果审查。这是 Settings 的初始默认值；文件夹和 Follow-up 继承可以替换它。 |
+| **建议**（preferred） | 只是建议。简单视图提交这个值，除非开启快速模式。 |
+| **关闭**（off） | 完全不提。 |
 
-docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单个任务也可以在 Brief 里关掉它。勾上 **Fast mode** 时，TDD 是关闭的。
+docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单个任务也可以在 Brief 里关掉它。勾上 **快速模式** 时，TDD 是关闭的。
 
 ### Ponytail: less code
 
-开关只在 Expert 视图里显示。Settings 的初始默认值是开启；表单遵循上面的继承规则。Ponytail 是"懒惰的资深工程师"：写代码之前，worker 先问这段代码需不需要存在，仓库、标准库、平台或已装的依赖是不是已经有了，然后才写能完整解决任务的最小改动，连同调用方、测试和 fixture。planner 也这样规划；`ponytail-review` 审查每个任务和整个 goal：它读改动牵连到的代码，不只看 diff，只有它的 *must fix* 发现（bug、安全漏洞、丢数据、在预期负载下出问题）会阻断，其余写进审查笔记和 pull request。测试怎么写仍由 TDD 决定。不是代码的工作（文档、调研、媒体）从来不会用到它；开关之后可以在 goal 页面上改，从 goal 的下一个会话起生效。它需要 Ponytail 的 skill，在 Setup 页安装。
+开关只在专家视图里显示。Settings 的初始默认值是开启；表单遵循上面的继承规则。Ponytail 是"懒惰的资深工程师"：写代码之前，worker 先问这段代码需不需要存在，仓库、标准库、平台或已装的依赖是不是已经有了，然后才写能完整解决任务的最小改动，连同调用方、测试和 fixture。planner 也这样规划；`ponytail-review` 审查每个任务和整个 goal：它读改动牵连到的代码，不只看 diff，只有它的 *must fix* 发现（bug、安全漏洞、丢数据、在预期负载下出问题）会阻断，其余写进审查笔记和 pull request。测试怎么写仍由 TDD 决定。不是代码的工作（文档、调研、媒体）从来不会用到它；开关之后可以在 goal 页面上改，从 goal 的下一个会话起生效。它需要 Ponytail 的 skill，在 Setup 页安装。
 
 ### Templates
 
-在 *What kind of goal is this?* 下面，**Start from a template…** 会弹出模版对话框：你所选种类的 goal 的一个模式，留着空白的描述，加上适合它的设置。按一张卡片，在文本框上方填好它的输入，描述就自己写出来；**Fill in with AI** 能从几行零散笔记里替你填好输入，没选模版时文本框下方的 **Write it with AI** 则把你写在框里的内容写成一段描述。每个模版以及怎样做自己的模版，见[模版](./templates.zh.md)。
+在 *这是什么类型的 goal？* 下面，**从模版开始…**（Start from a template…）会弹出模版对话框：你所选种类的 goal 的一个模式，留着空白的描述，加上适合它的设置。按一张卡片，在文本框上方填好它的输入，描述就自己写出来；**Fill in with AI** 能从几行零散笔记里替你填好输入，没选模版时文本框下方的 **Write it with AI** 则把你写在框里的内容写成一段描述。每个模版以及怎样做自己的模版，见[模版](./templates.zh.md)。
 
 ### What do you want done
 
-大文本框 **1 · What do you want done?**。像跟一位资深同事说话那样描述 goal：你想要什么、给谁用、有什么必须发生或绝不能发生。Goalyx 会把它变成验收检查和计划交给你批准，所以你不用写得面面俱到。
+大文本框 **1 · 你想做什么？**（1 · What do you want done?）。像跟一位资深同事说话那样描述 goal：你想要什么、给谁用、有什么必须发生或绝不能发生。Goalyx 会把它变成验收检查和计划交给你批准，所以你不用写得面面俱到。
 
 ### From a GitHub issue
 
-文本框上方的 **From a GitHub issue** 接受一个 issue 链接（`https://github.com/owner/name/issues/12`）、`owner/name#12`，或者在下面选好了带 GitHub 远端的仓库文件夹之后只写 `#12`。按 **Read issue**：issue 的标题和正文会填进标题和文本框（你已经写的文字会保留），整个讨论串（当时的正文和评论）会作为带文本的链接附件附上，这个 goal 的每个会话都能读到。一个小标签标出这个 issue；它的 **×** 取消关联并移除讨论串，你的文字保留。
+文本框上方的 **从 GitHub issue 开始**（From a GitHub issue）接受一个 issue 链接（`https://github.com/owner/name/issues/12`）、`owner/name#12`，或者在下面选好了带 GitHub 远端的仓库文件夹之后只写 `#12`。按 **读取 issue**（Read issue）：issue 的标题和正文会填进标题和文本框（你已经写的文字会保留），整个讨论串（当时的正文和评论）会作为带文本的链接附件附上，这个 goal 的每个会话都能读到。一个小标签标出这个 issue；它的 **×** 取消关联并移除讨论串，你的文字保留。
 
 读取 issue 需要已连接的 GitHub CLI（Setup 页，或 Settings → Git & delivery）。goal 以 **开 PR**（Open a PR）或 **PR + 自动合并**（PR + auto-merge）交付时，pull request 的描述会以 `Closes #12` 开头，pull request 合并后 GitHub 会关闭这个 issue；每个任务一个 PR 时，由最后一个关闭。Goalyx 不会往 issue 本身写任何东西。goal 页面的标题下会显示 **来自 issue**，goal 列表会有一个 `#12` 标签。命令行里 `goalyx goal new --issue <链接> --repo <路径>` 做同样的事。
 
@@ -237,9 +241,9 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 ### Reference
 
-**+ add a reference** 填入这个 goal 要学习的已发布软件：一个网站、这台电脑上的一个应用（`/Applications/Notes.app`）、一个安装包或解包后的应用，以及要看哪个功能。Clarify 之前，REA（一个逆向工程 server，在 **Extensions → MCP servers** 装一次）会调查每个参考对象，写出带证据的报告：功能怎么实现、哪些没能核实、该做什么。goal 的每个会话都读得到这份报告，它还会以 `docs/reference/<name>.md` 提交到 goal 分支上，Brief 页面会显示它，并带 **重新调查**。最多五个参考对象；调查的花费和时间上限在 Settings 里。
+**+ 添加参考对象**（+ add a reference）填入这个 goal 要学习的已发布软件：一个网站、这台电脑上的一个应用（`/Applications/Notes.app`）、一个安装包或解包后的应用，以及要看哪个功能。Clarify 之前，REA（一个逆向工程 server，在 **Extensions → MCP servers** 装一次）会调查每个参考对象，写出带证据的报告：功能怎么实现、哪些没能核实、该做什么。goal 的每个会话都读得到这份报告，它还会以 `docs/reference/<name>.md` 提交到 goal 分支上，Brief 页面会显示它，并带 **重新调查**。最多五个参考对象；调查的花费和时间上限在 Settings 里。
 
-只能分析你有权分析的软件。goal 会根据证据做自己的版本，绝不拷贝；各个会话也被这样要求。网站、JavaScript 和 Electron 应用、.NET 和 Android 安装包不需要别的东西；原生应用和二进制需要这台电脑上有 Hopper、Ghidra 或 IDA，Setup 页会检查。没装 REA 时调查会跳过，Clarify 照常进行。跳过 Clarify 的 goal（**Skip Clarify (advanced)**）不能带参考对象：调查发生在 Clarify 之前。
+只能分析你有权分析的软件。goal 会根据证据做自己的版本，绝不拷贝；各个会话也被这样要求。网站、JavaScript 和 Electron 应用、.NET 和 Android 安装包不需要别的东西；原生应用和二进制需要这台电脑上有 Hopper、Ghidra 或 IDA，Setup 页会检查。没装 REA 时调查会跳过，澄清照常进行。跳过澄清的 goal（**跳过澄清（高级）**）不能带参考对象：调查发生在 Clarify 之前。
 
 ### Title
 
@@ -247,47 +251,49 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 ### Repository
 
-**2 · Repository.** 按 **Select folder…** 选项目文件夹，或者直接输入路径。选择器里的 **新建文件夹**（New folder）会在当前浏览的位置建一个空文件夹，给还不存在的项目用。**用 Finder 选择…**（Choose with Finder…）打开 macOS 的文件夹对话框；从其它设备打开 Goalyx 时不显示，因为那个对话框会出现在 Goalyx 所在的电脑上。
+**2 · 仓库**（2 · Repository）。按 **选择文件夹…**（Select folder…）选项目文件夹，或者直接输入路径。选择器里的 **新建文件夹**（New folder）会在当前浏览的位置建一个空文件夹，给还不存在的项目用。**用 Finder 选择…**（Choose with Finder…）打开 macOS 的文件夹对话框；从其它设备打开 Goalyx 时不显示，因为那个对话框会出现在 Goalyx 所在的电脑上。
 
-然后 Goalyx 会显示它发现的情况：分支、有没有 uncommitted changes、最后保存的版本、线上副本（remote，如果有的话），以及提交会以谁的名义做出。如果线上副本比你的文件夹有更新的工作，卡片会说明 goal 从哪里开始（通常是更新的那份），而 **pull into my checkout** 会把你自己的文件夹也更新到最新。
+然后 Goalyx 会显示它发现的情况：分支、有没有 uncommitted changes、最后保存的版本、线上副本（remote，如果有的话），以及提交会以谁的名义做出。如果线上副本比你的文件夹有更新的工作，卡片会说明 goal 从哪里开始（通常是更新的那份），而 **拉取到我的 checkout**（pull into my checkout）会把你自己的文件夹也更新到最新。
 
-如果文件夹还不是仓库，按 **Initialize git here**。如果你选的是某个仓库里面的子文件夹，Goalyx 会改为提供这个仓库的顶层文件夹。
+如果文件夹还不是仓库，按 **在这里初始化 git**。如果你选的是某个仓库里面的子文件夹，Goalyx 会改为提供这个仓库的顶层文件夹。
 
 这个文件夹里以前跑过 goal 时，卡片下面会有一行，说 Goalyx 对它有几条 [Learnings](./learnings.zh.md)：那些 goal 教会的项目知识。计划会带着它们来写。
 
+选错了文件夹？批准 Brief 之前，goal 页面（Overview 的 **验收** 下面）或 Brief 上 **仓库文件夹** 旁边的 **更改…** 可以另选一个，检查方式和这里一样。如果 Clarify 还没在原来的文件夹里建 goal 的分支和进度文件夹，goal 直接改在新文件夹里工作。如果已经建了，Goalyx 先问你，再让 Clarify 带着你的 Decisions 和访谈回答在新文件夹里从头来。旧的进度文件夹会移到废纸篓，goal 在那里的分支会被删除；那个分支上如果有你自己的提交，要先把它移到你自己的分支，才能更改。后续 goal 和委派 goal 不能换文件夹。交付要新建的 GitHub 仓库如果还用旧文件夹的名字，会改成新文件夹的名字；新文件夹缺少交付要推送的 remote 时，Activity 会说明。
+
 ### Also change: companion folders
 
-一个 goal 要改不止一个仓库 —— 后端和调用它的前端、一个库和用它的应用 —— 就在 Repository 卡片下面的 **Also change these folders** 里填上其它文件夹（主文件夹就绪后出现）。每个都像主文件夹一样检查（在某个分支上的 git 仓库）。planner 会把每个这样的文件夹里要做的部分规划成一个绑定到它的 **goal** 类任务，由那个仓库里一个独立的[委派 goal](#delegated-goals) 来做（Delegated goals 会自动为你打开），从那个文件夹当前的分支开始。这个委派 goal 会去主仓库读两边共用的接口，什么都不会落到这个 goal 的分支上 —— 后面的任务读的是它的摘要 —— 它的成果留在自己仓库的分支上，直到这个 goal 交付时一起交付：每个仓库一个 pull request，各自写明属于哪个 goal（见 [伴随仓库](./getting-the-result.zh.md#伴随仓库)）。主文件夹自己的预览、检查和截图不覆盖伴随仓库；每个委派 goal 有自己的。命令行：`--also <path>`，每个文件夹一次。
+一个 goal 要改不止一个仓库 —— 后端和调用它的前端、一个库和用它的应用 —— 就在 **仓库** 卡片下面的 **同时修改这些文件夹**（Also change these folders）里填上其它文件夹（主文件夹就绪后出现）。每个都像主文件夹一样检查（在某个分支上的 git 仓库）。planner 会把每个这样的文件夹里要做的部分规划成一个绑定到它的 **goal** 类任务，由那个仓库里一个独立的[委派 goal](#delegated-goals) 来做（**委派 goal** 会自动为你打开），从那个文件夹当前的分支开始。这个委派 goal 会去主仓库读两边共用的接口，什么都不会落到这个 goal 的分支上 —— 后面的任务读的是它的摘要 —— 它的成果留在自己仓库的分支上，直到这个 goal 交付时一起交付：每个仓库一个 pull request，各自写明属于哪个 goal（见 [伴随仓库](./getting-the-result.zh.md#伴随仓库)）。主文件夹自己的预览、检查和截图不覆盖伴随仓库；每个委派 goal 有自己的。命令行：`--also <path>`，每个文件夹一次。
 
 ### Follows
 
-仓库下面，当这个仓库已经有结束了的 goal 时：**Follows** 用来选这个 goal 接着做的是哪一个更早的 goal（或者选 **Nothing — a new line of work**）。这样 Clarifier 会拿到那个 goal 当时要求了什么、做了哪些决定、结果如何，你不用再解释一遍。更改这个选择器不会改变 **Workflow suite**、**TDD** 和 **Ponytail**。
+仓库下面，当这个仓库已经有结束了的 goal 时：**接续自**（Follows）用来选这个 goal 接着做的是哪一个更早的 goal（或者选 **无——一项全新的工作**）。这样 Clarifier 会拿到那个 goal 当时要求了什么、做了哪些决定、结果如何，你不用再解释一遍。更改这个选择器不会改变 **工作流套件**、**TDD** 和 **Ponytail**。
 
-选择器下面的卡片会说明新 goal 从哪里开始。如果之前那个 goal 的工作已经在你的基础分支上（它的 pull request 已经合并），就从那里开始。如果还没有（Local only 的 goal、没合并的 pull request、失败的 goal），就从之前那个 goal 的分支开始，那些改动会随着这个 goal 的 pull request 一起交付。**Start from** 可以在两者之间切换。勾选或取消 **Bring its attachments** 和 **Keep its style direction**，决定是否把附件和风格方向一起带过来。之前的 goal 留下没做完的任务时，卡片还会在 **Carry over its unfinished tasks** 下列出它们并默认勾选：新 goal 原样接手这些任务并跳过 Clarify——见 [接手没做完的任务](./getting-the-result.zh.md#接手没做完的任务)。
+选择器下面的卡片会说明新 goal 从哪里开始。如果之前那个 goal 的工作已经在你的基础分支上（它的 pull request 已经合并），就从那里开始。如果还没有（Local only 的 goal、没合并的 pull request、失败的 goal），就从之前那个 goal 的分支开始，那些改动会随着这个 goal 的 pull request 一起交付。**从哪里开始**（Start from）可以在两者之间切换。勾选或取消 **带上它的附件**（Bring its attachments）和 **保留它的风格方向**（Keep its style direction），决定是否把附件和风格方向一起带过来。之前的 goal 留下没做完的任务时，卡片还会在 **接手它没做完的任务**（Carry over its unfinished tasks）下列出它们并默认勾选：新 goal 原样接手这些任务并跳过 Clarify——见 [接手没做完的任务](./getting-the-result.zh.md#接手没做完的任务)。
 
-在一个已结束的 goal 上按 **开一个后续 goal…**（Continue with a follow-up…），会打开已经填好的这个表单，包括该 goal 的 **Workflow suite**、**TDD** 和当前保存的 **Ponytail**。它们优先于文件夹默认值；见 [Continue with a follow-up](./getting-the-result.zh.md#continue-with-a-follow-up)。
+在一个已结束的 goal 上按 **开一个后续 goal…**（Continue with a follow-up…），会打开已经填好的这个表单，包括该 goal 的 **工作流套件**、**TDD** 和当前保存的 **Ponytail**。它们优先于文件夹默认值；见 [Continue with a follow-up](./getting-the-result.zh.md#continue-with-a-follow-up)。
 
 ### Budget
 
-**3 · Budget.** goal 运行时不能超过的上限。碰到上限时，goal 会暂停并问你；它从不悄无声息地失败。下表美元数值和 **Max cost (USD est.)** 字段只适用于 Claude；Codex 的相同预设保留时间、并发和尝试次数，隐藏美元上限。
+**3 · 预算**（3 · Budget）：goal 运行时不能超过的上限。碰到上限时，goal 会暂停并问你；它从不悄无声息地失败。下表美元数值和 **费用上限（美元，估算）** 字段只适用于 Claude；Codex 的相同预设保留时间、并发和尝试次数，隐藏美元上限。
 
 | 预设 | 上限 |
 |---|---|
-| **Auto**（默认） | Goalyx 规划期间没有上限。Brief 会估算费用和时间，并提议一个预算；你批准时确认它。 |
-| **Quick** | $3 · 30 分钟 · 2 个并行 · 每个任务 2 次尝试。适合小修复或关于代码的提问。 |
-| **Thorough** | $25 · 8 小时 · 3 个并行 · 每个任务 4 次尝试。一个带测试和审查的功能。 |
-| **Unlimited** | 没有费用和时间上限。每个任务的尝试次数和并行会话数仍然有效。 |
-| **Custom** | 自己设 **Max cost (USD est.)**、**Max minutes**、**Parallel sessions**、**Attempts per task**，以及会话跑得久的 goal（比如渲染影片）用的 **Attempt timeout**；超时留空就沿用 Settings 的值。 |
+| **自动**（Auto，默认） | Goalyx 规划期间没有上限。Brief 会估算费用和时间，并提议一个预算；你批准时确认它。 |
+| **轻量**（Quick） | $3 · 30 分钟 · 2 个并行 · 每个任务 2 次尝试。适合小修复或关于代码的提问。 |
+| **完整**（Thorough） | $25 · 8 小时 · 3 个并行 · 每个任务 4 次尝试。一个带测试和审查的功能。 |
+| **不限**（Unlimited） | 没有费用和时间上限。每个任务的尝试次数和并行会话数仍然有效。 |
+| **自定义**（Custom） | 自己设 **费用上限（美元，估算）**、**时间上限（分钟）**、**并行会话数**、**每个任务的尝试次数**，以及会话跑得久的 goal（比如渲染影片）用的 **单次尝试超时（分钟）**；超时留空就沿用 Settings 的值。 |
 
-拿不准就保持 **Auto**。更多内容见 [费用与用量](./costs-and-usage.zh.md)。
+拿不准就保持 **自动**。更多内容见 [费用与用量](./costs-and-usage.zh.md)。
 
 ### Delivery
 
-**4 · Delivery — what may the engine do with the result?** 它从 Settings → New goal defaults 开始：除非有人在那里改过，否则就是 **仅本地**（Local only）。**仅本地** 把工作留在你的电脑上。其它选项允许 Goalyx 在 goal 完成后推送代码或开 pull request。这方面的一切都在 [拿到结果](./getting-the-result.zh.md)。之后你也可以在 goal 页面上改。
+**4 · 交付——引擎可以怎么处理结果？**（4 · Delivery — what may the engine do with the result?）它从 Settings → New goal defaults 开始：除非有人在那里改过，否则就是 **仅本地**（Local only）。**仅本地** 把工作留在你的电脑上。其它选项允许 Goalyx 在 goal 完成后推送代码或开 pull request。这方面的一切都在 [拿到结果](./getting-the-result.zh.md)。之后你也可以在 goal 页面上改。
 
 ### Advanced: skip Clarify
 
-表单下方的一个链接。它把 goal 当作一个任务来跑，用你自己输入的命令检查（比如 `bun test`），没有访谈，也没有 Brief。适合清楚知道用哪些命令能证明工作已完成的人。你可以不管它。
+表单下方的一个链接：**高级：跳过澄清**（Advanced: skip Clarify）。它把 goal 当作一个任务来跑，用你自己输入的命令检查（比如 `bun test`），没有访谈，也没有 Brief。适合清楚知道用哪些命令能证明工作已完成的人。你可以不管它。
 
 ### 表单上没有的：自检
 
@@ -295,13 +301,13 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 ### Schedule it
 
-创建按钮旁边的 **Schedule…** 把表单保存为一个 [Schedule](./schedules.zh.md)，而不是生成 goal：每天、每周或每月，Goalyx 用它生成一个 goal 并自己跑完。上传的文件、参考和 issue 不会被 schedule 保留；链接会。
+创建按钮旁边的 **定时运行…**（Schedule…）把表单保存为一个 [Schedule](./schedules.zh.md)，而不是生成 goal：每天、每周或每月，Goalyx 用它生成一个 goal 并自己跑完。上传的文件、参考和 issue 不会被 schedule 保留；链接会。
 
 ## 按下创建按钮之后
 
-按钮上写的是 **Create & clarify**（如果你跳过了 Clarify，就是 **Create & run**）。如果按钮是灰的，旁边的文字会写出第一个还缺的东西：**Describe the goal**、**Select a repository folder**、**Repository is not ready (see above)**、**Sign in to Claude Code first: see Accounts**（选 Codex 时则是 Codex）、**Choose a model preset (see above)**，或者某个 Codex 模型不支持所选的 reasoning。
+按钮上写的是 **创建并澄清**（Create & clarify）；如果你跳过了澄清，就是 **创建并运行**。如果按钮是灰的，旁边的文字会写出第一个还缺的东西：**描述这个 goal**、**选一个仓库文件夹**、**仓库还没就绪（见上方）**、**先登录 Claude Code：见 Accounts**（选 Codex 时则是 Codex）、**选一个模型预设（见上方）**，或者某个 Codex 模型不支持所选的推理强度。
 
-这个浏览器会记住 goal 类型、预算，以及更细的交付选项（比如合并方式和 CI 相关的开关），下一个 goal 就从这些开始。视图、**Fast mode**，以及交付方式和粒度从 Settings → New goal defaults 开始。**Workflow suite**、**TDD** 和 **Ponytail** 遵循上面的文件夹和 Follow-up 规则；浏览器不会把它们记作默认值。
+这个浏览器会记住 goal 类型、预算，以及更细的交付选项（比如合并方式和 CI 相关的开关），下一个 goal 就从这些开始。视图、**快速模式**，以及交付方式和粒度从 Settings → New goal defaults 开始。**工作流套件**、**TDD** 和 **Ponytail** 遵循上面的文件夹和 Follow-up 规则；浏览器不会把它们记作默认值。
 
 然后你会进入 goal 的 Brief 页面，Goalyx 开始读你的项目：
 

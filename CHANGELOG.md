@@ -1,5 +1,13 @@
 # Goalyx releases
 
+## 4.5.0 — 2026-12-07
+
+- feat: A goal's Fast mode changes after it is created, until the goal is over: on the goal page (under Acceptance on the Overview), on the Brief, or with `goalyx goal set <id> --pace fast|thorough`. Attempts and reviews that start afterwards run at the new pace; turned off again, the goal gets back the TDD it had
+- feat: Delegated goals, and the approval of their Briefs, change until the Brief is approved. Before the planner starts the change simply holds; once it has started, Goalyx asks, then Clarify starts over with the setting and the Decisions you made so far
+- feat: A goal's repository folder changes until its Brief is approved (Change… beside the switches, or `goalyx goal set <id> --repo <path>`). Before Clarify made anything in the old folder the change simply holds; afterwards Clarify starts over in the new folder with your Decisions and interview answers, and the old progress folder goes to the Trash (never deleted) with its branch, unless a commit of yours is on it
+- feat(web): The New goal form speaks Chinese: its cards, the repository and companion folders, the budget, the Schedule… dialog, the interview depths and Follows
+- docs(guide): Changing Fast mode, Delegated goals and the folder after creating a goal (Your first goal, While it runs, Approving the Brief, FAQ), and the Chinese first-goal guide names the form's controls by their Chinese labels
+
 ## 4.4.3 — 2026-12-07
 
 - feat(web): The Disclosure card stays short however much the agents said: one row per task with how many lines it has in each list; a row opens the task's lines in a window, and the arrows (or ← and →) step through the other tasks
