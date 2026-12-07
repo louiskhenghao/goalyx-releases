@@ -99,17 +99,21 @@ A computer that is asleep, stopped or off the network is shown **offline**, with
 - the Goals list and the Inbox;
 - a goal's overview: its stage, tasks, milestones and budget;
 - its interview, which you can answer;
-- its Brief, which you can approve.
+- its Brief, which you can approve, with its design links.
 
 ![A Brief from a computer that is offline, approved from the cloud: the approval waits and is carried out when the computer is back](images/team-offline-goal.png)
 
-What you do there waits for the computer and is carried out once, when it is back, under the same checks as on the computer itself: answers to the Inbox and to the interview, **Approve and run** on a Brief, **Pause** and **Resume**. Each says where it stands until it is done or refused. Changing a Brief is done on its computer. Every other page of an offline computer says it is offline and waits until it is back. A computer whose Goalyx is too old for the cloud shows **needs an update**: nothing is asked of it from the cloud until it is updated.
+What you do there waits for the computer and is carried out once, when it is back, under the same checks as on the computer itself: answers to the Inbox and to the interview, **Approve and run** on a Brief, **Go without this design** on a design link, **Pause** and **Resume**. Each says where it stands until it is done or refused. Changing a Brief is done on its computer. Every other page of an offline computer says it is offline and waits until it is back. A computer whose Goalyx is too old for the cloud shows **needs an update**: nothing is asked of it from the cloud until it is updated.
+
+A Brief's [design links](./bringing-your-own-design.md#design-links) are shown as their cards, as the computer last said. Goalyx reads them on that computer, with its own tokens and sign-ins, so a fix is made there: a card's **What to do** says what to do on it. From the cloud, any member may choose **Go without this design** there. While a link is not resolved, the Brief is not approved from the cloud. **Approve and run** comes back once each link is read or gone without; a **Go without** still waiting for the computer counts, and the approval is carried out after it.
+
+![A Brief from an offline computer with a Claude page Goalyx cannot open: the approval is held, and the card's ! says what to do on that computer, or offers to go without it](images/team-design-links.png)
 
 ## Who may do what
 
 The computer decides, not the page: the cloud says who asks, and Goalyx on the computer refuses what that person may not do.
 
-- **Every member**, on every computer: see every goal, open its pages, approve its Brief, answer its interview and its Inbox items, pause and resume it, give milestone feedback, follow it, and deny a command outside the workspace.
+- **Every member**, on every computer: see every goal, open its pages, approve its Brief, go without one of its design links, answer its interview and its Inbox items, pause and resume it, give milestone feedback, follow it, and deny a command outside the workspace.
 - **The computer's owner**, signed in: also start goals on that computer (with what the New goal form needs), its Schedules, the Agents page, resuming a coding agent a usage limit paused, and what reaches past a goal's workspace: opening a folder in an editor or a terminal, a push, a delivery, a revert, a deploy, a preview's start and its variables, deleting a goal.
 - **The computer's owner, with a passkey**: everything that changes the computer itself, such as Settings and the keys in them, the coding agents' sign-ins, Access, installs of tools and skills, the folder browser and updates, and approving a command outside the workspace. Approving runs that command on the computer, so another member can deny it and never approve it.
 
@@ -187,7 +191,7 @@ What a call may do on a computer is that computer's to decide, as for a page you
 
 ## What leaves your computer
 
-With a team licence, besides the licence check, your computer sends the cloud what the team's pages show while it is away: each goal's title, state, tasks, milestones, cost and budget, the name of its project folder, who started and approved it, its interview, its Brief whole, and the Inbox items' facts. What looks like a secret is replaced with `[redacted]` first, and every folder of the computer is reduced to its name. A notification's text passes through the cloud while it is delivered and is kept nowhere.
+With a team licence, besides the licence check, your computer sends the cloud what the team's pages show while it is away: each goal's title, state, tasks, milestones, cost and budget, the name of its project folder, who started and approved it, its interview, its Brief whole with its design links (each link's address and tool, and how it stands and why, never its picture), and the Inbox items' facts. What looks like a secret is replaced with `[redacted]` first, and every folder of the computer is reduced to its name. A notification's text passes through the cloud while it is delivered and is kept nowhere.
 
 Never sent: the code, diffs, transcripts, attachments, screenshots, the paths of your folders, Settings and the keys in them, the coding agents' sign-ins, Access tokens, the coding agents' settings files, your Conversations, Memory, and the output of commands. A page a member opens while the computer is online is served by the computer, through its connection, and kept nowhere.
 

@@ -1,5 +1,16 @@
 # Goalyx releases
 
+## 4.6.0 — 2026-12-07
+
+- fix(engine): Every prompt names each design link of the goal, the ones typed in the description too, with what became of it, and says never to open one or call a design tool's MCP server: a task no longer stops halfway because a Figma MCP server is not allowed in goals
+- feat: A design link is checked when it arrives, on the New goal form a second after typing stops and on the goal page, and becomes a card for its tool (Figma, Claude, Ardot, Canva, Framer). The card says in one coloured word whether Goalyx can read it (Read, Needs you, Can't read) and what it holds or why not; What to do gives the reason, the steps and a button for each fix Goalyx can make (a Figma token, Pick frames, Upload an export, Go without this design)
+- feat: Goalyx reads a Figma frame itself, in the background, so Create never waits; a whole file asks you to pick the frames to build from, and an export uploaded on a card stands for its link
+- feat: The Brief has a Design links section, and Approve and run waits until each link is read, given as an export, or gone without; a goal Goalyx approves itself asks through a Request before its first task instead
+- feat: A public design page is photographed when its link arrives, at 1440 and 390 wide with its HTML: a shared Claude chat or published artifact (claude.ai/share/…, claude.ai/public/artifacts/…) and a published Figma site (*.figma.site). A page whose site asks the browser to prove it is a person says so, and offers an export instead
+- feat(cloud): The team cloud shows a Brief's design links, read only; any member who may approve can Go without a link, and the cloud holds the approval while a link is unresolved
+- docs(guide): Design links as cards, public pages, the Brief waiting for its links, and design links in the team cloud, in English and Chinese, with new pictures
+- docs(adr): ADR-0160 to ADR-0162: design links checked when they arrive, read by Goalyx and never opened by a session; reading Ardot recorded and deferred
+
 ## 4.5.1 — 2026-12-07
 
 - fix(markitdown): Install built wheels only, so markitdown installs on an Intel Mac: cryptography 49 and later ship no Intel Mac build, and building it from source needed Rust

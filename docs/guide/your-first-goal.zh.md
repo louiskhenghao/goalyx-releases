@@ -237,7 +237,7 @@ docs、infra、research、image 和 video 类任务从来不加 TDD 规则；单
 
 这个 goal 的每个会话都能读到这些附件。一个文件最大 25 MB，音频或视频文件（参考影片、音乐）最大 200 MB，一个 goal 最多 20 个附件。它们永远不会被加进你的项目。文档会在后台转成文本，转好后会显示一个小标签。之后你还可以在 goal 页面上继续添加附件。
 
-**设计稿**（Design reference）。图片、HTML 导出件或设计稿的 zip 附到代码 goal 上时会被标为 **设计稿**：goal 会照着它画的做。点那个小标签，它就变回普通参考。Claude、Figma、Canva 或 Framer 页面的链接当不了设计稿：那些页面要登录，会话永远看不到；表单会说明这一点并请你导出。在 Settings → Tools & keys 存了 Figma token 之后，Figma 链接会被读成设计的快照，成为设计稿（[Figma 链接](./bringing-your-own-design.zh.md#figma-链接)）。见[带上你自己的设计稿](./bringing-your-own-design.zh.md)。
+**设计稿**（Design reference）。图片、HTML 导出件或设计稿的 zip 附到代码 goal 上时会被标为 **设计稿**：goal 会照着它画的做。点那个小标签，它就变回普通参考。指向 Figma、Claude、Ardot、Canva 或 Framer 页面的链接会变成一张卡片，马上说明 Goalyx 能不能读它（[Design links](./bringing-your-own-design.zh.md#design-links)）。在 Settings → Tools & keys 存了 Figma token 之后，Figma 链接会被读成设计的快照，成为设计稿（[Figma 链接](./bringing-your-own-design.zh.md#figma-链接)）。其他工具的页面要登录：请导出设计，改为附上文件。见[带上你自己的设计稿](./bringing-your-own-design.zh.md)。
 
 ### Reference
 
