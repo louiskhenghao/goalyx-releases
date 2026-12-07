@@ -1,5 +1,9 @@
 # Goalyx releases
 
+## 4.5.1 — 2026-12-07
+
+- fix(markitdown): Install built wheels only, so markitdown installs on an Intel Mac: cryptography 49 and later ship no Intel Mac build, and building it from source needed Rust
+
 ## 4.5.0 — 2026-12-07
 
 - feat: A goal's Fast mode changes after it is created, until the goal is over: on the goal page (under Acceptance on the Overview), on the Brief, or with `goalyx goal set <id> --pace fast|thorough`. Attempts and reviews that start afterwards run at the new pace; turned off again, the goal gets back the TDD it had
