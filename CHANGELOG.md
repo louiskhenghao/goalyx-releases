@@ -1,5 +1,12 @@
 # Goalyx releases
 
+## 4.4.2 — 2026-12-07
+
+- fix(web): A member handed the team key is told it is the owner's alone, and where the pairing code for their own computer comes from (Team → Computers in the cloud's web app)
+- fix(cloud): A team key's email refusals tell a member that a pairing code from Team → Computers pairs their computer
+- fix(cloud): A new member is told how to pair their computer: in the invitation mail, and by the page joining opens (Team → Computers)
+- docs(guide): A member pairs with a code and never the team key, as the invitation, the join page and the licence field now say
+
 ## 4.4.1 — 2026-12-07
 
 - fix(setup): An Intel Mac installs nothing through Homebrew, which builds nothing for Intel Macs since its 7.0: the GitHub CLI, Node.js, Codex and Antigravity come from their own downloads, ffmpeg and ffprobe from evermeet.cx, so Setup no longer compiles them from source for an hour or more

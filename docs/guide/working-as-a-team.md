@@ -29,9 +29,9 @@ On a team's computer, Settings → Licence also shows the **Team**, **Your role*
 
 ## Inviting members
 
-Sign in to the cloud's web app (below) and open **Team**. Under **Invite someone**, type their email, and their name if you like, then press **Invite**. They get a mail with a link that works once, for a week. Accepting it takes a seat, and an invitation holds its seat until it is accepted, withdrawn or a week old, so members and invitations together never pass the seats. When every seat is taken or held, **Invite** waits: remove a member or press **Withdraw** on an invitation first. Inviting the same email again sends a new link in place of the old one.
+Sign in to the cloud's web app (below) and open **Team**. Under **Invite someone**, type their email, and their name if you like, then press **Invite**. They get a mail with a link that works once, for a week. Accepting it takes a seat, and an invitation holds its seat until it is accepted, withdrawn or a week old, so members and invitations together never pass the seats. When every seat is taken or held, **Invite** waits: remove a member or press **Withdraw** on an invitation first. Inviting the same email again sends a new link in place of the old one. The mail also tells them how their computer joins afterwards: with a pairing code, never with the team's key.
 
-The person who is invited opens the link and presses **Join the team**: that signs them in too.
+The person who is invited opens the link and presses **Join the team**: that signs them in too, and opens **Team → Computers**, where they get the pairing code for their computer ([below](#pairing-a-computer)).
 
 ## Pairing a computer
 

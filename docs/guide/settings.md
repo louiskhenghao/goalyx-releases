@@ -453,8 +453,8 @@ Under it is what the licence carries: its **Mode**, how it **Connects by** (the 
 
 - **Enter key**: one field takes three things, told apart by their shape. Type or paste it, in any case, with or without the dashes; the field shows a key in groups of five.
   - **A solo key** activates this computer.
-  - **A team key**, entered once by the team's owner. The licence service first answers *This is a team key. Enter it with the email of the team's owner.*, and a second field appears, **The team owner's email**: fill it in and press the button again. This makes the team in the cloud and pairs this computer as the owner's.
-  - **A pairing code**, ten letters and digits that a team's member gets on the team page of the cloud's web app. It pairs this computer as theirs.
+  - **A team key**, entered once by the team's owner. The licence service first answers *This is a team key. Enter it with the email of the team's owner.*, and a second field appears, **The team owner's email**: fill it in and press the button again. This makes the team in the cloud and pairs this computer as the owner's. A member does not use the key, and the field says so while it asks for the email: it is refused with any email but the owner's.
+  - **A pairing code**, ten letters and digits that a team's member gets under **Team → Computers** in the cloud's web app (**Get a pairing code**). It pairs this computer as theirs.
 
   Goalyx sends what you typed to the licence service with a fingerprint of this computer, its name, Goalyx's version and the operating system, and nothing of any goal. When the service refuses it, its reason is shown under the field: for example, that the key is in use on as many computers as it allows. With something held the button reads **Replace key**, and what is held stays until the service has taken the new one: a computer holds one licence at a time, and a solo computer given a team key or a pairing code becomes the team's, with its goals.
 - **Check again** asks the licence service how the licence stands now, for example after it was extended.
