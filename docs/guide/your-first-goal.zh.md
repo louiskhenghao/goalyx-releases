@@ -70,7 +70,7 @@ Goalyx 运行时，从 Applications 文件夹或 Spotlight 再打开一次 app�
 | **Node.js (optional)** | 有些技能通过它安装，JavaScript 项目的预览也需要它。 | 按 **Install**。 |
 | **goalyx in the terminal (optional)** | 只在用 app 或发布包时出现：终端里的 `goalyx` 命令（`goalyx ask`、`goalyx usage`……）。 | 按 **Install**。如果它说你的 shell 找不到 `~/.local/bin`，把它显示的那一行加到 shell 的配置里。 |
 
-这些 **Install** 按钮在 Mac 上有 Homebrew 时用 Homebrew，否则把工具放进 `~/.local`，所以都不会要你的密码。
+这些 **Install** 按钮在 Mac 上有 Homebrew 时用 Homebrew，否则把工具放进 `~/.local`，所以都不会要你的密码。Intel Mac 不管有没有 Homebrew 都走第二种：Homebrew 已经不再为 Intel Mac 构建任何东西，在那里 `brew install` 要从源码编译一个小时甚至更久。Intel Mac 上的 ffmpeg 来自 [evermeet.cx](https://evermeet.cx/ffmpeg/)，也就是 ffmpeg.org 指向的 macOS 版本。
 
 这台电脑还没有许可证时，检查项上方会有一张 **Licence** 卡片：输入或粘贴你的许可证密钥，然后按 **输入密钥**（Enter key）。团队成员在这里输入的是团队页面给的配对码（见 [团队协作](./working-as-a-team.zh.md#配对一台电脑)）。许可证是什么、没有它会怎样，见 Settings 里的 [Licence](./settings.zh.md#licence)，那里有同一个输入框。
 

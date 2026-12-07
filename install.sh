@@ -649,17 +649,6 @@ install_binary() {
 
 OPT_MARKITDOWN=y OPT_CHROMIUM=y OPT_DOCKER=y OPT_FFMPEG=n
 
-need_brew() {
-  have brew && return 0
-  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && { eval "$("$b" shellenv)"; return 0; }; done
-  if [ "$DRY" = 1 ]; then plan "install Homebrew"; return 0; fi
-  step "Installing Homebrew (it asks for your password)"
-  local script
-  script="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  if [ -n "$TTY" ]; then /bin/bash -c "$script" <"$TTY"; else NONINTERACTIVE=1 /bin/bash -c "$script"; fi
-  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && eval "$("$b" shellenv)"; done
-  have brew || fail "Homebrew did not install; see https://brew.sh"
-}
 
 choose_optional() {
   local items="markitdown chromium docker ffmpeg" n i v
@@ -853,16 +842,40 @@ wait_healthy() {
 
 DOCKER="docker"
 
+# Docker Desktop on a Mac (ADR-0157): Homebrew's cask on Apple silicon where Homebrew is already, else Docker's own
+# disk image for this Mac's chip, put in place by Docker's own installer (it asks for the password). Homebrew is never
+# installed for it: its installer refuses Intel Macs since 7.0, and an Intel Mac does not use it at all
+mac_docker() {
+  local cpu=amd64 tmp b failed=1
+  [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] && cpu=arm64
+  if [ "$cpu" = arm64 ]; then
+    have brew || for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && { eval "$("$b" shellenv)"; break; }; done
+    if have brew; then brew install --cask docker; return; fi
+  fi
+  tmp="$(mktemp -d)"
+  note "downloading Docker Desktop for $([ "$cpu" = arm64 ] && echo 'Apple silicon' || echo Intel) from docker.com (about 600 MB)"
+  if curl -fL --retry 3 --progress-bar -o "$tmp/Docker.dmg" "https://desktop.docker.com/mac/main/$cpu/Docker.dmg" &&
+    hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/Docker.dmg"; then
+    note "Docker's installer puts it in /Applications and asks for your password"
+    sudo_cmd "$tmp/mnt/Docker.app/Contents/MacOS/install" --user="$(id -un)" && failed=0
+    hdiutil detach -quiet "$tmp/mnt" || true
+  fi
+  rm -rf "$tmp"
+  # the CLI links its installer makes are in /usr/local/bin; the app's own copy serves until a new shell has them
+  have docker || PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin"
+  return "$failed"
+}
+
 # Docker installed and running; `optional` only warns when that fails
 ensure_docker() {
   local need="${1:-required}"
   if have docker && docker info >/dev/null 2>&1; then ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null)"; return 0; fi
   if have docker && sudo_cmd docker info >/dev/null 2>&1; then DOCKER="sudo docker"; ok "Docker (through sudo until you log in again)"; return 0; fi
-  if [ "$DRY" = 1 ]; then plan "install Docker$(is_mac && echo ' Desktop (Homebrew)' || echo ' (get.docker.com)')"; return 0; fi
+  if [ "$DRY" = 1 ]; then plan "install Docker$(is_mac && echo ' Desktop' || echo ' (get.docker.com)')"; return 0; fi
   if ! have docker; then
     step "Installing Docker"
     if is_mac; then
-      need_brew && brew install --cask docker || { [ "$need" = optional ] && { warn "Docker did not install"; return 1; }; fail "Docker did not install"; }
+      mac_docker || { [ "$need" = optional ] && { warn "Docker did not install"; return 1; }; fail "Docker did not install; see https://docs.docker.com/desktop/setup/install/mac-install/"; }
       note "Docker Desktop is free for personal use and small companies; larger companies need a paid subscription."
     else
       fetch_run https://get.docker.com sudo_cmd sh || { [ "$need" = optional ] && { warn "Docker did not install"; return 1; }; fail "Docker did not install; see https://docs.docker.com/engine/install/"; }

@@ -1,5 +1,12 @@
 # Goalyx releases
 
+## 4.4.1 — 2026-12-07
+
+- fix(setup): An Intel Mac installs nothing through Homebrew, which builds nothing for Intel Macs since its 7.0: the GitHub CLI, Node.js, Codex and Antigravity come from their own downloads, ffmpeg and ffprobe from evermeet.cx, so Setup no longer compiles them from source for an hour or more
+- fix(install): Get Docker Desktop without installing Homebrew, whose installer refuses Intel Macs: Docker's own disk image for this Mac's chip, unless an Apple silicon Mac already has Homebrew
+- docs: ADR-0157, and the guide's Setup page says how the Install buttons work on an Intel Mac
+- docs(credits): FFmpeg on an Intel Mac comes from evermeet.cx's static build
+
 ## 4.4.0 — 2026-12-06
 
 - fix(escalation): Refuse an answer the engine would refuse before recording it
