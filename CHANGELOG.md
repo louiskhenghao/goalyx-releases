@@ -1,5 +1,13 @@
 # Goalyx releases
 
+## 4.6.1 — 2026-12-08
+
+- fix(engine): A check or a milestone recording that finds something missing on this computer installs it and runs again, instead of failing: Bun, Node.js, uv, the GitHub CLI or ffmpeg (with Setup's installers), the repository's packages as its lockfile has them, or a milestone script's Chromium. A recording installs the goal's packages before every run, so a package a later task added (Cannot find module …) no longer fails it
+- fix(engine): A milestone script that could not load says why, such as the import that is not installed, instead of "the script has no tests"
+- feat(setup): goalyx setup and the installer install Bun on Intel and Apple silicon Macs and on Linux, for projects that run on it; the Setup page shows Bun for projects with an Install button
+- feat(web): A recording's script and runner log open in a window over the page, the log at its end where a failure is; ⌘-click or Ctrl-click still opens a tab
+- docs: the guide in English and Chinese, the install and CLI docs, and ADR-0163: a check installs what this computer lacks and runs once more
+
 ## 4.6.0 — 2026-12-07
 
 - fix(engine): Every prompt names each design link of the goal, the ones typed in the description too, with what became of it, and says never to open one or call a design tool's MCP server: a task no longer stops halfway because a Figma MCP server is not allowed in goals

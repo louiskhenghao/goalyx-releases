@@ -139,8 +139,8 @@ usage() {
 #   binary   Linux (and macOS without the app): the compiled $CMD, unpacked into
 #            ~/.local/share/$SHARE_NAME/releases/<version> with a \`current\` link, run as a background service
 #
-# \`$CMD setup\` then installs what is missing (git, uv, the coding agents' CLIs, graphify, GitHub CLI, Node.js, the
-# optional tools you pick). An earlier install on this computer (a checkout run from source, a Docker container) is
+# \`$CMD setup\` then installs what is missing (git, uv, the coding agents' CLIs, graphify, GitHub CLI, Node.js, Bun,
+# the optional tools you pick). An earlier install on this computer (a checkout run from source, a Docker container) is
 # found, and moving its goals here is offered ($CMD migrate, ADR-0107): it stops, its data is copied with its paths
 # pointed here, and it stays as it is, as the backup. There are no source or Docker installs any more (ADR-0108).
 #

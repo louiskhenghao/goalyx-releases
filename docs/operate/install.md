@@ -56,7 +56,7 @@ time it opens: see
 [Moving an earlier install](#moving-an-earlier-install).
 
 The **Setup** page installs what is missing with one click: git (Apple's command line tools), uv, the coding agents'
-CLIs, graphify, the GitHub CLI and Node.js, with Homebrew when you have it and into `~/.local` when you do not, never
+CLIs, graphify, the GitHub CLI, Node.js and Bun, with Homebrew when you have it and into `~/.local` when you do not, never
 asking for a password. Its last row links the `goalyx` command into `~/.local/bin`, for `goalyx ask`, `goalyx usage`
 and the rest in a terminal (`goalyx link` does the same).
 
@@ -132,7 +132,7 @@ the app or the binary serves on; for another address, tell it with `GOALYX_URL`.
 ## goalyx setup
 
 `goalyx setup` installs what this computer lacks and leaves what it has: required are git, uv, the chosen coding
-agents' CLIs and graphify (with its skill for each agent), recommended the GitHub CLI and Node.js, and `--with`
+agents' CLIs and graphify (with its skill for each agent), recommended the GitHub CLI, Node.js and Bun, and `--with`
 names the optional ones (`markitdown`, `chromium`, `ffmpeg`). What only you can install (git or ffmpeg through a Linux
 package manager, which needs `sudo`) it names with the command to run.
 
@@ -200,8 +200,9 @@ Only one Goalyx opens a data folder at a time: a second one is refused with the 
 - For Antigravity goals: the Antigravity CLI, `agy` on your `PATH` (1.1.15 or newer), signed in once from a terminal. Install with `curl -fsSL https://antigravity.google/cli/install.sh | bash` or `brew install --cask antigravity-cli`; see [antigravity.md](antigravity.md).
 - [graphify](https://github.com/safishamsi/graphify). It is the one *required* entry in the skills catalog; the
   doctor reports an error until it is installed. Its installer uses [uv](https://docs.astral.sh/uv/).
-- Optional: Node.js 22 or newer (project skills via `npx autoskills` need it), the GitHub CLI `gh` (only for
-  pushing, pull requests and merges), `markitdown` (converts PDFs and Office files before sessions read them).
+- Optional: Node.js 22 or newer (project skills via `npx autoskills` need it), Bun (for projects that run on it:
+  their installs, checks and dev servers call `bun`; Bun's own installer, on an Intel Mac and Apple silicon alike), the
+  GitHub CLI `gh` (only for pushing, pull requests and merges), `markitdown` (converts PDFs and Office files before sessions read them).
 
 [`goalyx setup`](#goalyx-setup) and the Setup page install what is missing from this list, except what needs `sudo`
 on Linux, which they name with the command to run.

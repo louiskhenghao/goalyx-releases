@@ -70,7 +70,7 @@ goalyx — drive the host Claude Code or Codex CLI to deliver on goals
   version [--json]                        the version, how this Goalyx is installed (checkout, app, binary) and where
   setup [--agent claude,codex,agy] [--with "markitdown chromium ffmpeg"] [--dry-run]
                                           install what this computer lacks: git, uv, the coding agents' CLIs, graphify (required),
-                                          the GitHub CLI and Node.js (recommended) and the tools named with --with
+                                          the GitHub CLI, Node.js and Bun (recommended) and the tools named with --with
   migrate [--from <checkout>|docker:<container>] [--dry-run] [--yes] [--now] [--replace]
                                           move an earlier install's goals into this app or release install (ADR-0107): without
                                           --from it finds one (a checkout recorded or running, a 2.x Docker container) and asks

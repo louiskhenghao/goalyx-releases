@@ -139,7 +139,7 @@ curl -fsSL https://raw.githubusercontent.com/louiskhenghao/goalyx-releases/main/
 它会问你要用哪些编码智能体：Claude Code、Codex 或 Antigravity；在 Mac 上还会问你要 app 还是 binary。
 **The app**（macOS）把 `Goalyx.app` 放进 Applications：Goalyx 在菜单栏里运行，登录电脑时自动启动。**The binary**（Linux）
 把最新发布的编译版 `goalyx` 作为后台服务运行。两者都是发布本身，按发布的 `SHA256SUMS` 校验过，再由 `goalyx setup`
-装好缺少的东西（git、uv、graphify、各编码智能体的 CLI、GitHub CLI、Node.js 和你勾选的可选工具）。从 3.0 版起不再有 Docker
+装好缺少的东西（git、uv、graphify、各编码智能体的 CLI、GitHub CLI、Node.js、Bun 和你勾选的可选工具）。从 3.0 版起不再有 Docker
 镜像，也不再从源码安装（ADR-0108）：安装器在这台电脑上
 找到以前的安装时，会提出把它的 goal 搬过来（[步骤](docs/operate/install.md#moving-an-earlier-install)，英文）。它会问你要不要登录，
 打开 <http://127.0.0.1:4111>（或它选的端口），并留下一个 `goalyx` 命令：`goalyx status | logs | stop | start | update | uninstall`，

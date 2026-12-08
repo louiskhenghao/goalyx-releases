@@ -140,7 +140,7 @@ It asks which coding agents to use: Claude Code, Codex or Antigravity, and on a 
 **The app** (macOS) puts `Goalyx.app` in Applications: Goalyx runs from the menu bar and starts when you log in.
 **The binary** (Linux) runs the compiled `goalyx` from the newest release as a background service. Both are the
 release itself, checked against its `SHA256SUMS`, and `goalyx setup` installs what is missing (git, uv, graphify, the
-coding agents' CLIs, the GitHub CLI, Node.js and the optional tools you tick). Since version 3.0 there is no Docker image
+coding agents' CLIs, the GitHub CLI, Node.js, Bun and the optional tools you tick). Since version 3.0 there is no Docker image
 and no install from source (ADR-0108): when the
 installer finds an earlier install on the computer, it offers to move its goals
 ([how](docs/operate/install.md#moving-an-earlier-install)). It offers to sign in, opens <http://127.0.0.1:4111> (or
