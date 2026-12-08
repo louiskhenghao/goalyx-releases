@@ -1,5 +1,11 @@
 # Goalyx releases
 
+## 4.6.2 — 2026-12-08
+
+- fix(preview): A preview start installs the packages again when a task changed them since they were installed (package.json or a lockfile newer than node_modules), so an app no longer dies with Cannot find module after a task added a package. An install that found nothing to change is not run again at the next start
+- fix(preview): An app that stops right after it starts because a command such as Bun is not on this computer, or a package is not installed, gets it installed (the command with Setup's installer) and is started once more; pressing Stop meanwhile keeps it stopped. An install by a package manager this computer lacks (bun install without Bun) installs it first
+- docs: the guide in English and Chinese, and ADR-0164: a preview installs what its apps lack
+
 ## 4.6.1 — 2026-12-08
 
 - fix(engine): A check or a milestone recording that finds something missing on this computer installs it and runs again, instead of failing: Bun, Node.js, uv, the GitHub CLI or ffmpeg (with Setup's installers), the repository's packages as its lockfile has them, or a milestone script's Chromium. A recording installs the goal's packages before every run, so a package a later task added (Cannot find module …) no longer fails it
