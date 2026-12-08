@@ -1,5 +1,11 @@
 # Goalyx releases
 
+## 4.6.3 — 2026-12-08
+
+- fix(engine): Revise with answers has up to twenty minutes, as Clarify has, instead of the five minutes of a one-task draft: a revision that rewrites a large Brief is no longer cut off just before its answer, which the page reported as "the draft session did not return a usable proposal". A draft or Revise that does run out of time, turns or budget now says which
+- fix(web): On the Brief page, a change made while the page was reloading the goal (a Revise or Second opinion proposal applied, a note added) is no longer replaced by the saved Brief when the reload lands, which left Save edits on with the change gone
+- docs: the guide in English and Chinese: how long a Revise may take, and what the card says when one could not finish
+
 ## 4.6.2 — 2026-12-08
 
 - fix(preview): A preview start installs the packages again when a task changed them since they were installed (package.json or a lockfile newer than node_modules), so an app no longer dies with Cannot find module after a task added a package. An install that found nothing to change is not run again at the next start
