@@ -8,7 +8,7 @@
 
 打开 **Settings → Dictation**，选一个把声音变成文字的**语音引擎**。
 
-- **Local**（默认）在这台电脑上运行，免费，声音不会离开这台电脑。勾选**你说的语言**，Goalyx 会推荐一个全部覆盖它们的模型。**Parakeet v3** 覆盖 25 种欧洲语言，包括英语。**SenseVoice** 覆盖普通话、粤语、英语、日语和韩语，一句话里混着说也行。**Whisper turbo** 覆盖其余的语言（马来语、泰语、越南语、印地语等），但在没有显卡的电脑上很慢：一分钟的话可能要一分钟才变成文字。按 **Install**：Goalyx 从 sherpa-onnx 自己的发布页下载语音运行程序和模型（163 到 564 MB），放在数据文件夹的 `dictation/` 下，每个文件都先校验再使用。不按 Install 就什么都不下载。**Use this one** 换成另一个模型来用；**Remove** 删除一个已安装的模型。
+- **Local**（默认）在这台电脑上运行，免费，声音不会离开这台电脑。勾选**你说的语言**，Goalyx 会推荐一个全部覆盖它们的模型。**Parakeet v3** 覆盖 25 种欧洲语言，包括英语。**SenseVoice** 覆盖普通话、粤语、英语、日语和韩语，一句话里混着说也行。**Whisper turbo** 覆盖其余的语言（马来语、泰语、越南语、印地语等），但在没有显卡的电脑上很慢：一分钟的话可能要一分钟才变成文字。按 **Install**：Goalyx 从 sherpa-onnx 自己的发布页下载语音运行程序和模型（163 到 564 MB），放在数据文件夹的 `dictation/` 下，每个文件都先校验再使用。不按 Install 就什么都不下载。没选模型时，Goalyx 用推荐的那个；推荐的还没安装时，就用一个已安装、能覆盖你说的语言的模型。在用的模型听不懂的语言会变灰。**Use this one** 换成另一个模型来用；**Remove** 删除一个已安装的模型。
 - **OpenAI**（或 Groq，或其他兼容 OpenAI 的接口）、**ElevenLabs**、**Gemini** 和 **Deepgram** 在云端运行，用你自己的密钥，也就是 **Settings → Tools & keys** 里保存的那把（**Add a key** 会打开它）。OpenAI 也可以用以 API 密钥连接的 Codex 账号的密钥。每张卡片写着每分钟的价格、这个服务怎么处理声音；Goalyx 总是向服务要求它能给的最私密的处理方式，卡片也写明哪些从这里关不掉。
 
 每张卡片上的 **Test** 会把一秒静音送进引擎，告诉你它有没有回应、用了多久。
@@ -48,7 +48,7 @@
 ## 费用和保存的东西
 
 - Local 不花钱。云端引擎按每分钟的价格从你的密钥扣费；Goalyx 在 **Usage** 里记为 `dictation`。
-- 整理和语音指令由 **Who tidies** 选的代理运行（默认是默认代理的 Write with AI 模型，除非你另选）。它们在 Usage 和 **Reports** 里显示为 dictation，和其他运行一样计入订阅的额度，用 API 密钥连接的账号则会计费。
+- 整理和语音指令由 **Who tidies** 选的代理运行（默认是默认代理的 Write with AI 模型，除非你另选）。**Model** 像 Models & limits 一样列出那个代理的模型；选 **Another model id…** 可以自己填一个。它们在 Usage 和 **Reports** 里显示为 dictation，和其他运行一样计入订阅的额度，用 API 密钥连接的账号则会计费。
 - 声音从不保存。最近 20 段文字（说的原话和放进去的文字）保存在这台电脑上，在数据文件夹的 `dictation/recent.json`；Settings → Dictation 列出它们，可以 **Copy** 和 **Clear all**。
 
 ## 许可证不再带它时

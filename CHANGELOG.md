@@ -1,5 +1,14 @@
 # Goalyx releases
 
+## 4.7.1 — 2026-12-11
+
+**Dictation's Local engine uses the model you installed, and Settings → Dictation shows what it hears.**
+
+- fix: With no model chosen, Local used the one recommended for your languages even when another was installed: installing SenseVoice with English ticked left the microphone asking for Parakeet v3. While the recommended model is not installed, Local now uses an installed one that hears your languages, and Settings shows that one in use
+- feat: The languages the model in use cannot hear are greyed, and a ticked one it cannot hear gets a line naming the model that hears every language ticked. Your ticks stay as they were
+- feat: The Model beside Who tidies is a list of that agent's models, as in Models & limits, with its Write with AI model first and Another model id… for one typed. Changing the agent clears the model
+- fix: Two changes made in one click on the Settings page both stay
+
 ## 4.7.0 — 2026-12-11
 
 **Voice dictation, a licensed add-on: talk into a text field of Goalyx, and what goes in is clear writing.**
