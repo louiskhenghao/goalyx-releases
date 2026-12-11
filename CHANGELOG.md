@@ -1,5 +1,18 @@
 # Goalyx releases
 
+## 4.7.0 — 2026-12-11
+
+**Voice dictation, a licensed add-on: talk into a text field of Goalyx, and what goes in is clear writing.**
+
+- feat: Goalyx Dictation is an add-on on the licence, beside Goalyx Office; Settings → Licence lists it under Add-ons. Without it no microphone shows anywhere
+- feat: A microphone and a wand by the focused text field of Goalyx's pages: a goal's description, a Conversation reply, an Inbox or interview answer, a title. Never by keys, passwords, links, numbers, search or code. On this computer, on another device over the tailnet, and in Goalyx Office. Click it, or hold right ⌥ (right Alt) on its own; Esc stops and puts nothing in; ten minutes at most
+- feat: The words as said go in greyed at once. Goalyx's rules take out the ums, the repeats and the slips you corrected, then Tidy with AI writes them for the field (paragraphs and lists, a short reply, a title) in the language you spoke, usually within two seconds. Show original puts back the words as said. A tidy that adds a number, a link or a name you did not say is refused, and the rules' text goes in
+- feat: Voice commands, with the wand or right ⌥ + ⇧: "make it shorter", "turn it into a list", "write a reply saying Friday works". A command acts on the selection, the whole field, or writes new text from what the page is about
+- feat: Settings → Dictation chooses the speech engine. Local is the default: it runs on this computer for free, with Parakeet v3, SenseVoice or Whisper turbo from sherpa-onnx, downloaded only when you press Install and checked before use. Or a cloud engine with your own key: OpenAI, Groq or another OpenAI-compatible endpoint, ElevenLabs, Gemini, Deepgram (a new key in Tools & keys). Each card shows its price per minute, how the service handles audio, and a Test
+- feat: Settings → Dictation also holds the languages you speak, the hold key, Tidy with AI and who tidies, and Your words: names and terms to spell right, with the current goal's own added by Goalyx. It lists the last 20 texts, with Copy and Clear all. Audio is never kept
+- feat: Usage and Reports show dictation's model runs as dictation; a cloud engine's minutes stay out of an account's usage windows
+- docs: a Dictation page in the guide, in English and Chinese, and ADR-0165 to ADR-0167
+
 ## 4.6.3 — 2026-12-08
 
 - fix(engine): Revise with answers has up to twenty minutes, as Clarify has, instead of the five minutes of a one-task draft: a revision that rewrites a large Brief is no longer cut off just before its answer, which the page reported as "the draft session did not return a usable proposal". A draft or Revise that does run out of time, turns or budget now says which

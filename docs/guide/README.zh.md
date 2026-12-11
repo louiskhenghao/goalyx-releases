@@ -60,14 +60,15 @@ Goalyx 读你的项目，问你只有你能决定的事，然后写一份叫 **B
 13. [Schedules](./schedules.zh.md)：自己运行的 goal，每天、每周或每月。
 14. [团队协作](./working-as-a-team.zh.md)：团队许可证 —— 邀请成员、用配对码配对电脑、app.goalyx.ai 上云端的网页应用、电脑离线时什么还能用、谁能做什么、passkey、手机上的通知，以及什么会离开你的电脑。
 15. [Goalyx Office](./office.zh.md)：3D 办公室附加组件 —— 在 Settings → Office 里安装、和 Goalyx 一起运行、从顶栏或 tailnet 打开、更新，以及移除。
-16. [设置说明](./settings.zh.md)：用大白话讲 Settings 的每一部分。
-17. [主题](./themes.zh.md)：选择 Goalyx 的样子，以及做一个自己的主题。
-18. [模版](./templates.zh.md)：每种 goal 的起步模式、让 AI 填写，以及你自己的模版。
-19. [费用与用量](./costs-and-usage.zh.md)：哪些要花钱，怎样少花钱。
-20. [搬到新电脑](./moving-to-a-new-computer.zh.md)：把设置、key 和 goal 带到另一个 Goalyx。
-21. [Foundry 现在叫 Goalyx](./foundry-is-now-goalyx.zh.md)：写给用过 Foundry 3.x 的人 —— 更新到 4.0.0 会搬哪些东西、你会注意到什么，以及怎么退回去。
-22. [端口](./ports.zh.md)：哪些端口正在被使用、被谁占着，以及怎样释放。
-23. [常见问题](./faq.zh.md)：常见问题的简短回答。
-24. [带上你自己的设计稿](./bringing-your-own-design.zh.md)：把你设计好的界面交给 goal，以及 Brief 和 worker 会拿它做什么。
+16. [语音输入](./dictation.zh.md)：语音附加组件 —— 对着输入框说话、语音引擎（在这台电脑上或在云端）、话怎么被整理、语音指令、你的词表，以及费用。
+17. [设置说明](./settings.zh.md)：用大白话讲 Settings 的每一部分。
+18. [主题](./themes.zh.md)：选择 Goalyx 的样子，以及做一个自己的主题。
+19. [模版](./templates.zh.md)：每种 goal 的起步模式、让 AI 填写，以及你自己的模版。
+20. [费用与用量](./costs-and-usage.zh.md)：哪些要花钱，怎样少花钱。
+21. [搬到新电脑](./moving-to-a-new-computer.zh.md)：把设置、key 和 goal 带到另一个 Goalyx。
+22. [Foundry 现在叫 Goalyx](./foundry-is-now-goalyx.zh.md)：写给用过 Foundry 3.x 的人 —— 更新到 4.0.0 会搬哪些东西、你会注意到什么，以及怎么退回去。
+23. [端口](./ports.zh.md)：哪些端口正在被使用、被谁占着，以及怎样释放。
+24. [常见问题](./faq.zh.md)：常见问题的简短回答。
+25. [带上你自己的设计稿](./bringing-your-own-design.zh.md)：把你设计好的界面交给 goal，以及 Brief 和 worker 会拿它做什么。
 
 顶栏右侧 ⚙ 菜单里的 **Help** 在 Goalyx 里面直接显示本指南；它的 **EN / 中文** 切换会设定这个浏览器里整个 Goalyx 的语言，和 Settings → Appearance 里的 **语言**（Language）一样。同一个菜单里还有 **Settings**、**Setup**、**Transfer**、**Ports**、**Learnings**、**Schedules**、**Reports**、**Refresh page**（重新载入页面；正在运行的 goal 照常继续）、浅色／深色模式、**Appearance**（主题，见 [主题](./themes.zh.md)），以及你运行的版本：⚙ 按钮上的蓝点表示有新版本（Setup 没完成、连不上引擎或 [Figma token](./bringing-your-own-design.zh.md#figma-链接) 已过期时是红点，这个 token 7 天内到期时是黄点），按版本号会打开 **About & updates**（新版本是 Foundry 3.0、而你是从源码或在 Docker 里运行 Foundry 时，那是换成 app（Linux 上是 binary）：对话框会先说明它会做什么、有哪些风险、怎么退回，你的 goal 都会一起带过去）。

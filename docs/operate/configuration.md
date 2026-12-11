@@ -145,6 +145,7 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | `tools.minimaxApiKey` | — | `MINIMAX_API_KEY` | MiniMax key for mmx-cli (video and narration). mmx ignores MINIMAX_API_KEY when a session runs it, so Goalyx writes the key to data/mmx/config.json (mode 600) and points sessions at it with MMX_CONFIG_DIR; sessions also get MINIMAX_API_KEY. Empty = the engine's environment, or your own `mmx auth login`. |
 | `tools.elevenlabsApiKey` | — | `ELEVENLABS_API_KEY` | Handed to sessions as ELEVENLABS_API_KEY (narration voices). |
 | `tools.groqApiKey` | — | `GROQ_API_KEY` | Handed to sessions as GROQ_API_KEY (speech-to-text fallback for captions when local transcription struggles). |
+| `tools.deepgramApiKey` | — | — | Deepgram key for dictation's Deepgram engine (Nova-3). Never handed to sessions. Every request asks Deepgram not to keep or train on the audio. |
 | `figma.token` | — | `GOALYX_FIGMA_TOKEN` | A Figma personal access token (read access to file content, file metadata, file versions and the current user) that turns a Figma link into a snapshot of the design (ADR-0150): its frames as pictures at 2x with their structure, and the pictures and icons they use. Kept by the engine on this computer only: never handed to a coding session, never carried by a Transfer. Figma lets a personal token live 90 days at most. Empty = a Figma link stays a link, and you are asked for an export. |
 | `figma.tokenSavedAt` | — | — | When the Figma token was saved, set by Goalyx each time the token changes: a file whose watch Figma refused is looked at again once the token changed. Not set by hand. |
 | `figma.tokenExpiresAt` | — | `GOALYX_FIGMA_TOKEN_EXPIRES_AT` | The day the Figma token expires (YYYY-MM-DD), which Figma does not report. Settings fill in today + 90 days, the longest Figma allows, when a token is saved; pick the day Figma showed if you chose a shorter time. From 7 days before, Goalyx reminds you to renew it: a banner at the top of every page until dismissed, a dot on the ⚙ button and its Settings item and a Renew plate on Tools & keys until it is renewed, the Figma card, and what its MCP tools answer. Removing the token clears it. Empty = not known: a token set only through the environment gets no reminder unless this is given too. The date only drives reminders: Figma's refusal is what says a token no longer works. |
@@ -221,6 +222,21 @@ Every setting lives in **Settings** in the web UI and is saved to `data/settings
 | Setting | Default | Environment variable | What it does |
 |---|---|---|---|
 | `office.run` | `true` | — | Goalyx runs the Goalyx Office it installed (Settings → Office): it starts it with itself on 127.0.0.1, on the port Office kept (else 4123, or the next free one up to 4142), gives it a new app token each time, serves it on your tailnet beside Goalyx, and stops it with itself. Nothing runs while Office is not installed, or while the installed version does not work with this Goalyx. Off = Office stays installed and stopped. Set with Run Office in Settings → Office. |
+
+## Dictation
+
+| Setting | Default | Environment variable | What it does |
+|---|---|---|---|
+| `dictation.engine` | `local` | — | The speech engine every dictation uses: local (on this computer, installed from Settings → Dictation), openai (OpenAI, Groq or a compatible endpoint), elevenlabs, gemini or deepgram. A cloud engine uses your own key from Tools & keys; no subscription sign-in is used for audio. |
+| `dictation.languages` | — | — | The languages you speak, as codes (en, zh, yue, ja, …). Local recommends its model from them, and engines that take a language get them. Empty = the engine works out the language itself, and Local recommends for English. |
+| `dictation.localModel` | — | — | Local's active model: sensevoice, parakeet-v3 or whisper-turbo. Empty = the one recommended for your languages (Parakeet v3 for European languages, SenseVoice for Chinese, Cantonese, Japanese or Korean, else Whisper turbo). |
+| `dictation.openai` | … | — | The openai engine: service (openai, groq or custom), model (empty = the service's default: gpt-transcribe, whisper-large-v3-turbo) and baseUrl for a custom endpoint. OpenAI and custom use tools.openaiApiKey (OpenAI also a Codex account's API key), Groq tools.groqApiKey. |
+| `dictation.holdKey` | `AltRight` | — | The key held to dictate, as a KeyboardEvent code. Recording starts after it has been held 0.3 s with no other key, so its combinations still type. |
+| `dictation.commandKey` | `Shift` | — | Held with the hold key to give a voice command instead: Shift (either Shift key) or a KeyboardEvent code. |
+| `dictation.tidy` | `true` | — | Tidy with AI: the writer model turns the words as said into writing that fits the field, and a guard falls back to the rules' text when it adds a name, number or link you did not say. Off = the rules alone (fillers, words said twice, clear self-corrections): instant and free. Voice commands always use the model. |
+| `dictation.agent` | — | — | The coding agent whose model tidies dictation and carries out voice commands (one turn, no tools, a usage session of kind dictation). Empty = the installation default. |
+| `dictation.model` | — | — | The model that tidies. Empty = that agent's Write with AI model (models.writer and its Codex and Antigravity twins), else its housekeeping model. |
+| `dictation.words` | — | — | Your words: names and terms dictation should spell right, given to the tidy and to engines that take hints. The open goal's title, folder, skills and changed files are added by themselves. |
 
 ## Other environment variables
 

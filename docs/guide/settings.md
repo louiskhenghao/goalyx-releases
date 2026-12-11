@@ -424,6 +424,10 @@ Each coding agent's own settings file, opened in an editor: Claude Code's `setti
 - **Secrets stay hidden.** A value that looks like a key or a token (an API key in `env`, an `Authorization` header) is shown as `[hidden:…]`. Leave it and the value stays as it is; type a new value over it to change it.
 - **Save… asks first.** It is offered once the check passes, and shows the change, line by line, before anything is written. The file is written only if it is still as you opened it (if the agent or another editor wrote it meanwhile, nothing is written and you can open it again as it is now); the old file is copied first to `agent-config/` in the data folder, the last ten kept, and the new one keeps the old one's permissions. The agent reads the file at its next session.
 
+## Dictation
+
+Speaking into Goalyx's prose fields, when this computer's licence carries Goalyx Dictation (otherwise the section says so and no microphone shows). The **speech engine** cards (Local, OpenAI-compatible, ElevenLabs, Gemini, Deepgram) each say their price a minute and what the service does with the audio, whether its key is set (**Add a key** opens it under Tools & keys; Deepgram's key lives there too) and have a **Test** button. **Local** takes the **Languages you speak** and recommends a model; **Install** downloads it and **Remove** deletes it. Below: the key held to dictate (right ⌥ / right Alt by default) and the one held with it for a voice command, **Tidy with AI** and **Who tidies**, **Your words**, and the last 20 texts dictated with **Copy** and **Clear all**. The settings are saved with **Save**; Install, Remove, Test and Clear act at once. See [Dictation](./dictation.md).
+
 ## Appearance
 
 The theme and light or dark mode, for this browser only: each person and each device picks their own, and a change applies at once without **Save**. **Make a copy** under a theme writes it as a file to edit by hand. See [Themes](./themes.md) for choosing one and making your own.
