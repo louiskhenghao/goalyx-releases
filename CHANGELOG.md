@@ -1,5 +1,12 @@
 # Goalyx releases
 
+## 4.16.2 — 2026-12-16
+
+**A task whose checks only ran out of time after its Pre-check had passed now asks you after one attempt.**
+
+- fix: When a task's Pre-check passed and the checks after its session then failed only by running out of time, Goalyx no longer spends more attempts on it: the computer is slower than the limit, which another attempt cannot change. After that one attempt the Inbox offers **Give it more time and retry**. A session cut by its own limit or a usage limit is resumed as before (ADR-0188)
+- fix: An item whose Must checks ran out of time is headed **Ran out of time** in the Inbox, and *A check ran out of time* in the Business view, instead of saying it tried several times
+
 ## 4.16.1 — 2026-12-16
 
 **The install assistant asks how Goalyx should look.**
