@@ -1,0 +1,415 @@
+# Goalyx releases
+
+## 4.16.0 — 2026-12-16
+
+- docs(develop): an upkeep runbook for releases, the secrets and the licence server
+- fix(cloud): deploy.sh carries the builds token as it carries the other settings
+- feat(release): build in the release key's public half
+- docs(licence): a clock a day ahead is the clock state too
+- fix(install): start Goalyx without BUN_OPTIONS where there is no service manager
+- fix(licence): ask the service before refusing new work as unreachable
+- fix(licence): a clock a day ahead of the service's reads as the clock
+- test(cloud): sign the relay test's entitlement when it is given
+- fix(licence): read the Mac's hardware UUID with /usr/sbin/ioreg
+- docs(adr): a changed release is refused from the bridge release on
+- fix(licence): ask the service before refusing new work for the clock
+- fix(mac): the could-not-update alert opens the download page
+- fix(licence): allow an hour before a clock counts as set back
+- fix(licence): bound the time of the last answer by the signed issuedAt
+- fix(update): a checkout's switch needs signed sums and this computer's file
+- fix(release): run no code of anyone's inside the compiled engine
+- fix(settings): no "up to date" beside a refused update check
+- fix(update): an update to a newer release than shown is not rolled back
+- fix(cloud): say at start that no release goes out without the public key
+- fix(update): show an update only once the release key signed it
+- docs(release): the order of the first release with the release key
+- fix(release): keep the release key out of every program the release starts
+- fix(install): end curl's options before the release link
+- docs: the earlier releases repository is closed, and the release protection is built
+- fix(install): stop a download that runs past the size the licence service answered
+- fix(update): the updater reads Goalyx's own version where the licence does
+- docs: releases are downloaded with a licence key and updates are signed
+- fix(settings): Update by itself says updates come while the licence stands
+- test(install): refuse when openssl cannot check an Ed25519 signature
+- fix(update): stop a download that runs past its answered size
+- fix(update): a binary's guided update runs the installer with a licence key
+- fix(install): a dry run asks the licence service nothing
+- docs(licence): signed-in team members download without a key
+- feat(cloud): team members download from the page while signed in
+- feat(cloud): name the GitHub token's expiry in the start log
+- docs(release): the release key lives in the release's environment, as the roles' secret does
+- fix(release): a published page may not name the release key, the builds token or the builds repository
+- fix(cloud): ask GitHub again 30 seconds after a failed read
+- feat(install): download a release with a licence key, signed
+- docs(cloud): releases for licence holders and the token they need
+- feat(cloud): say at start when no release can be handed out
+- feat(cloud): show a key's downloads in the console
+- feat(cloud): the download page
+- feat(cloud): hand out the newest signed release to a licence that stands
+- fix(licence): count the 7 days from this computer's time of the last answer
+- feat(cloud): limits for release and download links
+- feat(web): drop the update dialog's go-ahead for a licence it no longer needs
+- feat(licence): a clock set back counts as no licence
+- feat(update): the app and the binary update from the licence service, signed
+- docs(release): the release key, the two repositories and the bridge
+- feat(release): signed files to the private builds repository, notes to the public one
+- feat(release): a script that prints a new release key
+- fix(roles): the app and the binary read their sealed roles alone
+- fix(install): the app and the binary no longer honour GOALYX_ROOT
+- feat(licence): ask the licence service for the newest release
+- feat(cloud): keep each release link handed out for a licence
+- feat(release): build the version into the executable
+- refactor(update): read SHA256SUMS with core's parser
+- feat(core): the release contract the script, the service and the updater share
+- docs(licence): limit download links by address, key and computer
+- docs(licence): settle releases for licence holders and a lock that takes more than a file to open
+
+## 4.15.0 — 2026-12-16
+
+**A third view, Business (业务), for people who just want results.** One switch at the top right now chooses between **Business** (progress and results only), **Product** (a few more options, formerly Simple) and **Developer** (every detail, formerly Expert), for the whole app. New installs start in Business; existing installs keep the view they had.
+
+- feat: Business has its own screens:
+  - **Goals:** one box to start from, a short list of what waits for you, and one line per goal.
+  - **New goal:** two ways to start, and everyday templates in plain words.
+  - **While it works:** a five-step tracker and the AI's own to-do list.
+  - **When it is stuck or the plan is ready:** one card with its own buttons.
+  - **The result:** your requests on one side and a live preview on the other, with one main button and a dialog to save or publish.
+- feat: The Inbox counts everything that waits for you: questions, a plan to approve, a look at the work so far, a stuck task, a goal you paused. The badge, Goals and the Inbox show the same number.
+- feat: Goals keep a plain to-do list while they work. A stuck task gets a one-sentence reason anyone can read, and the plan gets a short plain summary.
+- feat: A finished goal's cost and time limits can be raised (**Change limits…** in Product and Developer, **提高上限** in Business), so a goal that used its limit up can take more changes.
+- feat: `goalyx goal new` and `goalyx go` take `--mode business|product|developer` (the old `simple|expert` still work).
+- fix: A goal's working time stops while it waits for you on an open item, so it no longer runs into its time limit while waiting.
+- fix: A goal stopped from one stuck item closes its other open items instead of leaving them in the Inbox.
+- fix: A Delegated or scheduled goal whose plan Goalyx could not approve by itself now tells you once and waits for you. Before, it tried again on every tick and wrote a new note each time.
+- fix: A goal paused by a team member's monthly spending cap says so, and that it goes on by itself, instead of "Paused by you".
+- fix: A First cut's plan shows no time estimate or approval it never had; "pieces" are called tasks.
+- fix: Opened through the cloud, a computer still on an older Goalyx keeps its Inbox count and can start goals from Business.
+
+Design records: ADR-0194 (views), ADR-0195 (plain outputs), ADR-0196 (Inbox), ADR-0158 amendment (limits at any stage), ADR-0074 amendment (working time).
+
+## 4.14.2 — 2026-12-15
+
+**The Simple view says what a goal is really doing, and its Deliver… button works.**
+
+- fix: In Simple, a running goal that only your answer can move on now reads as waiting for you, not as running. A round of questions says it waits for your answers, not that it is writing the plan
+- fix: A First cut's Brief says Goalyx wrote it automatically and nobody approved it. It no longer shows a placeholder estimate
+- fix: A goal's work is called tasks / 任务 everywhere, with labelled counts. A finished goal's Progress bar is full, and its count names the skipped tasks: "3/4 tasks done · 1 skipped"
+- fix: Deliver… in a Simple goal's header opens the Delivery tab. Before, it did nothing
+- fix: With no coding agent signed in, Simple's New goal form keeps its simple groups and says the AI isn't signed in yet, with a link to sign in. Before, it showed the whole Expert form
+- fix: ⚙ menu: Schedules is 定时运行 in Chinese
+- fix: `goalyx serve` shuts down cleanly on SIGHUP (a closed terminal), so the app previews it started stop with it instead of holding their ports
+
+## 4.14.1 — 2026-12-15
+
+**Previews of Astro projects start again, and a result already applied to its project folder can still be delivered as a pull request.**
+
+- fix: Astro 7.5 and later sent `astro dev` and `astro preview` to the background when a coding agent ran them. The preview then failed with "exited with code 0", or with "Another astro dev server is already running" when a Worker's dev server had been left behind. Sessions and previews now keep Astro in the foreground
+- fix: A goal whose result was applied to its project folder (always so for a folder Goalyx made) can be delivered with **Open a PR** into a new GitHub repository. The repository's base branch starts where the goal's work began, so the pull request holds the work instead of failing with "No commits between"
+
+## 4.14.0 — 2026-12-15
+
+**The install assistant installs skills and MCP servers for every coding agent on the computer, and Expert's New goal form opens without a fold.**
+
+- feat: **Skills and MCP servers in the install assistant.** Choose has a second list. One press of Install brings Development workflow, Workflow suite, Less code, Web app testing and the Context7 and Playwright MCP servers. Design skills, Media skills, 3D models, More skills, Exa, Brave Search and REA are under Customise. Each one installs for every coding agent on the computer, and a server that needs a key asks for it in its row (ADR-0192)
+- feat: **Expert's New goal form opens without a fold.** There is no More options and there are no numbered steps: the box, the menu and every card are shown, as in Simple, and the Simple | Expert switch is in the page's header. The view card is now *How Goalyx works on it*. An install where no one chose a view opens in Simple (ADR-0190)
+- feat: **A template is read before it is used.** On the New goal form a template opens its preview first (Filled in or With blanks, and what it brings), with **Use this template** (ADR-0191)
+- fix: Skills install and update through the proxy Goalyx was given, whether typed in Settings or found in the shell or macOS, as the tools already did
+- fix: On an Apple silicon Mac, Setup passes over an Intel Homebrew left in /usr/local. gh, Node.js, Codex and Antigravity use their own installers instead
+- fix: A goal that named no view keeps the configured TDD when Fast mode goes off or Review & fix runs
+
+## 4.13.0 — 2026-12-15
+
+**A command check can be given more time, and two causes of sessions dying while their checks ran are fixed.**
+
+- feat: **Give a check more time.** A command check's window has **Change time limit** beside its limit, 1 to 180 minutes. The new limit holds for every check of the goal that runs the same command, a milestone script's recording and repair included. A *Retries exhausted* item whose Must command check ran out of time names it and offers **Give it more time and retry**. A timeout is still a failure, and Goalyx never raises a limit on its own (ADR-0188)
+- fix: Claude Code gets its prompt on stdin instead of in its command line, where a project's own `pgrep -f` or `pkill -f` could match the task's words and kill the session. A session ended by a signal from outside Goalyx now says which one
+- fix: A command check cut at its time limit, or stopped, also ends what it started in process groups of its own, such as a test runner's web server, so they no longer run on and slow down the next checks. On a computer without `ps` the check is still stopped
+- fix: A very large prompt to a coding agent that exits before reading it no longer leaves a stray error behind
+
+## 4.12.1 — 2026-12-15
+
+- The New goal form in Simple view shows its four groups open, in plain words: the kind (with a few templates), pictures and files, where the result goes, and the spending limit as Auto, Small or Bigger. A note beside the menu says which button to press, and the Simple | Expert switch sits at the top of the page (ADR-0189).
+- Picking a kind of goal no longer switches the New goal form to Simple.
+- The Goals page puts the box first and the counts at the head of the list; a goal that needs you is no longer also counted as finished.
+- The templates' gallery, preview, inputs and Write it with AI are in Chinese too.
+
+## 4.12.0 — 2026-12-14
+
+**Cloud computers: a Goalyx on a Linux server that stays on, for the whole team or for one person, so goals keep working while your own computer is off.**
+
+- feat: **Team cloud computer.** A Goalyx on a server the team brings, which we set up with you: the team page's **Cloud computers** tab gives the pairing code. Every member makes goals on it from the cloud's web app and sees them all; a goal there starts from a repository; its administrators look after the machine. It needs the **Cloud computer** add-on on the licence
+- feat: **Relocate a goal** to a cloud computer and bring it back, in one step: **⋯ → Relocate to a cloud computer…** on the goal's page. It travels sealed end to end through the cloud. While it travels, both goal lists mark it **relocating to …** and it takes no other change
+- feat: **A monthly cap for each member** on a team cloud computer, and one for **Every other member**. At 80% the member and the administrators are told; at the cap the member's goals pause gently until the cap is raised or the month turns
+- feat: **Personal cloud computer.** One of your computers, on a server of your own, signed in with your own accounts: the team page's **Computers** tab gives its pairing code. A goal is relocated to it as to a team one
+- feat: **Settings sync** (**Settings → Personal cloud computer**) copies your settings and keys, templates and themes, API key accounts, the settings files of Claude Code and Codex, and the skills from the catalog to your personal cloud computer, one way, each time you ask. The first time takes a one-time code from `goalyx sync code` on its terminal. Goals and sign-ins never travel
+- change: The passkey prompts also say a passkey can be confirmed on the computer's terminal with `goalyx cloud passkey confirm <code>`
+- change: The cloud now counts, for each team and day, how many requests went through to its computers and how many bytes, never what they carried (the guide's *What leaves your computer*)
+- docs: A new guide page, **Cloud computers**, in English and 中文
+
+## 4.11.0 — 2026-12-14
+
+**Goalyx is installed from the Mac app, a licence is arranged with sales, and a large file passes through the cloud without being held in memory.**
+
+- change: The way to install Goalyx is the Mac app: open the `.dmg`, drag Goalyx to Applications and open it; the install assistant does the rest. The README and the docs describe only that, with `goalyx uninstall` and `goalyx restore` for taking it off and bringing saved data back
+- feat: The install assistant's licence step says how a licence is arranged: contact sales on www.goalyx.ai, and once it is agreed you are sent a key to enter there. The line for team members and their pairing code is as before
+- fix: A file sent through the cloud, in either direction, now waits while the connection still holds more than 2 MB unsent, so a slow link no longer makes Goalyx or the cloud hold a whole large file in memory. A browser that gives up, or a computer that goes away, still stops it at once
+- fix: Stopping Goalyx for an update or an uninstall waits up to a minute for it to end, and no longer takes its own slow shutdown for another Goalyx
+- fix: The note an uninstall leaves in the saved folder names only what works today: quit Goalyx, then `goalyx restore <folder>`
+- docs: ADR-0176, and ADR-0137 amended: a relayed body is paced both ways
+
+## 4.10.0 — 2026-12-14
+
+**A new install is walked through by an install assistant, and Goalyx can be uninstalled with its data saved to a folder you choose, then restored here or on another computer.**
+
+- feat: A fresh install opens the install assistant: Welcome and language, Licence, Choose, Install, Sign in, Done. Choose offers one recommended set (Claude Code, the required tools, markitdown, Chromium); Customise adds Codex, Antigravity, ffmpeg and Docker. Docker is no longer installed by default
+- feat: Each tool installs in its own row. A row that fails says why in one sentence and offers Retry and Details (the full log and the command to run by hand); the others go on. Licence and sign-in can wait, with what that means said plainly; Git and one coding agent are needed for Done
+- feat: On a Mac, Goalyx.app puts itself into Applications and shows the assistant in its own window, with no browser tab. Closing the window mid-way lets the installs finish; the menu bar's Continue Setup… brings it back, and Install Assistant… opens it again later. On Linux the same steps are a web page at the first open
+- feat: Installs and updates use the computer's proxy (macOS's network settings or your login shell's proxy variables), or one typed as Proxy under Settings → Engine (install). The assistant tests the download sources before installing and names the one that fails
+- feat: One install at a time on this computer: Setup, the assistant and the tools a goal's check or preview installs wait their turn, across Goalyx processes too
+- feat: `goalyx uninstall` (and `install.sh uninstall`) asks what happens to the data: move it to a folder you choose (the default: a complete copy, read back from the disk and checked before the original is deleted), leave it in place, or delete it (asked twice). Goals at work are paused first, the licence's place is given back, and the last lines say what was removed, what was kept and where the data is. Repositories and the coding agents' own settings and sign-ins are never touched
+- feat: `goalyx restore <folder>` (or `install.sh --restore <folder>`) brings saved data back, on the same computer or another one; `--map OLD=NEW` points goals at project folders that moved. A goal's worktree is linked again at the first start
+- feat: The .dmg opens as a laid-out window that says how to open Goalyx the first time (Open Anyway in Privacy & Security), and each release's notes say it too
+- fix: Docker's installer runs only from a download signed by Docker Inc, and a Docker install that is stopped no longer leaves its 600 MB download or its disk image behind
+- fix: When a proxy found on the computer breaks the connection (a recording proxy, or one that rewrites certificates), the update check tries once direct
+- fix: `goalyx playwright install chromium` works again from the installed command
+- fix: Memory's database folder follows `PG0_HOME` when it is set
+- fix: `goalyx import --map` and `goalyx repath` take whole folders only; `goalyx repath / X` no longer makes the history unreadable
+- docs: The install assistant, uninstalling and restoring in the guide, in English and Chinese, and ADR-0172 to ADR-0175
+
+## 4.9.0 — 2026-12-14
+
+**First cut: one sentence, and the work starts at once. And a new install opens in the Simple view, which says things plainly.**
+
+- feat: First cut. Write what you want in the box on the Goals page or under New goal (one sentence is enough) and press First cut: the work starts at once, with no questions, no plan to approve and no reviews, within the Auto budget ($3 and 30 minutes). Think it through first is the full flow, as before
+- feat: The project folder is optional. Without one, Goalyx makes a new project folder where you told it new projects go (it asks once) and the result lands there by itself
+- feat: A first cut's result is marked First cut · not reviewed. Decided for you lists what the agent chose where your words left it open, and Change this on any of them adjusts the result
+- feat: Review & fix runs the reviews and checks on a first cut, fixes what they find and writes its documents, for up to about $10 and 45 minutes more. The mark goes once the review passes, or once you accept the result
+- feat: Apply to my project brings a first cut's result into your project folder. It refuses while the folder has uncommitted changes or a file of yours stands where the result would write, and it writes over nothing
+- feat: `goalyx go "<sentence>"` starts a first cut from the command line, in the current folder
+- feat: Adjust the result is no longer a beta feature: every finished goal has it
+- feat: A web page with nothing to build (an index.html at the top and no start script) now has a preview
+- feat: The Simple view. A new install opens its goals in Simple; an install from before keeps the view it had. Simple names the five stages Understand, Plan, Build, Check and Hand over, says "waiting for you", "stuck" and "limit reached", and leaves out what you cannot act on: the branch, workflow and pace chips, the goal id, the workspace details. Expert is unchanged
+- feat: Switching Simple | Expert on a goal's page or its Brief also makes that the view new goals open in
+- feat: The New goal form in Simple shows four groups under More options: the project folder, the kind and template, attachments and references, and the spending limit. Expert shows everything, as before
+- feat: The top bar, the Goals list and Setup are shown in Chinese. In the Simple view, Chinese says 目标, 计划 and 待处理 for goal, Brief and Inbox
+- feat: In Simple, tests are suggested rather than required, as before. Switch the New goal form to Expert for the TDD setting in Settings, now named "TDD for new goals"
+- docs: First cut and the Simple view in the guide, in English and Chinese, with new pictures, and ADR-0170 and ADR-0171
+
+## 4.8.0 — 2026-12-13
+
+**Share a goal's preview or its files with someone outside the team: a link and a password, for 1, 7 or 30 days.**
+
+- feat: On a team's computer, a goal's overview has a Shared outside the team card. The computer's owner picks a running preview app, or the goal's files, and how long; Goalyx makes a link and a password to send on. Anyone with both opens it in a browser, through the team's cloud, while this computer is on and Goalyx runs. The card appears once the team's cloud serves Shares
+- feat: A shared preview works as it does on this computer: its pages, forms and sign-ins. Live updates (hot reload, WebSockets) do not pass. The goal's files open one by one, or as a site when there is an index.html
+- feat: Every member sees each Share with its link and password, and may withdraw it; the link stops at once. A computer serves 10 at most. A shared preview is not stopped for being idle while its Share lasts
+- feat: The CAD Viewer and the Editor are never shared: they open this computer's files
+- feat: An approval or answer given in the cloud for a computer that is away now waits a day for it; one not carried out by then expires, says so, and offers its buttons again
+- fix: Setup says where a member's pairing code comes from: Team → Computers on the team's web app, a code of their own, not the team key
+- docs: Sharing outside the team in the guide, in English and Chinese, and ADR-0169
+
+## 4.7.1 — 2026-12-11
+
+**Dictation's Local engine uses the model you installed, and Settings → Dictation shows what it hears.**
+
+- fix: With no model chosen, Local used the one recommended for your languages even when another was installed: installing SenseVoice with English ticked left the microphone asking for Parakeet v3. While the recommended model is not installed, Local now uses an installed one that hears your languages, and Settings shows that one in use
+- feat: The languages the model in use cannot hear are greyed, and a ticked one it cannot hear gets a line naming the model that hears every language ticked. Your ticks stay as they were
+- feat: The Model beside Who tidies is a list of that agent's models, as in Models & limits, with its Write with AI model first and Another model id… for one typed. Changing the agent clears the model
+- fix: Two changes made in one click on the Settings page both stay
+
+## 4.7.0 — 2026-12-11
+
+**Voice dictation, a licensed add-on: talk into a text field of Goalyx, and what goes in is clear writing.**
+
+- feat: Goalyx Dictation is an add-on on the licence, beside Goalyx Office; Settings → Licence lists it under Add-ons. Without it no microphone shows anywhere
+- feat: A microphone and a wand by the focused text field of Goalyx's pages: a goal's description, a Conversation reply, an Inbox or interview answer, a title. Never by keys, passwords, links, numbers, search or code. On this computer, on another device over the tailnet, and in Goalyx Office. Click it, or hold right ⌥ (right Alt) on its own; Esc stops and puts nothing in; ten minutes at most
+- feat: The words as said go in greyed at once. Goalyx's rules take out the ums, the repeats and the slips you corrected, then Tidy with AI writes them for the field (paragraphs and lists, a short reply, a title) in the language you spoke, usually within two seconds. Show original puts back the words as said. A tidy that adds a number, a link or a name you did not say is refused, and the rules' text goes in
+- feat: Voice commands, with the wand or right ⌥ + ⇧: "make it shorter", "turn it into a list", "write a reply saying Friday works". A command acts on the selection, the whole field, or writes new text from what the page is about
+- feat: Settings → Dictation chooses the speech engine. Local is the default: it runs on this computer for free, with Parakeet v3, SenseVoice or Whisper turbo from sherpa-onnx, downloaded only when you press Install and checked before use. Or a cloud engine with your own key: OpenAI, Groq or another OpenAI-compatible endpoint, ElevenLabs, Gemini, Deepgram (a new key in Tools & keys). Each card shows its price per minute, how the service handles audio, and a Test
+- feat: Settings → Dictation also holds the languages you speak, the hold key, Tidy with AI and who tidies, and Your words: names and terms to spell right, with the current goal's own added by Goalyx. It lists the last 20 texts, with Copy and Clear all. Audio is never kept
+- feat: Usage and Reports show dictation's model runs as dictation; a cloud engine's minutes stay out of an account's usage windows
+- docs: a Dictation page in the guide, in English and Chinese, and ADR-0165 to ADR-0167
+
+## 4.6.3 — 2026-12-08
+
+- fix(engine): Revise with answers has up to twenty minutes, as Clarify has, instead of the five minutes of a one-task draft: a revision that rewrites a large Brief is no longer cut off just before its answer, which the page reported as "the draft session did not return a usable proposal". A draft or Revise that does run out of time, turns or budget now says which
+- fix(web): On the Brief page, a change made while the page was reloading the goal (a Revise or Second opinion proposal applied, a note added) is no longer replaced by the saved Brief when the reload lands, which left Save edits on with the change gone
+- docs: the guide in English and Chinese: how long a Revise may take, and what the card says when one could not finish
+
+## 4.6.2 — 2026-12-08
+
+- fix(preview): A preview start installs the packages again when a task changed them since they were installed (package.json or a lockfile newer than node_modules), so an app no longer dies with Cannot find module after a task added a package. An install that found nothing to change is not run again at the next start
+- fix(preview): An app that stops right after it starts because a command such as Bun is not on this computer, or a package is not installed, gets it installed (the command with Setup's installer) and is started once more; pressing Stop meanwhile keeps it stopped. An install by a package manager this computer lacks (bun install without Bun) installs it first
+- docs: the guide in English and Chinese, and ADR-0164: a preview installs what its apps lack
+
+## 4.6.1 — 2026-12-08
+
+- fix(engine): A check or a milestone recording that finds something missing on this computer installs it and runs again, instead of failing: Bun, Node.js, uv, the GitHub CLI or ffmpeg (with Setup's installers), the repository's packages as its lockfile has them, or a milestone script's Chromium. A recording installs the goal's packages before every run, so a package a later task added (Cannot find module …) no longer fails it
+- fix(engine): A milestone script that could not load says why, such as the import that is not installed, instead of "the script has no tests"
+- feat(setup): goalyx setup and the installer install Bun on Intel and Apple silicon Macs and on Linux, for projects that run on it; the Setup page shows Bun for projects with an Install button
+- feat(web): A recording's script and runner log open in a window over the page, the log at its end where a failure is; ⌘-click or Ctrl-click still opens a tab
+- docs: the guide in English and Chinese, the install and CLI docs, and ADR-0163: a check installs what this computer lacks and runs once more
+
+## 4.6.0 — 2026-12-07
+
+- fix(engine): Every prompt names each design link of the goal, the ones typed in the description too, with what became of it, and says never to open one or call a design tool's MCP server: a task no longer stops halfway because a Figma MCP server is not allowed in goals
+- feat: A design link is checked when it arrives, on the New goal form a second after typing stops and on the goal page, and becomes a card for its tool (Figma, Claude, Ardot, Canva, Framer). The card says in one coloured word whether Goalyx can read it (Read, Needs you, Can't read) and what it holds or why not; What to do gives the reason, the steps and a button for each fix Goalyx can make (a Figma token, Pick frames, Upload an export, Go without this design)
+- feat: Goalyx reads a Figma frame itself, in the background, so Create never waits; a whole file asks you to pick the frames to build from, and an export uploaded on a card stands for its link
+- feat: The Brief has a Design links section, and Approve and run waits until each link is read, given as an export, or gone without; a goal Goalyx approves itself asks through a Request before its first task instead
+- feat: A public design page is photographed when its link arrives, at 1440 and 390 wide with its HTML: a shared Claude chat or published artifact (claude.ai/share/…, claude.ai/public/artifacts/…) and a published Figma site (*.figma.site). A page whose site asks the browser to prove it is a person says so, and offers an export instead
+- feat(cloud): The team cloud shows a Brief's design links, read only; any member who may approve can Go without a link, and the cloud holds the approval while a link is unresolved
+- docs(guide): Design links as cards, public pages, the Brief waiting for its links, and design links in the team cloud, in English and Chinese, with new pictures
+- docs(adr): ADR-0160 to ADR-0162: design links checked when they arrive, read by Goalyx and never opened by a session; reading Ardot recorded and deferred
+
+## 4.5.1 — 2026-12-07
+
+- fix(markitdown): Install built wheels only, so markitdown installs on an Intel Mac: cryptography 49 and later ship no Intel Mac build, and building it from source needed Rust
+
+## 4.5.0 — 2026-12-07
+
+- feat: A goal's Fast mode changes after it is created, until the goal is over: on the goal page (under Acceptance on the Overview), on the Brief, or with `goalyx goal set <id> --pace fast|thorough`. Attempts and reviews that start afterwards run at the new pace; turned off again, the goal gets back the TDD it had
+- feat: Delegated goals, and the approval of their Briefs, change until the Brief is approved. Before the planner starts the change simply holds; once it has started, Goalyx asks, then Clarify starts over with the setting and the Decisions you made so far
+- feat: A goal's repository folder changes until its Brief is approved (Change… beside the switches, or `goalyx goal set <id> --repo <path>`). Before Clarify made anything in the old folder the change simply holds; afterwards Clarify starts over in the new folder with your Decisions and interview answers, and the old progress folder goes to the Trash (never deleted) with its branch, unless a commit of yours is on it
+- feat(web): The New goal form speaks Chinese: its cards, the repository and companion folders, the budget, the Schedule… dialog, the interview depths and Follows
+- docs(guide): Changing Fast mode, Delegated goals and the folder after creating a goal (Your first goal, While it runs, Approving the Brief, FAQ), and the Chinese first-goal guide names the form's controls by their Chinese labels
+
+## 4.4.3 — 2026-12-07
+
+- feat(web): The Disclosure card stays short however much the agents said: one row per task with how many lines it has in each list; a row opens the task's lines in a window, and the arrows (or ← and →) step through the other tasks
+- feat(web): The Disclosure card moves under Skills on the Overview, so the goal, its review and the cards after them are no longer pushed down by it
+- docs(guide): The Disclosure card under Skills, its rows and its window, with a picture of the window
+
+## 4.4.2 — 2026-12-07
+
+- fix(web): A member handed the team key is told it is the owner's alone, and where the pairing code for their own computer comes from (Team → Computers in the cloud's web app)
+- fix(cloud): A team key's email refusals tell a member that a pairing code from Team → Computers pairs their computer
+- fix(cloud): A new member is told how to pair their computer: in the invitation mail, and by the page joining opens (Team → Computers)
+- docs(guide): A member pairs with a code and never the team key, as the invitation, the join page and the licence field now say
+
+## 4.4.1 — 2026-12-07
+
+- fix(setup): An Intel Mac installs nothing through Homebrew, which builds nothing for Intel Macs since its 7.0: the GitHub CLI, Node.js, Codex and Antigravity come from their own downloads, ffmpeg and ffprobe from evermeet.cx, so Setup no longer compiles them from source for an hour or more
+- fix(install): Get Docker Desktop without installing Homebrew, whose installer refuses Intel Macs: Docker's own disk image for this Mac's chip, unless an Apple silicon Mac already has Homebrew
+- docs: ADR-0157, and the guide's Setup page says how the Install buttons work on an Intel Mac
+- docs(credits): FFmpeg on an Intel Mac comes from evermeet.cx's static build
+
+## 4.4.0 — 2026-12-06
+
+- fix(escalation): Refuse an answer the engine would refuse before recording it
+- fix(usage): Mark the token-renewing /usage run as Goalyx's session
+- fix(office): Refuse Install while Office is installed
+- fix(office): Stop an Office download past its size, and fetch only http(s)
+- fix(office): Hand Office the address Goalyx's server is bound at
+- fix(web): Show a licence without add-ons from an older Instance
+- fix(office): Look for a newer Office once the kept licence is read
+- fix(office): Release the app token and tailnet port when Office crashes
+- fix(office): Serve Office on the tailnet only while Goalyx is served there
+- fix(test): Let the env guard tell a list of names from a read
+- fix(memory): Read the crash log line as the Hindsight server: <what happened>
+- fix(office): Read the crash log line as Goalyx Office: <what happened>
+- feat(cloud): Hand each Goalyx the newest Office build its version can run
+- docs(office): Goalyx Office in the guide, CONTEXT and ADR-0155
+- feat(web): Settings → Office and the header's Office button
+- feat(office): Office's state, Install, Update and Remove over HTTP
+- feat(office): Run Goalyx Office beside Goalyx
+- feat(office): Install and update Goalyx Office from the licence service
+- docs(cloud): How Goalyx Office's builds are handed out and uploaded
+- feat(cloud): Hand Goalyx Office's latest build to a licence that carries the add-on
+- refactor(cloud): Find a licence by its key, or a paired computer by its device token, in one place each
+- feat(licence): The contract for fetching Goalyx Office's build from the licence service
+- fix(licence): The signed entitlement goes to an app token only
+- docs: Add-on in the glossary, and ADR-0154 accepted
+- docs(guide): Settings → Licence names the add-ons a licence carries
+- docs: App token in the glossary, ADR-0156 accepted
+- feat(cloud): the console ticks a licence's add-ons and the service signs them
+- feat(access): App tokens, held to the Office line while Access is on
+- feat(licence): GET /api/licence/entitlement gives the signed entitlement held
+- feat(web): Settings → Licence lists the add-ons under the early features
+- feat(licence): the entitlement and GET /api/licence carry add-ons
+- feat(engine): Every session carries GOALYX_SESSION, the goal's id or goalyx
+- docs: The Office line includes the folder picker a new goal needs
+- docs(adr): ADR-0154 to ADR-0156 for Goalyx Office, proposed
+- docs(prd): Goalyx Office as a licensed add-on, settled with the maintainer
+
+## 4.3.0 — 2026-12-06
+
+**A tidier team web app, and Settings without what you do not need.**
+
+- **The team's Goals can be filtered by computer.** **Filter by computer** sits under the title whenever there are goals, with each computer's online dot and goal count.
+  - **Working** and **Finished** show 20 goals a page, with previous and next under each board.
+  - The filter and the pages stay in the address, so a refresh or the back button keeps them.
+- **The team page is in tabs.**
+  - **Members**: seats, invitations and inviting.
+  - **Computers**: pairing a computer, then the list.
+  - **Connected apps**: the team's MCP address, now with a copy button, and the design recipient.
+  - **You**, **The team** and **This device** sit at the top on the right.
+- **Who is signed in shows in the top bar.** Your initial and your name open a menu with your email, the team switch when you belong to more than one team, and **Sign out**. A phone shows the initial alone.
+- **Access leaves Settings while nobody holds a token.** One person on their own computer and tailnet needs no lock, and a team signs in to its cloud. For a tailnet or a LAN you share, turn it on with `goalyx access add <name>`, or open `/settings#access`. Once someone holds a token, the section is listed again.
+
+**Also**
+
+- A copy button says "copied" once the text is on the clipboard.
+- Menu rows are 44px tall on a touch screen.
+
+## 4.2.0 — 2026-12-05
+
+**Design links: build a goal from a Figma or Claude design, and hear when the design changes.**
+
+- **A Figma link becomes the goal's design.** Save a Figma personal access token under Settings → Tools & keys → Figma. A Figma link on the New goal form then becomes a snapshot of the design:
+  - each frame as a picture at 2x, with its sizes, colours and type;
+  - the images and icons the frames use.
+
+  The link can point at a frame, a page, or the whole file, where you pick the frames. The coding sessions build from the snapshot and never open Figma.
+- **When the design changes, the goal hears of it.** Goalyx watches the Figma files that goals were built from, every 5 minutes by default.
+  - A change counts when a frame is newly marked Ready for dev, or a newer named version arrives, and it differs from the goal's version. Ordinary edits count for nothing.
+  - It arrives in the Inbox as a **Design update**: both versions side by side, the frames that changed, and an estimate.
+  - **Apply** re-runs Clarify while the Brief is waiting, or adjusts a finished goal. **Ignore** closes it.
+- **Goalyx's own MCP server.** Claude Code, Codex or Claude Desktop can hand Goalyx a design and start a goal from it, send a goal a new version of its design, or ask how goals stand. Add it with one click under Settings → Tools & keys → Goalyx MCP. A goal's own sessions never reach it, and it cannot approve anything or spend money.
+- **On a team, connect claude.ai or Figma to the team's cloud** as a custom connector, signed in with your Goalyx account.
+  - A design sent from there goes to the computer the owner picked as the team's design recipient.
+  - The owner's own design starts a goal. A member's design waits in the owner's **Design inbox**.
+  - If the Figma token may also write webhooks, Figma tells the team about a new version right away.
+- **Renew the Figma token in time.** A Figma token lasts 90 days at most. Goalyx keeps the day it expires, and from 7 days before, reminds whoever may renew it: a banner at the top of each page, and a dot on the ⚙ menu that stays until the token is renewed.
+
+**Also**
+
+- Escape closes a dialog, and focus goes back to where it was.
+- Signing in to the team's web app no longer forwards you to another site.
+- In Chinese, "worker" stays "worker", and judgement calls read 自行判断.
+
+## 4.1.0 — 2026-12-05
+
+**Teams: a few people answer for each other's goals, from a browser or a phone.** Every goal still runs on the computer that made it.
+
+- **A team licence** is entered once, by the team's owner, with their email: this makes the team in Goalyx's cloud and pairs that computer. Members pair their own computers with a one-time **pairing code** from the team page. A seat is a person, however many computers they pair.
+- **At <https://app.goalyx.ai>** members sign in with a link sent by email and see every goal of every paired computer: an Inbox of what needs someone, the Goals, and the Briefs and interviews to answer. A computer's own pages open through the cloud while it is online. An answer given while a computer is offline waits and reaches it once, when it is back.
+- **What the cloud keeps** is what those pages show, without the computer's file paths and with secrets taken out. Every member answers and approves; starting a goal on a computer, a deploy or a delivery is for that computer's owner; and a change to the computer itself (its settings, accounts, folders, updates) also asks for a **passkey** confirmed on that computer, good for 30 minutes.
+- **Notifications on your phone**, the same as Telegram's and Discord's, from the web app (on an iPhone, add it to the Home Screen first).
+- **Leave a team, hand it over, remove a member or unpair a computer** from Settings → Licence and the team page. The guide's new page, **Working as a team**, walks through all of it.
+- **A solo licence works exactly as before**: nothing but the licence check leaves the computer.
+
+**API keys as accounts.**
+
+- Where the licence allows it (**Connects by** in Settings → Licence), add an Anthropic API key to Claude Code, or an OpenAI key to Codex, under **Accounts**. A key may bring its own endpoint (OpenRouter, a LiteLLM, a provider's Anthropic-compatible API), with a model for each tier and a price for each model.
+- Goalyx prices a key's sessions and stops them at the goal's budget. Each key shows what it spent today, in 7 days and this month, and takes a monthly cap. The Budget & time card tells what was billed by use apart from the subscriptions' equivalent.
+- A key is used after the subscriptions only when **Fallback after subscriptions** is ticked. A key out of credit rests until it is topped up.
+- A licence issued before this version connects by subscription sign-in. Ask whoever issued yours to add API keys to it.
+
+**Also**
+
+- **Chinese.** Settings → Appearance → Language (or the guide's switch) shows Goalyx in Chinese. The pages a phone uses come first: the Inbox, the Brief and interview, the goal page, Settings → Licence and Cloud, and the team's web app and its mails. The other pages follow.
+- **Draft with AI, Revise, a Suggestion and the other calls that take minutes** now answer at once, and the page follows the goal until the result is there, so none of them times out.
+- `goalyx --version` and `goalyx -v` print the version.
+
+## 4.0.0 — 2026-12-04
+
+**Foundry is now Goalyx, and from this version it works only with a licence key.**
+
+- **Have your licence key at hand before you update.** After the update, enter it under **Settings → Licence**. Without a key Goalyx starts no new goal, and a goal that was at work when you updated waits until the key is entered. This is the first version that asks for a key; no 3.x does.
+- **The update moves everything to the new name by itself**: the app (`Goalyx.app`), the command (`goalyx`), the data folder, the home folder and the background service. Your goals, settings and history come along. Nothing is deleted: the old folders stay as the backup.
+  - On a Mac, Goalyx is a new app to macOS: starting at login is registered again, and folder permissions are asked for again.
+  - The `foundry` command and the `FOUNDRY_*` variables keep working until version 6, and each use says the new name.
+  - An added Claude account may ask you to sign in again on a Mac, on the **Accounts** page.
+- **A licence says which early features its holder may switch on** (the switches under Beta in Settings). One the licence does not allow is shown locked there.
+- **New installs** use `curl -fsSL https://raw.githubusercontent.com/louiskhenghao/goalyx-releases/main/install.sh | bash`. The releases, the user guide and the operator docs are at <https://github.com/louiskhenghao/goalyx-releases>.
+- A new mark and icon.
+- The guide has a page for people coming from 3.x, **Foundry is now Goalyx**: what moves, what stays as a backup, and the way back.
