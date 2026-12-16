@@ -1,5 +1,16 @@
 # Goalyx releases
 
+## 4.16.1 — 2026-12-16
+
+**The install assistant asks how Goalyx should look.**
+
+- feat: A new step, **How it looks (用法)**, between Sign in and Done offers the three views: **Business** (recommended: progress and results only), **Product** (a few more options) and **Developer** (every detail). The choice is saved like the switch at the top right, and it can be changed there any time.
+  - A fresh install starts on Business. Data moved from an earlier install keeps its own view.
+  - Opening the assistant again after setup skips the step.
+- feat: **Create your first goal** on the last step opens in the view you chose.
+
+Design record: ADR-0174 amendment.
+
 ## 4.16.0 — 2026-12-16
 
 - docs(develop): an upkeep runbook for releases, the secrets and the licence server
