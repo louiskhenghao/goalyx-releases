@@ -1,5 +1,32 @@
 # Goalyx releases
 
+## 4.17.0 — 2026-12-17
+
+**A Share serves a real build of the app, every goal says what kind of goal it is, and the Business view says its plan and results in plain words.**
+
+- feat: A Share of a preview app Goalyx can build gets a production server of its own, built in the background in its own folder and port, so a visitor gets the app as it will run, not the development server. Each Share says what it serves: being built, serving, not running, or failed with why and **Try again** for the owner. Shares made before a computer was paired again are let go at the next welcome.
+- feat: Every goal says what kind of goal it is (website, report, film, deck…): on its row of the Goals page, among its facts, on Business's rows and screens, and in the cloud.
+- feat: A goal of files shows what it made on its Overview: a **Result** card (**What it made** in Product) with its slides, pictures and report, and the PDFs, pages and tables written beside the report as links. A goal with no app to run has a **Workspace** card without a preview.
+- feat: A docs or research step's milestone lists the documents it wrote, up to 12, instead of failing with "nothing to run"; **Rerun** shows them on older ones. A milestone's files, a design version's pages and the self-check's screenshot open in a window over the page; ⌘ or Ctrl opens a tab.
+- feat: A step held by checks of its own that its revised plan made moot can drop them from its stop: the Inbox card's **Drop checks that no longer apply** and Business's **Remove a check** list the step's own must-pass checks, and the ones you tick go with the answer that sends it on. A dropped check never runs again, the final review no longer lists it, and the AI is told which ones went.
+- feat: The Developer pages say their words in Chinese: Settings, Agents, Extensions, Schedules, Reports, Accounts, Transfer, Usage and Learnings, with Memory, in the view's words (目标, 计划, 经验 in Business and Product).
+- fix: Business's plan page keeps what you change a moment after you stop: an answer, the look, a change you took. Leaving or reloading the page no longer loses it.
+- fix: Asking for a change on Business's plan page shows why the plan would change and two buttons, **Change the plan this way** or **Keep the plan as it is**, instead of a developer's list of changes.
+- fix: A change of the plan that you take also updates what it will do in plain sentences and its estimate, and drops the deliverables of work it removed, which had stayed as checks no step could pass.
+- fix: Business's plan page names the look read from your design in your language, asks to write the plan again from the design, and a design card Goalyx cannot read says why in one plain sentence.
+- fix: A Business result shows what was made: a deck's slides and a diagram's or figure's pages large and in reading order, a report as it reads, a very large picture once tapped, the newest look-over first.
+- fix: In Business and Product, what the AI decided for you, left out or could not check is written in plain words in the language of your goal, fix steps included.
+- fix: Business's look at the end says it is all made and to try each feature in the preview, and what your words there become is said by the plan's reason in your language.
+- fix: The style question above the look cards, and why a goal started from the local branch, are said in the page's language.
+- fix: Business names each step of a plan and of the progress in plain words in the goal's language, beside the step's short English title used for its commit.
+- fix: The goal's final review stops the goal's preview before each check, so a check that starts its own server on the app's port no longer fails, and it starts only once nothing of the goal is still landing.
+- fix: A Figma picture that keeps arriving on a slow line is no longer cut off at 120 seconds; it fails only when nothing arrives for 60 seconds.
+- fix: The README, Dossier and PRD are written again on goals whose stack set up skills of its own.
+- fix: A worker writing code such as `if (open === null)` into a file is no longer stopped as if it opened a desktop app.
+- fix: An artifact opened on its own never runs script with your session, and a clip the file preview opens plays.
+- fix: Settings → View no longer says Business is shown as Product.
+- fix: The New goal form says once, in the Repository card, why a folder cannot be used.
+
 ## 4.16.2 — 2026-12-16
 
 **A task whose checks only ran out of time after its Pre-check had passed now asks you after one attempt.**
