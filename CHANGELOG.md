@@ -1,5 +1,19 @@
 # Goalyx releases
 
+## 4.19.0 — 2026-12-17
+
+**What a goal made shows as a grid you can step through, a Share can send any kind of result, and what the AI pays picture and video services counts in the goal's cost.**
+
+- feat: A result of files (pictures, films, decks, diagram and figure pages, reports, other files) shows as a grid, one tile per thing made. A tile opens it large, and the arrows, the ←/→ keys or a swipe step through the whole result: a deck slide by slide, a figure closed then see-through, a film playing, a report read in full. The same grid shows in Business, Product and Developer.
+- feat: A picture or clip a later step changed shows as it is now, not as its milestone first copied it; a deck, page or report opens and downloads at its latest version too.
+- feat: An Auto goal shows what it actually made: the result once it made files, the preview once it has an app, both when both.
+- feat: A Share can send what the goal made, whatever its kind: the visitor gets a gallery of those things alone, pictures large, films playing, a deck's slides, a page running, a report as a page, and **Download all** as one .zip. Nothing else of the project is reachable.
+- feat: Business has **Share…** under **⋯**, and its window lists the goal's Shares with link, password and **Withdraw**.
+- feat: What the AI pays picture, video and voice services with your keys counts in the goal's cost and against its money limit, as the AI reports it after each step; the Budget & time card shows that part on a line of its own, and the plan's estimate includes it.
+- fix: A film made with HyperFrames or Motion studio cannot pass without that tool's own checks: every finished video file is measured, with its cover and contact sheets beside it, and three rounds of changes are logged, whoever chose the tool.
+- fix: Moving goals to another computer a second time brings the files an earlier move left out, for goals already there.
+- fix: Product says the plan taking shape, a plan written before the design was read, and a question still to answer in plain words, as its Chinese already did.
+
 ## 4.18.0 — 2026-12-17
 
 **A goal stops before its money limit instead of past it, a check that no longer fits can be dropped from anywhere, and the Help book is written anew in Chinese.**
