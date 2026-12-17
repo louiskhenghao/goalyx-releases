@@ -1,5 +1,21 @@
 # Goalyx releases
 
+## 4.18.0 — 2026-12-17
+
+**A goal stops before its money limit instead of past it, a check that no longer fits can be dropped from anywhere, and the Help book is written anew in Chinese.**
+
+- feat: The Help book is rewritten in Chinese for people who do not write code, in plain words, following one coffee chain, Little Kiln Coffee, through every kind of goal with the numbers of real runs. Help lists a page written in one language so far and opens it in that language; the English book follows.
+- feat: A check that no longer fits can be dropped from more places: the cloud's Inbox card, `goalyx answer --drop-check` (the names are listed by `goalyx escalations`), and the Conversation, whose hand-over to an open request can drop the checks of that step (**Drop the checks and go on**). A computer too old to drop checks says it must be updated first.
+- feat: A dropped check can be put back from the step's details (**Dropped checks**, **Put back**) until the step lands: it runs again at the next attempt, and the AI is told.
+- fix: A goal starts a step only while what is left of its money limit pays for it and for the steps already at work, so it stops below its limit instead of past it by the steps it had started. Its card says **Stopped before the limit** and what is left, with the same **Double the limit and go on**.
+- fix: A research step is estimated at what research steps cost in real runs ($9 a step that searches the web, until this computer has done some research of its own), so a research plan's estimate and its Auto limit are no longer far too low.
+- fix: The Learnings written after a goal read when each step really ran, for how long and at what cost, and judge parallel work, time and cost by that, not by the shape of the plan.
+- fix: Product and the Inbox name each step by its plain title in the goal's language, and the steps Goalyx adds itself (fixes, merges, final-review fixes) get one too.
+- fix: A goal stopped at its limit says it reached the goal's limit, not one you set; while a step is still at work it says nothing new starts and that step still adds to the cost, never that it is spending nothing.
+- fix: Usage reset times and how long a session ran are said in the page's language.
+- fix: An update download whose connection drops goes on from where it stopped, five tries in all, says how far it got every half minute, and the update dialog can be closed while it runs.
+- fix: The "?" links open the guide's reference pages, and a link to a section lands on its heading even while the pictures above it load.
+
 ## 4.17.0 — 2026-12-17
 
 **A Share serves a real build of the app, every goal says what kind of goal it is, and the Business view says its plan and results in plain words.**
