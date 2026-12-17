@@ -1,5 +1,12 @@
 # Goalyx releases
 
+## 4.19.1 — 2026-12-17
+
+**A PDF or any other file of a result now shows inside its window, and the user guide is complete in English too.**
+
+- fix: In a result's window, a PDF opens in the browser's reader, text such as a CSV is listed line by line, and a file that cannot be shown says so, each with **Download** under it. Before, the window showed only the file's kind, and its **Open** link opened a second window behind it.
+- docs: The English user guide is rewritten for people who do not write code, as the Chinese one was: plain words, the Little Kiln Coffee shop throughout, and every example really made once, with its time and cost.
+
 ## 4.19.0 — 2026-12-17
 
 **What a goal made shows as a grid you can step through, a Share can send any kind of result, and what the AI pays picture and video services counts in the goal's cost.**
