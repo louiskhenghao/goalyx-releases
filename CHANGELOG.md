@@ -1,5 +1,64 @@
 # Goalyx releases
 
+## 4.21.0 — 2026-12-21
+
+- fix(intent-check): a slip the reading names that works against the Why is a gap too
+- fix(regress): the regression set no longer counts the Documenter's README update as a stray change
+- fix(memory): the Memory server runs Claude Code's sonnet alias, not Hindsight's retired dated default
+- docs(adr): ADR-0209 and ADR-0211 are built, and the index says so
+- test: the hand-off tests name their asker Mei, the demo's own, like the rest of the hand-off's examples
+- docs: ADR-0211 step 2 built, CONTEXT drops its planned lines
+- docs(guide): handing interview questions to a team member from the cloud
+- feat(notify): an Intent check someone else asked for is pushed to the goal's Business holder
+- feat(web): the team's cloud pages ask the interview group by group, and its Inbox lists what waits for each member
+- feat(cloud): the team's Inbox and Goals say which interview groups wait for each member
+- fix(preview): hold a chosen port until its app runs on it, so two previews starting together never share one
+- feat(notify): a push to the member an interview group is handed to, and again when a later round asks it
+- feat(cloud): members hand interview groups on, leave them to the AI and answer only their own from the cloud
+- feat(cloud): a team's computers know its members, and hand interview questions to them
+- docs: Check against the goal in the result guide, the Intent check no longer planned, ADR-0210 as built
+- chore(demo): the guide's finished landing page carries an Intent check reading, and its result pictures show it
+- feat(cloud): mirror whom each interview group is handed to and how each was answered
+- docs(adr): ADR-0209 names the sessions that receive the Why as built: not the Task reviewer or the Merger
+- docs: CONTEXT.md and ADR-0211 say what step 1 of handing a perspective built
+- docs(guide): handing interview questions to a colleague, with the demo's seed and its pictures
+- fix(web): keep a perspective heading as it was when there is no one to hand to, and name the asker of a goal that names no one
+- feat: Decisions and the goal's events name who answered a handed interview group
+- feat(web): hand an interview group to a colleague from the round, and show what waits for them in the Inbox
+- feat(web): Check against the goal on a finished result, its reading and Fix these in all three views
+- feat(server): hand an interview group among the Access people and count the Inbox per person
+- feat(notify): chats answer only the interview groups handed to nobody, and list the others as waiting
+- feat(clarify): answer an interview round group by group, hand a group on, or let the AI decide it
+- feat(core): record an interview perspective handed to a colleague and its group answered apart
+- feat(server): POST /api/goals/:id/intent-check asks for an Intent check, and the goal view carries the latest reading
+- feat(engine): the Intent checker reads a finished result against the goal's Why when the person asks
+- feat(core): a goal.intent_checked event records an Intent check's reading of the result against the Why
+- feat(clarify): the Clarifier asks the business side until the end goal is clear, not three questions at most
+- docs(adr): ADR-0209 asks the Business side until the end goal is clear, with no cap of three
+- docs(context): the Brief's Why is no longer planned
+- docs(guide): the plan's Why card and the Why a First cut discloses, with retaken pictures
+- feat(web): a First cut shows what its agent took the goal to be for under Decided for you
+- feat(web): a Revise that changes the Why proposes it as an item to take
+- feat(web): the plan's first card says why the goal exists, in every view
+- docs(adr): ADR-0211's holder reads the Business answers so far, since the Why is written after the interview
+- docs(context): Perspective and the business-first round are no longer planned
+- docs(guide): describe the interview's three perspectives and impact lines
+- chore(demo): seed the interview rounds with perspectives and impact lines
+- feat(web): a round groups its questions under Business, Experience and Technical
+- feat(engine): a First cut's Worker discloses the Why it worked from
+- fix(regress): case budgets fit what a goal costs on 4.19.1
+- fix(regress): the regression set no longer counts what the Dossier commits as a stray change
+- feat(engine): sessions that receive the Decisions receive the Why above them
+- feat(engine): the Clarifier writes the Why and Revise proposes it
+- feat(notify): a chat question names its perspective and what its answer changes
+- feat(clarify): the Clarifier asks from three perspectives, the business first
+- feat(cloud): mirror a question's perspective and impact line
+- feat(clarify): an interview question carries its perspective and a plain impact line
+- feat(core): the Brief carries an optional Why
+- docs(adr): ADR-0211 lets the asker hand a perspective of the interview to a colleague
+- docs(adr): ADR-0210 adds an Intent check that reads a finished result against its Why when the person asks
+- docs(adr): ADR-0209 has Clarify ask from three perspectives, the business first, and gives the Brief a Why
+
 ## 4.20.0 — 2026-12-21
 
 **Goalyx can pick the coding agent for each part of a goal, and Codex's sessions now have a dollar figure.**
