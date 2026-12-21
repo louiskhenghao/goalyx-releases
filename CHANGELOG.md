@@ -1,5 +1,15 @@
 # Goalyx releases
 
+## 4.20.0 — 2026-12-21
+
+**Goalyx can pick the coding agent for each part of a goal, and Codex's sessions now have a dollar figure.**
+
+- feat: Auto assignment, an early feature every licence includes (Settings → Beta). Choose **Auto** instead of a coding agent on the New goal form, or `--provider auto` in the terminal, and Goalyx picks the coding agent of each task and each review by the Strengths in Settings → Models & limits: Strong, Able or Never for each coding agent, for planning, for review and for every kind of task. When two are rated the same, the one with more usage left goes first. Each coding agent runs on its own models.
+- feat: The Brief of an Auto assignment goal shows which coding agent each task is expected to run on, and lets you choose another for a task, or one for all the goal's reviews. A task's details say which coding agent it ran on and why.
+- feat: When the coding agent picked for a task cannot start, because a usage limit holds it or it is signed out, another one rated the same takes the task by itself; otherwise the task waits and the Inbox offers **Reassign** to the coding agents that can run, saying when one is rated lower. When a task's attempts run out, **Retry on another coding agent** gives it one more attempt on the one you choose. In the terminal: `goalyx escalations` lists them, `goalyx answer <id> retry_with_hint --provider <agent>` picks one.
+- feat: Settings → New goal defaults → **New goals use Auto assignment** makes every goal started without naming a coding agent an Auto assignment goal: from Business and Product, a First cut, the terminal, a schedule or the MCP server. The delegated goals of an Auto assignment goal use it too.
+- feat: A Codex session's dollars are estimated at OpenAI's API prices, shown with ≈, and count in the goal's cost and against its money limit, so a Codex goal can have a dollar limit too.
+
 ## 4.19.1 — 2026-12-17
 
 **A PDF or any other file of a result now shows inside its window, and the user guide is complete in English too.**
