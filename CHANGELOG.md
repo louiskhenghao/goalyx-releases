@@ -1,5 +1,15 @@
 # Goalyx releases
 
+## 4.22.0 — 2026-12-21
+
+**New projects make their own folder.** Set a projects folder in Settings → New goals and a goal no longer needs a folder picked: in the Business view each new goal opens a fresh folder there; the Product and Developer views offer Auto or Manual (pick a folder, as before) and remember your choice. A made folder starts as its own git repository.
+
+**Finished work goes to GitHub by itself.** With a delivery default set in Settings (for example "Open a PR and merge it"), a goal in a made folder creates its private GitHub repository when it finishes (an English name, even for a Chinese title), opens the pull request and merges it, and your folder's main follows. Adjust it after the merge and each new round arrives as its own pull request, named after what you asked. Not signed in to GitHub? The result stays in your folder and the goal page offers "Sign in and put it on GitHub".
+
+**Also new:** `goalyx go --new` starts a goal in a fresh folder from the command line; the install assistant gained a "New projects" step; the first-cut box remembers your GitHub choice from Settings.
+
+**Fixed:** "Stop now" pressed while a session was still starting no longer leaves that session running.
+
 ## 4.21.0 — 2026-12-21
 
 - fix(intent-check): a slip the reading names that works against the Why is a gap too
