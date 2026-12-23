@@ -1,5 +1,9 @@
 # Goalyx releases
 
+## 4.25.0 — 2026-12-23
+
+**A system's end-to-end checks can use the phone.** When one of a system's repositories is an Expo app and Maestro is installed (Setup → Maestro for phone tests), a check in the home that runs Maestro gets a phone with the app already open in Expo Go: an iPhone simulator or an Android emulator, shut down afterwards if Goalyx started it. Clarify knows how to write such a check, so a must check of what a person does on the phone becomes one. With no phone available, the check counts as not run and says why, and the final review asks you about it instead of spending a fix round on it.
+
 ## 4.24.0 — 2026-12-23
 
 **Previews of projects in other languages.** When the Brief names no command, Preview now starts the web server of a Django, FastAPI, Flask, ASP.NET, Spring Boot, Rust or Go project by itself, on Goalyx's port, and the preview card says which file it read. The planner is also told to write how to start any project that is not JavaScript.
