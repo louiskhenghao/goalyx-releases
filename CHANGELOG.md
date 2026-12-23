@@ -1,5 +1,19 @@
 # Goalyx releases
 
+## 4.26.1 — 2026-12-23
+
+**The result is one tab, Result**, in Business and Product. What each step showed comes first, with its pictures; **Open the preview**, at the bottom right, slides the app in over the page, at the width of a computer or a phone. In Business the buttons for what to do next are in one row at the top.
+
+**Questions are answered beside the conversation.** When Goalyx has questions, the conversation says how many, with an **Answer** button, and they open on a **Questions** tab on the right (over the page on a phone). What you have picked stays when you look at another tab.
+
+**Save to my folder** is now the one name in Business for putting the result into your own folder, with a line that says what it does. It used to be called Apply to my project in some places.
+
+**Product's Overview begins with the goal in figures**: tasks, checks passed, money and time.
+
+**Developer opens a milestone, the audit and Browser QA in a window**, so the page keeps its length.
+
+Also: long messages in the conversation show their first lines with Show more, the head of a goal is shorter on a phone, a folded list of goals keeps its sections with what waits for you first, a failed check is red only once the goal is over, and buttons on a phone are tall enough for a finger.
+
 ## 4.26.0 — 2026-12-23
 
 **Layout and Theme are two choices.** Settings → Appearance now has a Layout card and a Theme card. Layout says how a page is laid out, and each view remembers its own in this browser. Business has Stacked and Two panes, Product adds Three columns, and Developer keeps its pages as they were, with Side navigation as its other choice. Theme keeps the colours, and adds font, text size and spacing.
