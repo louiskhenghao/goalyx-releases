@@ -1,5 +1,21 @@
 # Goalyx releases
 
+## 4.26.0 — 2026-12-23
+
+**Layout and Theme are two choices.** Settings → Appearance now has a Layout card and a Theme card. Layout says how a page is laid out, and each view remembers its own in this browser. Business has Stacked and Two panes, Product adds Three columns, and Developer keeps its pages as they were, with Side navigation as its other choice. Theme keeps the colours, and adds font, text size and spacing.
+
+**A Business goal is a conversation, with the work beside it.** On the left: what you asked for, the questions, the plan and anything that waits for you, with its buttons right there. On the right: Plan, Tasks, Outputs and Result. The left side folds to a narrow rail, and the work area can be closed.
+
+**Lists open what you pick beside them.** Goals, Inbox, New goal and Settings show the list and the open item side by side in Business and Product. With no goal picked, the right side is where a new one starts. Longer lists load more as you ask.
+
+**Tasks as you like to see them.** Business shows them as steps, a list or a graph; Product as a list or a graph. Both say how many are done, in progress and failed. A task opened in Business gives a short account first, with the card to answer when it is stuck, and its full record is one press away.
+
+**The Conversation has left Beta** and is on in every view. If you had turned it off, it stays off. Settings → New goal defaults turns it on or off.
+
+**Think it through first is now the main way to start a goal**, with First cut beside it. Check against the goal asks before it starts, since it costs a short session.
+
+Also fixed: pages no longer jump when something arrives late, the Inbox keeps the item you are answering when a newer one comes in, and Escape closes two open dialogs one after the other.
+
 ## 4.25.0 — 2026-12-23
 
 **A system's end-to-end checks can use the phone.** When one of a system's repositories is an Expo app and Maestro is installed (Setup → Maestro for phone tests), a check in the home that runs Maestro gets a phone with the app already open in Expo Go: an iPhone simulator or an Android emulator, shut down afterwards if Goalyx started it. Clarify knows how to write such a check, so a must check of what a person does on the phone becomes one. With no phone available, the check counts as not run and says why, and the final review asks you about it instead of spending a fix round on it.
