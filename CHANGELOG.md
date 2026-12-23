@@ -1,5 +1,19 @@
 # Goalyx releases
 
+## 4.24.0 — 2026-12-23
+
+**Previews of projects in other languages.** When the Brief names no command, Preview now starts the web server of a Django, FastAPI, Flask, ASP.NET, Spring Boot, Rust or Go project by itself, on Goalyx's port, and the preview card says which file it read. The planner is also told to write how to start any project that is not JavaScript.
+
+**Plain HTML sites preview properly.** A site of plain `.html` files is served as files on the preview's port: every page, stylesheet and script as itself, and a missing page as a real 404. Before, a site whose start script named a port of its own did not open, and a site of several pages showed its home page behind every link.
+
+**Browse… beside every folder field.** The folder settings (New projects folder, the Engine section's folders), the New goal form's output folder and each companion folder now have **Browse…**, which opens Goalyx's folder window. The output folder's button works from another device and on Linux too.
+
+**Fixed:**
+- A task in **merging** no longer looks stuck: its Live log lists each check as it finishes, then the one running now with its time going on.
+- The Acceptance card groups checks under their task's title, and long names wrap instead of losing their end; a check's window names its task under the title.
+- A task's address can be copied: opening a task puts it in the page's address, so a reload or the link in a new tab opens the same task.
+- The Business view's "The preview did not open" shows the app's last lines under Details.
+
 ## 4.23.0 — 2026-12-23
 
 **Systems of several repositories.** A backend, a web app and a mobile app in separate repositories can now be one system. Its home repository keeps the shared decisions and specs, and its AGENTS.md lists the repositories. Make one with **Save as a system…** on the folder card (Developer view) or `goalyx system new`. A goal started in the home changes the repositories it needs, each as a part of its own:
