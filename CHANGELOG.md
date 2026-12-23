@@ -1,5 +1,29 @@
 # Goalyx releases
 
+## 4.23.0 — 2026-12-23
+
+**Systems of several repositories.** A backend, a web app and a mobile app in separate repositories can now be one system. Its home repository keeps the shared decisions and specs, and its AGENTS.md lists the repositories. Make one with **Save as a system…** on the folder card (Developer view) or `goalyx system new`. A goal started in the home changes the repositories it needs, each as a part of its own:
+- the interface between them is approved with the Brief and written down first;
+- each repository tests its own side of it;
+- the whole system starts for the end-to-end checks and the browser QA;
+- a problem found in one repository is fixed there.
+
+With "Open a PR and merge it", the parts merge in the order they were built, and the home goes last. A companion repository can also be given by its Git address, and a goal takes up to 20.
+
+**Expo apps tried on a phone.** Install Maestro from Setup (optional). The QA then tries an Expo app in Expo Go on an iPhone simulator or an Android emulator, as well as in the browser, with screenshots from the phone.
+
+**Extra usage is your choice.** A Claude account on the Accounts page has **Go on with extra usage when the plan's limit is used up**. It is off by default, so goals pause at the limit. Turned on, they carry on with the extra usage your Claude account allows, which is charged separately.
+
+**Also new:**
+- A folder's Memory bank is named by Hindsight's own `coding-agent.json`, so Goalyx and your terminal sessions share it.
+- A new template, "Gather a system's shared documents".
+
+**Fixed:**
+- Time spent waiting for a usage limit to reset no longer counts against a goal's time limit.
+- A delegated goal's budget now grows with the budget you approve.
+- Companion repositories now go with the automatic delivery and with Start over.
+- A system's preview no longer leaves a lockfile in a part's folder, where it stopped the cleanup.
+
 ## 4.22.0 — 2026-12-21
 
 **New projects make their own folder.** Set a projects folder in Settings → New goals and a goal no longer needs a folder picked: in the Business view each new goal opens a fresh folder there; the Product and Developer views offer Auto or Manual (pick a folder, as before) and remember your choice. A made folder starts as its own git repository.
