@@ -1,5 +1,27 @@
 # Goalyx releases
 
+## 4.27.0 — 2026-12-24
+
+**Preview opens every kind of app, not only websites.** Press Start on the preview and the result opens as what it is:
+- **An API** opens on its own docs page. One without a page gets a window to send it requests.
+- **A command-line tool** opens in a terminal on the page, with a field for its arguments.
+- **A phone app** is built and opened on an iPhone simulator or an Android emulator, live on the page, to tap and type on. iPhone apps need a Mac with Xcode; the Android emulator can be installed from Goalyx.
+- **A desktop program** opens with its window live on the page too. Goalyx asks for no Mac permission for it.
+
+**You see what it is doing until it is ready.** Installing, compiling and starting print into a live log, and Open appears only once the app answers. A long first build is waited for as long as it prints; ten silent minutes end it, with its last lines.
+
+**Projects in Java, .NET, Go, Rust, Python and more.** Goalyx finds every app a repository runs (a .sln, Maven, Gradle, Cargo or Go project) and lists them side by side. Java, .NET, Go and Rust are installed when an app needs them.
+
+**Open a preview from anywhere.** In a team, a goal's website or API opens from app.goalyx.ai through a link only its members can use. Members watch a phone or desktop program live; only the computer's owner uses it.
+
+**The checks fit the kind of app.** Milestones, the self-check and the QA at the end now ask an API, run a tool, and use a phone app or an Electron program itself. When the QA is on for an Electron program, it closes that program if you have it open, so save your work first.
+
+**Fixed:**
+- A preview you stop stays stopped. The Result tab started it again within seconds.
+- A preview whose project folder was deleted says so.
+
+Not tried yet: real Tauri, Flutter, React Native and .NET desktop programs, Electron on Linux, and Intel Macs.
+
 ## 4.26.1 — 2026-12-23
 
 **The result is one tab, Result**, in Business and Product. What each step showed comes first, with its pictures; **Open the preview**, at the bottom right, slides the app in over the page, at the width of a computer or a phone. In Business the buttons for what to do next are in one row at the top.
