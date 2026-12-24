@@ -1,5 +1,11 @@
 # Goalyx releases
 
+## 4.28.3 — 2026-12-24
+
+- Signing in to GitHub shows its one-time code and an Open GitHub button again. With a newer GitHub CLI (2.108) the window stayed at "Asking GitHub for a code…" and both were only in the folded output.
+- Every sign-in window (GitHub, Claude Code, Codex, Antigravity) now has the same look: the steps on top, the code with a Copy button, the page with an Open button.
+- Escape closes the sign-in windows of the coding agents.
+
 ## 4.28.2 — 2026-12-24
 
 **A second team is easier to start, and the Licence page no longer looks as if a key were missing.**
