@@ -1,5 +1,22 @@
 # Goalyx releases
 
+## 4.28.0 — 2026-12-24
+
+**The team's web page is easy to tell from your own Goalyx.** At its top left, app.goalyx.ai has a peach block with **Cloud** and your team's name, in every theme. The Goalyx on your computer says **This computer** and its name under the logo.
+
+**Goals on the web page opens the goal itself.** On a wide screen the first goal is open beside the list, with its stages, its tasks and what it has spent. You answer its questions right there, and the list says what each goal needs from you.
+
+**Sign in to the web page without waiting for an email.** Add a passkey once, then sign in with your fingerprint, your face or your device's PIN. The sign-in email now also carries six digits, for when you read it on another device.
+
+**Download Goalyx from the team's page.** The page now hands out Goalyx itself, then the pairing code. The link is also in your account menu and in the invitation email.
+
+**The team's owner can close the team.** Type its name to confirm. Every member gets an email, and the licence stays yours.
+
+**Moving a computer to another team asks first.** Goalyx names the team it leaves before a code or a key takes it to another one. On the command line, `--yes` answers for you. The team page shows which of your computers are in your other teams.
+
+**Fixed:**
+- Releasing one person's computer no longer disconnects others who use Goalyx on the same machine.
+
 ## 4.27.0 — 2026-12-24
 
 **Preview opens every kind of app, not only websites.** Press Start on the preview and the result opens as what it is:
