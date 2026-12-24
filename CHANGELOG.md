@@ -1,5 +1,17 @@
 # Goalyx releases
 
+## 4.28.2 — 2026-12-24
+
+**A second team is easier to start, and the Licence page no longer looks as if a key were missing.**
+
+- **Settings → Licence shows the key field only when you need one.** While your licence is active there is no empty box any more. To join a team or change the key, press **Join a team or change the key…** (on a team's computer, **Change team or key…**).
+- **Before a computer moves to another team, Goalyx says who will see its goals.** Everyone in the new team sees every goal on that computer, those made for the old team too. If two teams should not see each other's work, use a second computer.
+- **A team key can be entered on app.goalyx.ai.** You no longer need a computer to open a team, and no computer moves.
+  - Signed in: click your name at the top right and choose **Enter a team key…**.
+  - Not signed in: press **I have a team key**, and open the team from the link you are mailed.
+- **A new team can be opened from an email.** When your team licence is registered to your email, you are mailed “Your Goalyx team is ready”. Open its link and press **Open the team**: no key to type.
+- A second team of yours starts out numbered, such as “ann's team 2”, so that you can tell the two apart before you name it.
+
 ## 4.28.1 — 2026-12-24
 
 **A goal's page says at once what kind of goal it is.** In the Business and Product views the bar at the top starts with a picture and a word for the kind: a website or app, slides, a video and so on. The name has a line of its own, so a long one no longer squeezes the rest.
