@@ -1,5 +1,20 @@
 # Goalyx releases
 
+## 4.28.1 — 2026-12-24
+
+**A goal's page says at once what kind of goal it is.** In the Business and Product views the bar at the top starts with a picture and a word for the kind: a website or app, slides, a video and so on. The name has a line of its own, so a long one no longer squeezes the rest.
+
+**Business's Tasks opens with the whole picture.** First a card with what is being done now, or what came out of it. Under it are four figures: tasks, checks passed, cost and time.
+
+**The folded list of goals reaches every goal.** The last tile says how many more there are. Press it to see the next ones.
+
+**A tidier foot for the side column.** The view, usage, accounts and the menu stand on one row. A newer version has its own line above them.
+
+**Fixed:**
+- Selecting a folder: the row where you name a new folder stays in place while you scroll the list.
+- Checkboxes stand level with their words, on a phone too.
+- Moving from an earlier install: the card names the install it found, and with goals here it no longer picks one that has fewer goals or is another Goalyx running.
+
 ## 4.28.0 — 2026-12-24
 
 **The team's web page is easy to tell from your own Goalyx.** At its top left, app.goalyx.ai has a peach block with **Cloud** and your team's name, in every theme. The Goalyx on your computer says **This computer** and its name under the logo.
