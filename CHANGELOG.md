@@ -1,5 +1,34 @@
 # Goalyx releases
 
+## 4.28.5 — 2026-12-25
+
+**What waits for you is answered beside the conversation.** In the Business and Product views, a plan to read, a stuck task or a result to look at is now one short card in the conversation: what it is, one line of why, and a button. The button opens the whole of it on the right, with room to answer. What you typed there stays when you look at another tab.
+
+**In Developer, a goal opens beside the list.** Click a goal on the Goals page and a panel on the right shows how it stands, while the list stays in use. The Inbox works the same way: the list on the left, the chosen item in full on the right.
+
+**A new goal starts in one box.** In Developer, your words, **Write it with AI**, pictures, files and links, the title and the folder are together at the top of the form. The box for your words is taller on a wide screen and grows as you write.
+
+**The preview starts when you ask for it.** Going to **Result** no longer starts it: press **Open the preview**. What the app prints is behind **Output**, in a window of its own, with what it printed before you opened the page. The card keeps its height, and when a start fails it says why.
+
+**Follow-up goals stand together.** In the Business and Product views, the list shows a goal together with the goals that continue it, and a goal's page says which one it follows and which ones follow it.
+
+**The team's web page has its own Appearance.** On app.goalyx.ai, open the menu with your name and choose **Appearance** to pick the view, the layout, the theme and the language. It is for you alone, in that browser: no computer's settings change.
+
+**You may also notice:**
+- On a goal's page and its Brief, the way back stays at the top while you scroll, and pages no longer scroll past their end.
+- In the Business and Product views, a goal's tasks lie in a frame of their own.
+- In a browser where you never chose a layout, Product now opens with three columns and Developer with its menu at the side. **Settings → Appearance → Layout** has the others.
+
+**Fixed:**
+- A page with an unsaved change to a plan could save the old plan over the one **Re-run Clarify** had just written.
+- The last change to a plan was lost when you left its page within a second.
+- Words you had begun for one question could go out as the answer to the next.
+- Pressing Escape while choosing Chinese or Japanese characters closed the window and lost what was written in it.
+- The preview said it was running before the app answered.
+- The Inbox could say that nothing needs you when it had not been able to read everything.
+- A "?" or a link in Help landed far from the heading it names.
+- Starting a plan whose project folder had been moved showed a system error. It now says that the folder is no longer there.
+
 ## 4.28.4 — 2026-12-25
 
 **No commit is lost after a merge.** Some commits on a goal's branch could be missing from every pull request, and the clean-up after the merge then deleted them. It happened mostly with **One PR per task**, and to commits you made yourself after the pull request opened. Now the delivery takes them along. A commit that is in no pull request yet is kept and named on the goal's page, and **Resume delivery** sends it.
