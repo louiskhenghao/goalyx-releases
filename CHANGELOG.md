@@ -1,5 +1,11 @@
 # Goalyx releases
 
+## 4.31.1 — 2026-12-25
+
+**The notice of a new version no longer covers the box you type in.** When Goalyx was updated while you had words typed, the notice that asks you to send them first lay over the **Send** button. It now has a row of its own at the top of the page.
+
+**An open page of the team's web page takes a new version by itself.** At app.goalyx.ai, and in the app you added to your phone's home screen, an open page kept the old version until you reloaded it. It now loads the new one within a minute, and keeps the answers you have picked. If you typed something and have not sent it, the notice asks you first.
+
 ## 4.31.0 — 2026-12-25
 
 **On a phone, a goal's work is one press away.** Open a goal in the Business or Product view and press **Details** at the top: its tasks, its overview and its result slide in over the conversation. A yellow dot on the button says that something in there waits for you. Go back as you always do on your phone: it closes, and you stay on the goal.
