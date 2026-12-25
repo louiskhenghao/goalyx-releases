@@ -1,5 +1,26 @@
 # Goalyx releases
 
+## 4.29.1 — 2026-12-25
+
+**You choose which notifications you get, and where.** On your team's web page, open **Team** → **Notifications**. There are four kinds: something needs you, a goal finished, a delivery, and everything else. Tick what you want in each place:
+- **Your phones and browsers.** All four kinds, as before, until you change them.
+- **A Lark or Discord group of yours.** Add a bot to the group and paste its address. The page shows the steps, and sends a first message to try it.
+- **Mail.** It is off until you tick it, and only for what needs you or has finished. A mail goes out only when nothing else reached you: half an hour later, several things in one mail, five a day at most.
+
+What you choose counts for every team you are in.
+
+**A group for the whole team.** The team's owner can set up a Lark or Discord group that hears of every goal of the team, and whose it is.
+
+**In several teams, every device tells you about all of them.** Before, a phone or browser told you about one team only. The title begins with the team's name, and a tap opens the page in that team.
+
+**When a team's cloud computer goes offline,** the people who look after it get a notification first, and a mail only when that did not reach them.
+
+These work on the web page already. Your computers need no update for them.
+
+**Fixed:**
+- In the messages Goalyx sends to your Discord channel, the words of a goal could hide a web address behind other words. The address is now written out.
+- On a phone, a row of tabs wider than the screen could leave the open tab out of view.
+
 ## 4.29.0 — 2026-12-25
 
 **One computer, several teams.** A computer can now be in more than one team at once, beside goals of your own. The name beside the logo says whose goals you are looking at. Click it to go to another team, or to **Personal**; a number in the list says where something waits for you. The other teams' goals keep running meanwhile.
