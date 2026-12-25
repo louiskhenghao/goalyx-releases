@@ -1,5 +1,35 @@
 # Goalyx releases
 
+## 4.29.0 — 2026-12-25
+
+**One computer, several teams.** A computer can now be in more than one team at once, beside goals of your own. The name beside the logo says whose goals you are looking at. Click it to go to another team, or to **Personal**; a number in the list says where something waits for you. The other teams' goals keep running meanwhile.
+
+**Every goal belongs to one team, or to you alone.** A team sees the goals made for it and no others: not another team's, and not yours under **Personal**. A line beside the start button says whose a new goal will be. To move a goal, open it on the computer it is on, press **⋯** and choose **Move to another team…**. The window says who will see it, and who no longer will.
+
+**Joining a team no longer shows it the goals you already have.** They stay under **Personal**, where only you see them. To give them to the team, tick **Bring your … personal goals on this computer into this team** when you enter the code.
+
+**To join another team,** get a pairing code on that team's web page and enter it in **Settings → Licence**. The teams you are in stay as they are. Each team has a row there, and **Leave team…** takes this computer out of that team alone: its goals stay on your computer, under **Personal**, and their shares stop working.
+
+**After this update:**
+- A computer that is in a team keeps its goals in that team, as before. To have one for yourself, move it to **Personal**.
+- New goals under **Personal** need a licence of your own, beside the team's.
+- A cloud computer is still in one team only.
+
+**Good to know with several teams:**
+- The AI works on your computer as you, so it can open any file you can. When two teams must know nothing of each other's work, use two computers, or two user accounts on one computer.
+- What Goalyx learns about a project folder is there for every goal that works in it, so give each team's work a folder of its own. What it remembers about you is kept for each team by itself.
+- A phone or browser gets notifications from one team only: the one that showed when you last opened the web page on it.
+
+**Also new:**
+- **Transfer** can take the goals of every team, only those of the team you are looking at, or the ones you pick.
+- The number in the menu bar counts what waits for you in all your teams.
+- On the command line, `goalyx team` lists your teams, and `goalyx team <name>` goes to one.
+
+**Fixed:**
+- A goal that was deleted in another window stayed on the page that was showing it.
+- A goal's page could name the wrong Memory bank as the one its folder's goals share.
+- `goalyx import` said that Goalyx could not be reached when the file was not there.
+
 ## 4.28.5 — 2026-12-25
 
 **What waits for you is answered beside the conversation.** In the Business and Product views, a plan to read, a stuck task or a result to look at is now one short card in the conversation: what it is, one line of why, and a button. The button opens the whole of it on the right, with room to answer. What you typed there stays when you look at another tab.
