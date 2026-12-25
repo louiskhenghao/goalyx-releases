@@ -1,5 +1,46 @@
 # Goalyx releases
 
+## 4.32.0 — 2026-12-25
+
+**Search all of Goalyx from one place.** Press ⌘K on a Mac, Ctrl K on Windows and Linux, or the magnifying glass at the top. It finds your goals, the pages, every setting and the guide. What your licence does not include is not shown.
+
+**A model your account does not have no longer gets in the way.** Some Claude accounts have no Fable, for example. Goalyx remembers that for the account and starts on the next model at once, instead of failing first each time. **Settings → Models & limits** names the model the account cannot use and what runs in its place. The same goes for Codex and Antigravity.
+
+**Antigravity uses all the limits your account has.** Antigravity can have separate limits for Gemini and for other makers' models. Goalyx reads them as they are, and runs each session on the one with the most to use before it resets. When one is used up, the work goes on with another. A switch in **Settings → Models & limits** turns this off.
+
+**A goal you did not name gets a short name by itself.** It used to show the first line of what you wrote until the plan was made. This takes one very small AI call for each goal; you can turn it off in **Settings**.
+
+**More room on a phone.** The bar over a goal is lower, and the box you write in is one line until you write. On a small phone, that leaves over half as much room again for the conversation.
+
+**In the Business view**, what you pick from a list opens on a white page of its own, so the two halves are easier to tell apart.
+
+**Your own files and words stay.**
+- When a finished step was put into your project, it could write over an `.env` file, or another file that Git ignores, that you had changed in the progress folder.
+- Words and files you had put into New goal, a goal's page or Settings could be lost on another tab or after a reload. The page keeps them now, or asks first.
+- A plan that was being written when Goalyx stopped or reached its usage limit could come up broken, or without your edits.
+- An import applied twice no longer sets the settings back to how they were at the start.
+
+**In a team:**
+- When somebody leaves the team, or a computer is unpaired, its goals leave the team's pages at once. They used to stay for 30 days. The goals themselves stay on that computer.
+- When somebody leaves the team, what they had asked of a computer that was away is no longer carried out.
+- When a goal waits on a team's cloud computer, the person who started it and those who follow it are told. When the one who started it has left, the administrators are.
+- A long team name no longer takes room from the title at the top of the page.
+
+**You may also notice:**
+- When a usage limit stops a fix for CI or for a review comment, the delivery waits until you press **Retry**.
+- Git tags on your computer are no longer sent along when a goal is delivered.
+- The final check, the review of a goal and an investigation may think for ten minutes before Goalyx takes them for stuck. It was five.
+
+**Fixed:**
+- A spending limit the box could not read, such as "$20" in Firefox, was taken for no limit.
+- A schedule whose goal took over a minute to start could start two.
+- A large push over a slow connection was cut off after three minutes.
+- Visitors of a shared preview could open the developer pages of some frameworks, such as Rails, Laravel and Next. They are closed to them now.
+- An import of thousands of goals held up Goalyx for half a minute.
+- An MCP server was gone when its replacement could not be added.
+- The round corners of a template card were cut off.
+- And about 200 other fixes, from another check of all of Goalyx's code.
+
 ## 4.31.1 — 2026-12-25
 
 **The notice of a new version no longer covers the box you type in.** When Goalyx was updated while you had words typed, the notice that asks you to send them first lay over the **Send** button. It now has a row of its own at the top of the page.
