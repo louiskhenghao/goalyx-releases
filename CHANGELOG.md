@@ -1,5 +1,52 @@
 # Goalyx releases
 
+## 4.31.0 — 2026-12-25
+
+**On a phone, a goal's work is one press away.** Open a goal in the Business or Product view and press **Details** at the top: its tasks, its overview and its result slide in over the conversation. A yellow dot on the button says that something in there waits for you. Go back as you always do on your phone: it closes, and you stay on the goal.
+
+**An open foldable and an iPad held upright show two halves side by side**, as a computer does. They used to show one narrow column.
+
+**A place your website cannot go to says why.** On the **Deploy** card, press a grey place and read the reason under it, with what to set up. In the Business view, the window that publishes a website names the service to connect.
+
+**On Linux, please update.** Goalyx stops an AI session that tries to put something online or push to GitHub by itself. On Linux, some ways of writing such a command got past it, in every version since 3.4.3. They are stopped now. Macs were not affected.
+
+**What you write is not lost on the way.** Goalyx asks before you leave a page with words on it that you have not saved. Answers you began are still there after a reload, after an update, and when you open a folded phone or turn a tablet.
+
+**Your own files and commits stay.**
+- A fix for failing CI or for a review comment is made in a folder of its own, and goes onto your branch once it passed. One that failed could take your own commits with it.
+- Skipping or restarting a task could delete files that Git ignores, such as `.env` or a local database. They stay now.
+- The clean-up after a merge stops when the goal's folder holds an env file that is nowhere else, and names it.
+- A pull request you closed on GitHub stays closed.
+- `.envrc` and `.dev.vars` stay out of commits and Shares, as `.env` does.
+
+**In a team:**
+- A member can no longer write a command of their own into the plan of a goal on somebody else's computer. What they ask the AI to change is still the AI's to write.
+- Somebody you remove loses at once what they had open.
+- After this update, an open preview on app.goalyx.ai asks for the sign-in once more.
+
+**Faster with many goals.** With 1,800 goals, the list is there in under 0.1 seconds. It took about 1.5.
+
+**You may also notice:**
+- Downloads and updates are about 70 MB smaller.
+- A deploy to your own server removes a file that an earlier deploy sent and your project no longer has. Files that Git ignores, and files changed on the server, stay.
+- After a delivery that failed, **Restart**, **Resume** and **Adjust** go on without what that delivery had not finished.
+- The parts of a goal that run at the same time share what is left of its budget.
+- A fix for CI or for a review comment installs the project's packages in its own folder first, and does not see what is outside Git, such as a local database.
+
+**Fixed:**
+- Sharing a website made with Astro for Vercel or Netlify ended with "The app could not be built for production". It opens now. If it happened to you, press **Try again** on that Share.
+- A visitor who sent a form on a shared Astro website could be refused.
+- A website made for one host was offered to other hosts too, where it could not run.
+- When the preview of an Astro website fails, the log shows what Astro says about it.
+- On an iPhone, the installed app could keep an empty strip at the top or the bottom after the phone was turned.
+- On an iPhone or an iPad, the frame around a narrow milestone picture was far wider than the picture.
+- In a window as wide as a tablet, a long computer name could push the **Settings** button out of sight.
+- A session that was cut off before it changed anything could count as a task done.
+- A big repository on a slow connection could never be cloned.
+- A goal that came from another computer looked as if it waited for you. It says now how to go on with it here.
+- On Linux, a file with a long Chinese name could not be added, and an export with session logs could fail.
+- And more than 100 other fixes, from a check of all of Goalyx's code.
+
 ## 4.30.0 — 2026-12-25
 
 **Group your goals into projects.** A project is a name with a page of its own: a box for starting the next goal, and the goals that belong together. Press **New project** on the **Goals** page, give it a name, and its page opens.
