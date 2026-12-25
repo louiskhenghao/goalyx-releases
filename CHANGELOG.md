@@ -1,5 +1,29 @@
 # Goalyx releases
 
+## 4.30.0 — 2026-12-25
+
+**Group your goals into projects.** A project is a name with a page of its own: a box for starting the next goal, and the goals that belong together. Press **New project** on the **Goals** page, give it a name, and its page opens.
+
+**A goal you start on a project's page is in that project.** It works in the folder of the project's newest goal, so it carries on where you left off. For something separate, press **Use a new folder**.
+
+**Goals you already have can go in too.** On the project's page, choose **Add goals…** and tick as many as you like. Or open a goal, press **⋯** and choose **Move to project…**.
+
+**Good to know:**
+- A goal is in one project, or in none. Its follow-ups, and the goals it was split into, go with it.
+- The **Goals** page still lists every goal. One that is in a project says the project's name in its row.
+- Deleting a project deletes no goal.
+- In a team, everyone can make, rename, fill and delete the team's projects. Those under **Personal** are yours alone.
+- On app.goalyx.ai, open a computer to see its projects. The computer needs this version, and the team's own list of goals does not show projects yet.
+- **Help** has a new page about them, **Projects**.
+
+**Fixed:**
+- On a team's cloud computer, members who are not administrators could not start a goal from the New goal form in the Product and Developer views: its buttons stayed grey.
+- On a cloud computer, a follow-up to a goal that had started without a repository was refused.
+- With a computer open on app.goalyx.ai, the window that asks for your passkey could come up by itself.
+- On a tablet held upright, the time covered the words on the yellow cards of what waits for you.
+- In a narrow window, the folder icon in the box for a new goal stood on a line of its own.
+- **Reports** added up by project folder but said **by project**. It says **by project folder** now.
+
 ## 4.29.1 — 2026-12-25
 
 **You choose which notifications you get, and where.** On your team's web page, open **Team** → **Notifications**. There are four kinds: something needs you, a goal finished, a delivery, and everything else. Tick what you want in each place:
