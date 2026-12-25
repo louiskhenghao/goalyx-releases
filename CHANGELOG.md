@@ -1,5 +1,44 @@
 # Goalyx releases
 
+## 4.28.4 — 2026-12-25
+
+**No commit is lost after a merge.** Some commits on a goal's branch could be missing from every pull request, and the clean-up after the merge then deleted them. It happened mostly with **One PR per task**, and to commits you made yourself after the pull request opened. Now the delivery takes them along. A commit that is in no pull request yet is kept and named on the goal's page, and **Resume delivery** sends it.
+
+If you miss a commit from an earlier goal, look soon: Git usually keeps a deleted commit for about two weeks. `git fsck` in the project's folder lists it as a "dangling commit".
+
+**Your keys and files stay yours.**
+- New `.env` files and installed packages (`node_modules`) stay out of a goal's commits. They stay on disk, the goal's checks still have the `.env` files, and the goal's activity names what was left out.
+- A Share no longer hands out a project's `.env` files or its `.git` folder.
+- One bad value in the settings file no longer costs the other settings and keys.
+- Goalyx takes changes only from its own pages, not from an app you preview.
+
+**Working with others.**
+- A review comment on GitHub by somebody who cannot write to the repository waits for your click before Goalyx works on it.
+- In a team, only the computer's owner starts a delivery or says where it goes. On a team's cloud computer, that is whoever made the goal. Everybody else can go on with a delivery that has started.
+- A link a team member adds is kept as a link. The owner presses **retry** beside it to have it read.
+
+**Deploys to your own server are checked more strictly.** Docker Compose on the server now says how it reads your compose file, and Goalyx checks that before anything starts. What it does not know is refused, with the reason. If you trust the file, turn on **Allow a compose file that reaches outside its project** for that server in Settings.
+
+**Much faster with many goals.** Measured with 1,800 goals and 20 pages open, a 30-day report takes 0.13 seconds instead of 4.5, and the list of goals 0.06 instead of 0.8.
+
+**Cancel means all of it.** Cancelling a goal also stops its Delegated goals, and **Resume** takes them up again. A task you add while the final review runs is done before the goal finishes.
+
+**You may also notice:**
+- A First cut opens one pull request, as Settings says. It used to open one per task.
+- The Delivery tab lists every pull request a goal merged, and **Revert** undoes them all.
+- A folder with no Vercel project yet gets one named after the repository. It used to go to any project that had the folder's name.
+- Words you typed and have not sent keep the page from reloading after an update.
+- On the command line, a wrong command, a missing id and `goalyx watch` on a failed goal end with 1. With Access on, `export`, `doctor`, `skills`, `github` and `auth` ask for `GOALYX_TOKEN`.
+- Linux keeps the running version and the one before it, and removes older ones.
+- Installing a skill that has no fixed version needs the network.
+
+**Fixed:**
+- A file could be merged with conflict markers still in it.
+- An unsaved plan could be saved on another goal when you went straight from one goal to the next.
+- With GitHub's merge queue, a pull request counted as merged as soon as it was queued.
+- A wrong key in the script that sets up nginx took down the site that worked.
+- And more than 100 other fixes, from two checks of all of Goalyx's code.
+
 ## 4.28.3 — 2026-12-24
 
 - Signing in to GitHub shows its one-time code and an Open GitHub button again. With a newer GitHub CLI (2.108) the window stayed at "Asking GitHub for a code…" and both were only in the folded output.
