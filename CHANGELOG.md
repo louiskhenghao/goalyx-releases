@@ -1,5 +1,21 @@
 # Goalyx releases
 
+## 4.33.1 — 2026-12-26
+
+**First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
+
+**第一次在 Mac 上打开 Goalyx。** 打开 `.dmg`，把 Goalyx 拖到 Applications 再打开。Goalyx 没有经过 Apple 公证，第一次打开会被 macOS 拦住：到**系统设置 → 隐私与安全性**，点**仍要打开**。
+
+**Fixed:**
+- A shared API could show its raw answer instead of the page that lists its requests. Goalyx now finds the requests of APIs written with Bun alone or without a framework, on that page and under **Try requests** on the goal's page.
+- When Goalyx can't tell what a shared API takes, visitors still get a page, with one request to the API's own address.
+
+A share you already made shows the page once this computer runs this version: open its link again.
+
+**Download.** Goalyx is downloaded with a licence key, at https://app.goalyx.ai/download.
+
+**下载。** 用许可证密钥在 https://app.goalyx.ai/download 下载 Goalyx。
+
 ## 4.33.0 — 2026-12-26
 
 **First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
