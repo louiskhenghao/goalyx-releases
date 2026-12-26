@@ -1,5 +1,44 @@
 # Goalyx releases
 
+## 4.33.0 — 2026-12-26
+
+**First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
+
+**第一次在 Mac 上打开 Goalyx。** 打开 `.dmg`，把 Goalyx 拖到 Applications 再打开。Goalyx 没有经过 Apple 公证，第一次打开会被 macOS 拦住：到**系统设置 → 隐私与安全性**，点**仍要打开**。
+
+**Change one part of a finished result in minutes.** Press **Adjust** beside **Open**, click the part of the page you mean, and say what should be different. You can also pick a feature or a step of a flow from a list. One agent makes the change and only the checks it touches run, so you see it soon, with a picture of before and after. It is marked **Not fully checked**, and nothing is delivered until you press **Run the full checks**. **Undo this change** takes it back. Clicking on the page works on the computer Goalyx runs on; elsewhere you pick from the list.
+
+**A finished goal's preview stays as it was.** A later goal that changes the same files no longer changes what an older goal's preview shows, whether the work was merged or not. To see another branch, press **Change…** on the preview.
+
+**Preview the production build.** The preview card has a choice of **Production build** or **Development**. If the production build fails, Goalyx starts the development version and says why.
+
+**Share without starting the preview first.** Goalyx builds what you share, production first, and shows how far it is. When that build fails, visitors get the development version, and you are told why.
+
+**Share an API.** Visitors get a page with every request, REST and GraphQL, to read and to try.
+
+**What it made reads like a document.** The page you share of a goal's files has a cover, a list of contents, and its pictures, slides, reports and films in the text.
+
+**Drag a goal onto a Project** in the side bar, with a mouse, to move it there. **Undo** is offered for ten seconds.
+
+**An update shows how far it is**, while it downloads and while it installs.
+
+**You may also notice:**
+- The preview card is new: it says which version runs, and each app has one main button.
+- A deploy to your own server with PM2 builds beside the running version. The site keeps running while it builds, and a version that does not build changes nothing.
+- When the final review of a goal gives no verdict, Goalyx asks you instead of ending the goal as done.
+- The side bar shows only the computer's name, without "This computer".
+
+**Fixed:**
+- Goals, Inbox and other pages with a list beside what you open: the two sides scroll on their own again.
+- One skill that needs a review before it is installed stopped all other project skills from being installed. It is left out now, and named.
+- A changed runtime variable did not reach an app that PM2 already ran.
+- In the Business view, an app that does not let another page show it left the preview window blank. It opens in a tab of its own now.
+- A preview could be given a port that another program was already using, and Open then showed that program.
+
+**Download.** Goalyx is downloaded with a licence key, at https://app.goalyx.ai/download.
+
+**下载。** 用许可证密钥在 https://app.goalyx.ai/download 下载 Goalyx。
+
 ## 4.32.0 — 2026-12-25
 
 **Search all of Goalyx from one place.** Press ⌘K on a Mac, Ctrl K on Windows and Linux, or the magnifying glass at the top. It finds your goals, the pages, every setting and the guide. What your licence does not include is not shown.
