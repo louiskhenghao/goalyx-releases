@@ -1,5 +1,69 @@
 # Goalyx releases
 
+## 4.34.0 — 2026-12-26
+
+**Each computer is asked once for Goalyx's licence terms.** After the update a window opens by itself: read the terms, tick **I have read and accept the licence terms** and press **Accept**. Until then no new goal, follow-up, scheduled run or adjustment starts; goals at work go on. Once is enough for the computer, however many teams it is in. **Read the terms** in **Settings → Licence** shows them again. Below them stands the privacy notice: what reaches Goalyx's service, what for, and how long it is kept.
+
+On a cloud computer, accept them in its terminal: `goalyx licence --accept-terms` (`goalyx licence --terms` prints them). Pages opened through the team's web page cannot accept them.
+
+**The first start after this update needs the internet once.** Goalyx now fetches the roles and prompts of its version from the licence service and keeps them on the computer. Started offline, goals at work wait and nothing new starts; everything goes on by itself within about a minute of the service being reached. Later updates fetch them before they install.
+
+**Approve is for the plan you read.** When somebody changed the plan after you opened it, in another window, on the team's page or in a chat, Goalyx no longer approves it unread: it shows you the new plan first. A plan open in two windows takes over what the other one saved. Where both changed the same part, yours stays and the page names it.
+
+**A deploy puts the merged version online.** When a goal's pull request went into another branch than the one the goal began on, the deploy took the old version and said it was live. A goal that follows such a goal now starts from the merged work too.
+
+**Your own files stay.**
+- After a merge, Goalyx brings the branch in your project folder up to date. It could write over a file of yours there that Git ignores. Now it leaves the branch as it is and names the file.
+- An env file with a name in front, such as `prod.env`, stays out of a goal's commits, as `.env` does. If a goal added one to your project before, its keys are in the project's history: change them.
+- An app previewed as **Production build** could lose its own local database and uploads when Git was interrupted in its folder.
+
+**Keys stay hidden in more places.** A key after an option (`--token KEY`), the login in a repository's address, a private key and a value you gave a preview no longer stand readable in logs, messages, pull requests and exported files.
+
+**When you change one part of a result:**
+- **Undo this change** also works after the full checks failed or were stopped. When Git refuses it, the result stays as it was, and Goalyx says why.
+- No follow-up goal starts from a change that is not fully checked.
+- When the preview shows another version than this goal's result, the window says so and lets you pick from the list, so that you do not point at the wrong page.
+
+**In a team:**
+- One visitor of a Share could hold up all of Goalyx. Each Share has a limit of its own now.
+- When a shared app ends while somebody uses it, it starts again. Visitors were given the development version instead.
+- Withdrawing a Share also ends the downloads under way.
+- All Shares could be gone after a moment in which Goalyx could not read its list of them.
+- A goal imported from somebody else's file opens nothing on this computer until you say which project folder it belongs to.
+
+**Your licence:**
+- A new key or pairing code is entered with the licence terms accepted: a box in **Settings → Licence** and in the install assistant, a question in the terminal, or `--accept-terms` where nobody can answer. A computer that accepted them already is not asked again.
+- A solo licence's key is asked for again on a computer set up from a copy of another computer's Goalyx folder.
+- A team whose licence was revoked is disconnected from the cloud at once. The computer's other teams stay connected and take new work.
+- A version that is no longer served says so and offers **Update Goalyx…**. Goals at work go on; only new work waits for the update.
+
+**You may also notice:**
+- Goalyx's pages load faster, above all on a phone: their files are sent at about a third of the size.
+- Every date, time and number is written in the language of the page.
+- A **Host** or **Port** in Settings that cannot be opened no longer keeps Goalyx from starting. It opens on this computer's own address or on a free port, and says where.
+- The `goalyx` command refuses an option it does not know, and a limit that is not a number: `--max-cost 20usd` was taken for no limit.
+- Deleting a goal also deletes its sessions' logs, its checks' output and its screenshots. The first start after this update deletes for good the attachments that went to the trash over a week ago.
+- An update whose download stops, after a change of Wi-Fi for example, goes on by itself after a minute.
+- When you raise a key's monthly cap or take it off, the work that waited for it goes on at once.
+- Goals you move to another computer bring along what their checks printed.
+
+**Fixed:**
+- An app or a check that printed without end froze Goalyx.
+- A review that named a problem and still said "pass" let the task through. The problem decides now.
+- A check on GitHub that never ended could count as passed, and the checks of an older commit as those of the newest.
+- With Auto assignment, a task given to another coding agent could run on the wrong model or at low effort.
+- A goal that began on a branch only GitHub had made its commits on that branch itself. It works on a branch of its own now.
+- **Stop and retry**, pressed just as a session ended, could put two sessions into one folder.
+- A program that took the app's port during its build was shown as your app.
+- The preview of a finished goal did not start again after the project folder was cloned anew.
+- A scheduled run could say that it was skipped although its goal was at work.
+- A schedule in the hour that summer time skips ran an hour late on the next day too.
+- Stopping Goalyx while it resolved a merge conflict made it ask you at the next start, as if it had tried and given up.
+- An adjustment of a result that was already on GitHub could end without being sent.
+- A commit you made just as Goalyx looked at the folder could be refused: `index.lock: File exists`.
+- A repository whose address has the name of a second GitHub account in it (`git@github.com-work:…`) was not found on GitHub.
+- On a Mac, when macOS cannot open the new version after an update, the old one comes back and runs again.
+
 ## 4.33.3 — 2026-12-26
 
 **First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
