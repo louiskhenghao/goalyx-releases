@@ -1,5 +1,20 @@
 # Goalyx releases
 
+## 4.33.3 — 2026-12-26
+
+**First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
+
+**第一次在 Mac 上打开 Goalyx。** 打开 `.dmg`，把 Goalyx 拖到 Applications 再打开。Goalyx 没有经过 Apple 公证，第一次打开会被 macOS 拦住：到**系统设置 → 隐私与安全性**，点**仍要打开**。
+
+**Changed:**
+- A Project in the side menu unfolds to its goals: press the arrow beside its name. A goal in a Project stands only there, and no longer again in the lists below it. The Project of the goal you have open unfolds by itself, and a folded one shows by its dot that something in it waits for you or is running.
+- The Developer view's side menu is now the same as the Product view's: your Projects, then **Waiting for you**, **In progress** and **Done**. The "Recently opened" list is gone.
+- In the Product view, **Share…** is at the top of a goal's page once its plan is agreed (on a phone, under **⋯**), on a computer that is in a team. It was only on a card far down the Result tab.
+
+**Download.** Goalyx is downloaded with a licence key, at https://app.goalyx.ai/download.
+
+**下载。** 用许可证密钥在 https://app.goalyx.ai/download 下载 Goalyx。
+
 ## 4.33.2 — 2026-12-26
 
 **First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
