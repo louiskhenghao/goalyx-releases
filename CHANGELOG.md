@@ -1,5 +1,45 @@
 # Goalyx releases
 
+## 4.36.0 — 2026-12-27
+
+**New: Point and change, an add-on on your licence.**
+- **Point at it, say what should be different, and watch it change.** On a finished website or app, press **Point at a part**, click what should change in the preview and write a sentence. Small changes are often in the preview in under a minute, and you can point at the next thing at once. For what you cannot click, write in the box: it is just as quick.
+- **Checked behind you.** You see the change first. Its checks run by themselves, another AI reads what was changed, and a problem is mended once by itself. What is still not right comes to you: **Fix it again**, **Undo** or **Keep it anyway**.
+- **Each change on its own.** Undo one and the others stay. **Use it again** brings it back.
+- **Nothing leaves before you say so.** **Put into the project** sends all of your changes at once, to your folder, and to GitHub when you chose that.
+- **Also weeks later.** A website or an app that was merged into your project long ago can still be changed. The change starts from the project's newest version.
+
+Pointing works in a browser on the computer Goalyx runs on. Pictures, slides, videos and 3D parts are changed as a whole, as before.
+
+**For everyone:**
+- **One box for questions and changes**, in every view. Write what you think; Goalyx sees whether it is a question or a change, and asks back only when it cannot know what you mean.
+- **Say it while the goal is at work.** What you write becomes a step of its own, or goes into the step that has not begun.
+- A change that waits for your answer is in the **Inbox**.
+
+**Changed:**
+- The **Adjust** window of the last versions is gone: Point and change takes its place. Without the add-on, write a change of a finished result in the box. The goal goes to work again and checks the whole result, which takes minutes instead of seconds.
+
+To see whether you have the add-on, open **Settings → Licence** and look under **Add-ons**.
+
+**新增：指着改，许可证上的附加组件。**
+- **指着它，说要改成怎样，看着它改好。** 网站或应用做好以后，按**指着改**，在预览里点要改的地方，写一句话。小修改往往不到一分钟就出现在预览里，你可以马上去点下一处。点不到的，写在输入框里，一样快。
+- **检查在后面跑。** 你先看到改好的样子，检查自己跑，另一个 AI 会读一遍改了什么；有问题，它自己先修一次。还是不对的才来找你：**再修一次**、**撤销**，或者**照样保留**。
+- **每一处都是单独的。** 撤销一处，其他的都还在；**重新用上**可以把它放回来。
+- **你没说之前，什么都不会送出去。** 按**放进项目**，所有修改一次放进你的文件夹；选了 GitHub 的话，也放到 GitHub。
+- **过了几个星期也能改。** 很久以前就合进项目的网站或应用，照样能改，而且从项目现在最新的版本改起。
+
+指着改要在运行 Goalyx 的那台电脑的浏览器里用。图片、幻灯片、视频和 3D 零件还是和以前一样，整份重做。
+
+**所有人都有：**
+- **问问题、提修改，都在同一个框里**，每个视图都一样。想到什么就写什么，Goalyx 会分清是问题还是修改，真的不知道你的意思时才反问。
+- **目标还在做，也可以说。** 你写的话会变成单独的一步，或者放进还没开始的那一步。
+- 等你回答的修改，会出现在**待处理**里。
+
+**改动：**
+- 前几个版本的**调整**窗口没有了，由指着改代替。没有这个附加组件时，做好的成果要改什么，写在输入框里：目标会重新开工，把整份成果再检查一遍，要几分钟，不是几秒。
+
+想知道有没有这个附加组件，打开**设置 → 许可证**，看**附加组件**。
+
 ## 4.35.0 — 2026-12-27
 
 **New: Client review, an add-on on your team's licence.**
