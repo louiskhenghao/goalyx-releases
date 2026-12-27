@@ -2,10 +2,6 @@
 
 ## 4.35.0 — 2026-12-27
 
-**First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
-
-**第一次在 Mac 上打开 Goalyx。** 打开 `.dmg`，把 Goalyx 拖到 Applications 再打开。Goalyx 没有经过 Apple 公证，第一次打开会被 macOS 拦住：到**系统设置 → 隐私与安全性**，点**仍要打开**。
-
 **New: Client review, an add-on on your team's licence.**
 - **Let a client read the plan first.** While a plan waits for your yes, press **Send for feedback…**. The AI writes the plan up as a proposal for people who do not build software, you change every word you like, and only the addresses you name can open it, with a passcode. They select the words they mean and write what they think. You choose what goes into the plan.
 - **Feedback on the result.** In the share window, tick **Let them leave feedback**. The people you name press the spot they mean, on the app or on what the goal made, and write. On the goal's page, each piece has a picture of the page with the spot marked. Tick what should change and press **Hand to Adjust**.
@@ -21,10 +17,6 @@
 
 **改动：**
 - 每个分享都写着几号几点到期。旁边的**延长**可以从现在起再开放 1、7 或 30 天，链接和密码不变。
-
-**Download.** Goalyx is downloaded with a licence key, at https://app.goalyx.ai/download.
-
-**下载。** 用许可证密钥在 https://app.goalyx.ai/download 下载 Goalyx。
 
 ## 4.34.0 — 2026-12-26
 
