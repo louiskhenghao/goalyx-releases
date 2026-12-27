@@ -1,5 +1,77 @@
 # Goalyx releases
 
+## 4.37.1 — 2026-12-27
+
+**Faults put right, in every part of Goalyx.** Nothing works differently from before. After the update an older Goalyx no longer opens this computer's goals, so do not go back to one.
+
+**Point and change:**
+- What your app saves while you look at it (a database, an upload) no longer goes into a change, and stays where it is.
+- A commit you make while a change is at work stays yours, wherever it stands on the branch. While a git command of yours is at work in the goal's folder, no change begins.
+- A merge or a rebase you began meanwhile is no longer taken for the change.
+- With a full disk Goalyx waits a minute and looks again. It used to try without a pause, and stood still.
+- A change that Goalyx was stopped in the middle of is taken out before anything is sent, deployed or followed up.
+- One request never becomes two changes.
+
+**Licence and updates:**
+- A renewed licence counts at once. New goals could be refused for up to a day.
+- A laptop that woke before its Wi-Fi asks again after ten minutes, not the next day.
+- Licence checks, updates, Goalyx Office, the speech models and the team's connection go through your company's HTTP proxy.
+- A full disk no longer stops the licence check or the start.
+
+**Client review:**
+- Feedback reaches everybody who should hear of it: the team's group, who follows the goal, and who chose mail alone. Also when the computer was off.
+- What a client wrote stands by itself on the plan until you change the plan with it. It looked as if it was in the plan already.
+- A change to a client's link that was refused over the licence is sent again once the licence stands.
+- When a goal goes on on another computer, its shared page closes feedback and says so.
+
+**Review and delivery:**
+- The review, the Diff and the documents show this goal's own work alone. Work that others put into the project meanwhile could show as deleted by the goal.
+- A chain of pull requests goes on by itself when GitHub merges one later. It stopped after the first.
+- An older check run that a newer one replaced no longer makes a green pull request fail.
+- A file you edited in the output folder stays as it is, also after a delivery that failed.
+- `eas.json` and `app.json` with comments are read as Expo reads them. An app with a dynamic Expo config reaches TestFlight.
+
+**Preview:**
+- Forms and sign-ins of Laravel, Rails and similar apps stay in the preview window.
+- An app on Vite that runs on fake data starts too when port 5173 is taken.
+
+**Faster:** the Inbox, the list of teams and a goal's page stay quick with thousands of goals.
+
+**问题修复，Goalyx 的每个部分都有。** 用法和以前一样。更新以后，旧版 Goalyx 打不开这台电脑上的目标了，所以请不要装回旧版。
+
+**指着改：**
+- 你看预览时应用自己存的东西（数据库、上传的文件）不会再混进修改里，也会留在原处。
+- 修改进行时你自己做的提交，不管在分支的哪个位置，都还是你的。你的 git 命令正在目标的文件夹里跑时，不会开始修改。
+- 你中途开始的合并或 rebase，不会再被当成这次修改。
+- 磁盘满了，Goalyx 会等一分钟再看。以前会一直重试，整个程序都停住。
+- 改到一半时 Goalyx 被关掉，那一半会先清掉，再推送、部署或接着做后续目标。
+- 一个要求不会再变成两次修改。
+
+**许可证和更新：**
+- 续费后马上生效。以前新目标可能还会被拒绝，最长一天。
+- 笔记本醒来时还没连上 Wi-Fi，十分钟后会再查一次，不用等到第二天。
+- 许可证检查、更新、Goalyx Office、语音模型和团队的连接，都会走公司的 HTTP 代理。
+- 磁盘满了，也不会再挡住许可证检查或启动。
+
+**客户审阅：**
+- 反馈会送到每个该知道的人：团队的群、关注这个目标的人，还有只选邮件的人。电脑关着时也一样。
+- 客户写的意见会单独列在计划上，直到你用它改了计划。以前看起来像是已经写进计划了。
+- 因为许可证被拒绝的链接改动，许可证恢复后会再送一次。
+- 目标换到另一台电脑继续时，分享出去的页面会关闭反馈，并且说明。
+
+**审查和交付：**
+- 审查、改动页和文档只看这个目标自己做的。以前别人放进项目的东西，可能显示成被这个目标删掉。
+- 一串 pull request，GitHub 晚一点才合并其中一个时，后面的会自己继续。以前停在第一个。
+- 已经被新的检查代替的旧检查，不会再让绿色的 pull request 变成失败。
+- 你在输出文件夹里改过的文件会保留，交付失败以后也一样。
+- 带注释的 `eas.json` 和 `app.json`，读法和 Expo 一样。用动态 Expo 配置的应用也能送上 TestFlight。
+
+**预览：**
+- Laravel、Rails 这类应用的表单和登录，会留在预览窗口里。
+- 用假数据运行的 Vite 应用，5173 端口被占时也能启动。
+
+**更快：** 有几千个目标时，待处理、团队列表和目标页面还是一样快。
+
 ## 4.37.0 — 2026-12-27
 
 **Fixed:**
