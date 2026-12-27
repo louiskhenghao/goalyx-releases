@@ -1,5 +1,27 @@
 # Goalyx releases
 
+## 4.37.0 — 2026-12-27
+
+**Fixed:**
+- **Small questions that Goalyx asks by itself used far too much of your Claude usage**, since 4.35.0, on a computer with MCP servers. After every update of Claude Code it asks each model for one word, and sent the description of every MCP tool along. These questions carry next to nothing now, and are answered in a second.
+- A change you asked for in the first moments after a goal finished could be refused: "its folder could not be made ready". Goalyx was still reading through the finished project. The change is made now.
+- What you wrote into `CLAUDE.md` or `AGENTS.md` while Goalyx read through a finished project could be gone again. Your lines stay now.
+- **Learnings** could say that a project folder is not a Git repository although it is one, and later goals then did without Git. If a folder of yours has such a line, remove it on the **Learnings** page.
+
+**You may also notice:**
+- What Goalyx tells the AI at each step now comes with your licence, as its roles have since 4.34.0. An update fetches it by itself, so there is nothing for you to do.
+- In a pull request, a step that Goalyx added by itself stands with its title only, without the instructions it was given.
+
+**修复：**
+- **Goalyx 自己问的小问题，从 4.35.0 起用掉了太多 Claude 用量**，装了 MCP server 的电脑都会这样。每次 Claude Code 更新后，Goalyx 会问每个模型一个词，却把所有 MCP 工具的说明一起发了过去。现在几乎什么都不带，一秒就答完。
+- 目标刚做完的那一会儿，你提的修改可能会被拒绝：“没能把它的文件夹准备好”。那时 Goalyx 还在读刚做好的项目。现在照样会改。
+- Goalyx 读刚做好的项目时，你写进 `CLAUDE.md` 或 `AGENTS.md` 的内容可能会不见。现在你写的都会留着。
+- **经验**里可能会写着某个项目文件夹不是 Git 仓库，其实它是，后面的目标就不用 Git 了。如果你的文件夹有这样一条，到**经验**页面把它移除。
+
+**你可能还会注意到：**
+- Goalyx 每一步对 AI 说的话，现在也跟着许可证下发，和 4.34.0 起的角色一样。更新时会自己取来，你什么都不用做。
+- 在 pull request 里，Goalyx 自己加的步骤只写标题，不再写给它的说明。
+
 ## 4.36.0 — 2026-12-27
 
 **New: Point and change, an add-on on your licence.**
