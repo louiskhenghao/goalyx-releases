@@ -1,5 +1,31 @@
 # Goalyx releases
 
+## 4.38.0 — 2026-12-27
+
+**New: choose who makes the pictures and videos.**
+- **Six platforms.** Nano Banana, Higgsfield, fal.ai, OpenRouter, Runway and Kling join the skill sets that were there. Set the default in **Settings → Skills**, and choose another for one goal on the New goal form. Nano Banana makes pictures only.
+- **Pictures without a key.** When Antigravity is signed in on this computer and there is no key for pictures, Nano Banana makes them. It uses your Google plan and costs nothing more.
+- **You know the price first.** Goalyx prices every picture and video before it is made. A goal may spend US$5 on them; you can change that. When the next one would go over, you are asked, and one press lets it go on.
+- **Your keys stay with Goalyx.** It calls the platforms itself, so no coding session sees your fal.ai, OpenRouter or Runway key.
+
+Connect a platform in **Settings → Tools & keys**: fal.ai, OpenRouter and Runway take a key, Higgsfield and Kling a sign-in on the computer Goalyx runs on. Kling does not say its prices in dollars, so what Goalyx shows and counts for it is an estimate.
+
+**Changed:**
+- **You see that Goalyx is updating.** A line over every page says so and shows how far it is, on a phone too. If you press **Update** meanwhile, you see the update that is running instead of an error.
+- **The licence terms are read to the end first.** The box in their window can be ticked once you have scrolled down to the end.
+
+**新增：图片和视频由谁来做，可以选了。**
+- **六个平台。** 除了原来的技能，现在还有 Nano Banana、Higgsfield、fal.ai、OpenRouter、Runway 和 Kling。在**设置 → 技能**里定默认，新建目标时也可以为这个目标另选。Nano Banana 只做图片。
+- **没有密钥也能做图片。** 这台电脑登录了 Antigravity，又没有做图片的密钥时，由 Nano Banana 来做。它用你的 Google 套餐，不另外收费。
+- **先知道多少钱。** 每张图片、每段视频，Goalyx 都先估价再做。一个目标最多花 5 美元，这个数可以改。下一个会超过时先问你，按一下就继续。
+- **密钥只留在 Goalyx。** 由 Goalyx 自己去请求平台，编程会话看不到你的 fal.ai、OpenRouter 和 Runway 密钥。
+
+在**设置 → 工具与密钥**里连接平台：fal.ai、OpenRouter 和 Runway 填密钥，Higgsfield 和 Kling 在运行 Goalyx 的那台电脑上登录。Kling 不用美元标价，所以 Goalyx 显示和计算的是估算。
+
+**改动：**
+- **看得到 Goalyx 正在更新。** 每个页面上方都有一条提示，说明正在更新、进行到哪里，手机上也有。这时再按**更新**，看到的是正在进行的更新，不再是报错。
+- **许可条款要先看到最后。** 条款窗口里的勾选框，要滑到底才能勾。
+
 ## 4.37.1 — 2026-12-27
 
 **Faults put right, in every part of Goalyx.** Nothing works differently from before. After the update an older Goalyx no longer opens this computer's goals, so do not go back to one.
