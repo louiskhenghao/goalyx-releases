@@ -1,5 +1,37 @@
 # Goalyx releases
 
+## 4.39.0 — 2026-12-27
+
+**New: choose the model that makes your pictures and videos.**
+- **Many models on one platform.** OpenRouter's list is read live, dozens of picture and video models today; fal.ai, Runway, Higgsfield and Kling each have a choice of good ones. Each shows its price, its sizes and how long a shot can be.
+- **Set it once, or for one goal.** Choose it in **Settings → Skills**, on the New goal form, or in a template. If you choose nothing, the platform's default is used, as before.
+- **One goal, one model.** A goal keeps its platform and its model from start to end, so its pictures belong together. If a platform stops offering the model, its own default takes over and the goal's activity says so.
+- **An estimate says it is one.** Some models have no fixed price. The list then says **about**, Goalyx counts on the high side against the goal's limit, and it books what the platform really charged where the platform says it.
+
+**Changed:**
+- **Settings show the platforms you have connected.** **Add a platform** in **Settings → Tools & keys** finds the others: what each is for, what it costs, and whether it takes a key or a sign-in.
+- **On trial.** A platform that has not made a real file through Goalyx yet carries this mark. All but Nano Banana do for now.
+
+**Fixed:**
+- **A file that was paid for and never arrived is counted, and not bought twice.** When the line broke after a picture was ordered, Goalyx counted it as free and could order it again; a finished fal.ai job could be lost to one failed read. A job that failed is now counted at what the platform kept.
+- When the picture allowance of your Google plan is used up, the goal says so in plain words and tries once more a few minutes later.
+- A goal that hands a part of its work to another goal now hands on what makes its pictures, videos and screens. The part used to follow Settings instead.
+
+**新增：用哪个模型出图、做视频，可以自己选了。**
+- **一个平台，许多模型。** OpenRouter 的名单实时读取，现在有几十个图片和视频模型；fal.ai、Runway、Higgsfield 和 Kling 也各有几个好的可选。每个都写着价钱、尺寸和一个镜头能有多长。
+- **定一次，或只为一个目标选。** 在**设置 → 技能**、新建目标的表单或模版里选。不选就用平台默认的，和以前一样。
+- **一个目标，一个模型。** 一个目标从头到尾用同一个平台、同一个模型，图才像一套。平台不再提供这个模型时，改用它自己的默认模型，目标的动态里会写明。
+- **估算的价钱会说明是估算。** 有的模型没有固定价钱，列表上写着**约**。Goalyx 往高了算进目标的上限；平台说了实际收多少，就按那个数记账。
+
+**改动：**
+- **设置里只显示已经连接的平台。** 其余的在**设置 → 工具与密钥**的**添加平台**里找：每个用来做什么、多少钱、要填密钥还是登录，都写着。
+- **试用。** 还没有通过 Goalyx 真正做出过文件的平台，会带着这个标记。目前除了 Nano Banana 都是。
+
+**修正：**
+- **付了钱却没收到的文件，会记进花费，也不会再买一次。** 以前下单后断线，Goalyx 当成没花钱，还可能再下一单；fal.ai 已经做好的文件，也可能因为一次读取失败就丢了。做失败的，现在按平台实际扣的数记账。
+- Google 套餐的出图额度用完时，目标会用大白话说明，过几分钟再试一次。
+- 一个目标把一部分交给另一个目标做时，现在会把图片、视频和界面用什么来做一起交过去。以前那一部分照设置走。
+
 ## 4.38.0 — 2026-12-27
 
 **New: choose who makes the pictures and videos.**
