@@ -1,5 +1,31 @@
 # Goalyx releases
 
+## 4.35.0 — 2026-12-27
+
+**First time opening Goalyx on a Mac.** Open the `.dmg`, drag Goalyx to Applications and open it. Apple has not notarized Goalyx, so macOS blocks the first open: go to **System Settings → Privacy & Security** and press **Open Anyway**.
+
+**第一次在 Mac 上打开 Goalyx。** 打开 `.dmg`，把 Goalyx 拖到 Applications 再打开。Goalyx 没有经过 Apple 公证，第一次打开会被 macOS 拦住：到**系统设置 → 隐私与安全性**，点**仍要打开**。
+
+**New: Client review, an add-on on your team's licence.**
+- **Let a client read the plan first.** While a plan waits for your yes, press **Send for feedback…**. The AI writes the plan up as a proposal for people who do not build software, you change every word you like, and only the addresses you name can open it, with a passcode. They select the words they mean and write what they think. You choose what goes into the plan.
+- **Feedback on the result.** In the share window, tick **Let them leave feedback**. The people you name press the spot they mean, on the app or on what the goal made, and write. On the goal's page, each piece has a picture of the page with the spot marked. Tick what should change and press **Hand to Adjust**.
+- Nothing they write changes a plan or a result by itself, and nobody but you can approve.
+
+**Changed:**
+- Every share says the day and the hour it ends. **Extend** beside it makes it end 1, 7 or 30 days from now, with the same link and password.
+
+**新增：客户审阅，团队许可证上的附加组件。**
+- **先给客户过目。** 计划在等你批准时，按**请人过目…**。AI 会把计划写成不做软件的人也看得懂的方案，每个字你都可以改；只有你填的邮箱加上通行码才打得开。他们选中几个字就能留言，采纳哪些由你决定。
+- **对结果的反馈。** 在分享窗口勾选**让他们留反馈**，你请的人就能在应用或成品上点一处，写下想法。目标页面上，每条反馈都有截图，标出是哪一处。勾选要改的，按**交给调整**。
+- 他们写什么都不会自己改动计划或结果，也只有你能批准。
+
+**改动：**
+- 每个分享都写着几号几点到期。旁边的**延长**可以从现在起再开放 1、7 或 30 天，链接和密码不变。
+
+**Download.** Goalyx is downloaded with a licence key, at https://app.goalyx.ai/download.
+
+**下载。** 用许可证密钥在 https://app.goalyx.ai/download 下载 Goalyx。
+
 ## 4.34.0 — 2026-12-26
 
 **Each computer is asked once for Goalyx's licence terms.** After the update a window opens by itself: read the terms, tick **I have read and accept the licence terms** and press **Accept**. Until then no new goal, follow-up, scheduled run or adjustment starts; goals at work go on. Once is enough for the computer, however many teams it is in. **Read the terms** in **Settings → Licence** shows them again. Below them stands the privacy notice: what reaches Goalyx's service, what for, and how long it is kept.
