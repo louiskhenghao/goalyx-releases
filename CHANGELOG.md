@@ -1,5 +1,23 @@
 # Goalyx releases
 
+## 4.41.0 — 2026-12-28
+
+**One look for both pages your client reviews.** The proposal and the finished result now share one design: a smaller top bar, a wider comment panel that folds away, and a button for light or dark.
+
+**See a website as on a computer, a tablet or a phone.** The page your client reviews has the three sizes, and turns a tablet or a phone on its side. The preview in Goalyx has the same, in every view.
+
+**Open what you shared without the passcode.** Press **Open the proposal**, or **Open it** on a Share that takes feedback, and you are in, with every comment at its place. You can comment there too: your client sees it under your team's name. They never see what you took up.
+
+**Copy a message for your client.** After sharing, press **Copy message** and paste it into an email or a chat. It has the link, how to comment and until when. The passcode is not in it: the message asks them to get it from you.
+
+**A goal with every task done says what it still does.** While Goalyx records the result or runs its last checks, the goal's page says so, for example "recording the finished result, 2 of 5".
+
+**You may also notice:**
+- A comment your team wrote does not count as feedback waiting for you.
+- A `goalyx` command waits up to five seconds for a busy Goalyx before it takes it for one that is not running.
+
+**Good to know:** once your team has commented on a shared page, do not go back to 4.40.0 or older. That version cannot read the list of proposals and feedback, and puts it aside.
+
 ## 4.40.0 — 2026-12-28
 
 **New: MiniMax, OpenAI and BytePlus make your pictures and videos.**
