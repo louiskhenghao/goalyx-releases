@@ -1,5 +1,25 @@
 # Goalyx releases
 
+## 4.43.0 — 2026-12-28
+
+**Share a link with your whole team.** Tick **Everyone in …** when you share a result or a plan for feedback. Your colleagues open the link with their own sign-in: you type no addresses, they need no passcode, and their comments carry their own names. People outside the team still get in with their e-mail address and a passcode.
+
+**Go through a lot of feedback.** The list shows ten pieces a page, with **New** and **Handled** apart and one tick to select all. The buttons stay in sight while you scroll.
+
+**Mark feedback as resolved.** Handled it yourself, by a phone call for example? Tick it and press **Mark as resolved**: nothing starts, and it moves to **Handled**. You can move it back.
+
+**Comment on an area, not only a spot.** On a result you share for feedback, people can drag a frame around what they mean and adjust it until they send. On a phone they press **Frame an area**.
+
+**See what each comment is about.** The pictures are much larger and show the framed area, or the whole window with the spot. In a large picture, ← and → go to the next one, and the buttons stay in one place. **See it on the page** opens the shared page at that comment.
+
+**See what a goal needs, from the list.** In the Goals list, a small button on each goal opens a card with what it is waiting for: the newest feedback, the questions or the plan. The panel that opens beside the list is wider too.
+
+**You may also notice:**
+- **Shared outside the team** is now called **Shared links**.
+- A goal with feedback counts its waiting time from the day the feedback came.
+
+**Good to know:** once you have marked feedback as resolved, or shared a link with your team only, do not go back to 4.42.1 or older. That version cannot read the list of proposals and feedback, and puts it aside.
+
 ## 4.42.1 — 2026-12-28
 
 **Keep your computer awake only while it is plugged in.** Tick **Only while it is plugged in** in Settings → Keep awake to spare a laptop's battery. On battery the computer then falls asleep as usual, and its goals stop until it wakes. Plug it in again, and Goalyx keeps it awake within 15 seconds. The switch is off until you tick it, and the install assistant has it too.
