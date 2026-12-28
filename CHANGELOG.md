@@ -1,5 +1,11 @@
 # Goalyx releases
 
+## 4.42.1 — 2026-12-28
+
+**Keep your computer awake only while it is plugged in.** Tick **Only while it is plugged in** in Settings → Keep awake to spare a laptop's battery. On battery the computer then falls asleep as usual, and its goals stop until it wakes. Plug it in again, and Goalyx keeps it awake within 15 seconds. The switch is off until you tick it, and the install assistant has it too.
+
+**Good to know:** you can turn Keep awake off at any time, while goals are at work too. Choose **Never** and save.
+
 ## 4.42.0 — 2026-12-28
 
 **Goalyx keeps your computer awake while goals are at work.** A computer that falls asleep stops every goal on it, so you no longer have to change its sleep settings by hand. The screen still goes dark and locks as usual. When the last work is done, the computer may fall asleep again.
