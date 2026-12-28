@@ -1,5 +1,39 @@
 # Goalyx releases
 
+## 4.40.0 — 2026-12-28
+
+**New: MiniMax, OpenAI and BytePlus make your pictures and videos.**
+- **MiniMax.** Pictures with H3 Image, videos with H3. It takes a key of its international site; the key of a MiniMax plan works too.
+- **OpenAI.** Pictures with GPT Image 2.6, from OpenAI itself. A ChatGPT plan does not cover it. OpenAI no longer offers videos this way.
+- **BytePlus.** Pictures with Seedream and videos with Seedance, from ByteDance's cloud outside China. Each model has to be activated in the BytePlus console first, and Seedance asks for a balance of $30.
+- Connect them in **Settings → Tools & keys**, then choose one under **Settings → Skills** or on the New goal form. MiniMax and OpenAI use the key you may have saved there already.
+- All three are **on trial**: nobody has made a real file with them through Goalyx yet.
+
+**Changed: a saved key goes only where it is needed.**
+- The OpenAI, Gemini and MiniMax keys saved in Settings used to reach every coding session. Now only the work whose skills call these services gets them: pictures, videos, decks, and web pages with a voice-over.
+- **If a skill or plugin of your own reads one of these keys while it writes code,** it no longer finds the one saved in Settings. Put the key in the environment Goalyx starts with: every session still gets that one.
+
+**Fixed:**
+- **A picture that takes longer than six minutes is not lost any more.** Some platforms answer only when the picture is ready. The connection was cut after six minutes, so the picture was paid for and never arrived.
+- **A style sample comes from the platform that makes the goal's pictures.** It could be made by another one, so the look you approved was not the look you got.
+- What a session pays a service with a key of its own now stays in the goal's cost. It could be dropped when Goalyx had made another file for the same task.
+
+**新增：可以用 MiniMax、OpenAI 和 BytePlus 出图、做视频。**
+- **MiniMax。** 用 H3 Image 出图，用 H3 做视频。要用它国际站的密钥；MiniMax 套餐的密钥也可以。
+- **OpenAI。** 用 OpenAI 自己的 GPT Image 2.6 出图。ChatGPT 的套餐不包含它。OpenAI 已经不再这样提供视频。
+- **BytePlus。** 字节跳动的海外云，用 Seedream 出图，用 Seedance 做视频。每个模型要先在 BytePlus 控制台开通；要用 Seedance，账户里得有 30 美元余额。
+- 在**设置 → 工具与密钥**里连接，再到**设置 → 技能**或新建目标的表单里选。MiniMax 和 OpenAI 直接用你在那里已经存过的密钥。
+- 三个都还在**试用**：还没有人通过 Goalyx 用它们真正做出过文件。
+
+**改动：存下的密钥只交给用得到的地方。**
+- 以前，存在设置里的 OpenAI、Gemini 和 MiniMax 密钥会交给每一个编码会话。现在只有技能会调用这些服务的工作才拿得到：图片、视频、幻灯片，以及带配音的网页。
+- **如果你自己的技能或插件在写代码时要读这些密钥，**它现在读不到存在设置里的那一把。请把密钥放进启动 Goalyx 的环境里，那里的密钥每个会话仍然都拿得到。
+
+**修正：**
+- **一张图超过六分钟才做好，也不会丢了。** 有的平台要等图做好才回应，以前六分钟一到连接就断，钱付了，图却没收到。
+- **风格样图改由做这个目标图片的平台来出。** 以前可能是另一个平台做的，你点头的样子和最后拿到的就不一样。
+- 会话用自己的密钥付给服务的钱，现在会留在目标的花费里。以前同一个任务里 Goalyx 也做过文件时，这笔可能会漏掉。
+
 ## 4.39.1 — 2026-12-28
 
 **Goals spend less time on tests and merges.**
