@@ -1,5 +1,31 @@
 # Goalyx releases
 
+## 4.39.1 — 2026-12-28
+
+**Goals spend less time on tests and merges.**
+- **The whole test suite runs once, at the end.** A task now runs only the tests its change can break. The whole suite belongs to the goal: it runs when every task has landed, and may take 30 minutes instead of 5. Before, it could run again for every attempt of every task, and on a slow computer it often ran out of time.
+- **A merge with a conflict checks only what met.** It runs the checks of the task and of the one it collided with, and the goal's own except the whole suite. Before, it ran the checks of every task that had landed, which could take an hour. The others run once, at the goal's final review, and a failure there counts only when such a merge caused it.
+- **A long test or build that just passed is not run a second time.** When the worker's last Pre-check passed and nothing has changed since, Goalyx takes that result.
+
+A goal that is planned already keeps its checks as they are. The other two help it too.
+
+**Fixed:**
+- **A missing Yarn or pnpm is installed.** A project that needs one, on a computer without it, ended in "command not found", and none of its milestone recordings could start.
+- **One cause gets one fix task.** When several milestone recordings cannot start, there is usually one fault behind them all. Goalyx now makes one fix task for it and runs the others again afterwards. Before, each got a fix task of its own, and those then got in each other's way.
+- When the shell is zsh, a command that is missing is now recognised. Goalyx used to install the project's packages and run the check again for nothing.
+
+**等测试、等合并的时间变短了。**
+- **整套测试只在最后跑一次。** 每个任务现在只跑它的改动可能弄坏的测试。整套测试归整个目标：所有任务都落地后才跑，时限从 5 分钟改为 30 分钟。以前每个任务每试一次都可能再跑一遍，慢一点的电脑常常超时。
+- **合并有冲突时，只检查相关的部分。** 只跑这个任务的检查、和它撞上的那个任务的检查，以及目标自己的检查（整套测试除外）。以前会把所有已经落地的任务的检查都跑一遍，有时要一个小时。其余的在目标最终审查时跑一次，只有被这样的合并弄坏的才算不通过。
+- **刚通过的长测试、长构建不再跑第二遍。** Worker 最后一次 Pre-check 已经通过，之后又没有改过文件，就直接用那个结果。
+
+已经规划好的目标，检查保持原样；后两项对它也有效。
+
+**修正：**
+- **缺 Yarn 或 pnpm 会自动装好。** 以前项目要用、这台电脑上却没有时，只会得到“command not found”，里程碑的录制一个都启动不了。
+- **一个原因，只建一个修复任务。** 几个里程碑的录制都启动不了，背后多半是同一个问题。现在只为它建一个修复任务，修好后其他的自动重跑。以前每个都各建一个，还会互相冲突。
+- 命令行用 zsh 时，缺少的命令现在能认出来。以前会白装一次项目的包，再白跑一次检查。
+
 ## 4.39.0 — 2026-12-27
 
 **New: choose the model that makes your pictures and videos.**
