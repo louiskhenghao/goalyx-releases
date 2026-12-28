@@ -1,5 +1,95 @@
 # Goalyx releases
 
+## 4.43.1 — 2026-12-28
+
+**Faults put right, in every part of Goalyx.** More than 150 of them, found by reading all of Goalyx again. Nothing works differently from before.
+
+**Your work stays:**
+- A file a goal delivered stays when you skip or restart the step that wrote it again. It could be deleted.
+- What you add to a waiting step while the plan is adjusted is kept.
+- A goal you cancel stays cancelled, also while a Resume is still at work.
+- **Initialize git here** takes in all your files, or says which one it cannot read. It could make an empty first version.
+- Resolving a conflict by hand no longer damages a file that is not UTF-8, such as an older Chinese text file. Take one side, or resolve it in your own editor.
+- An imported goal comes in whole or not at all.
+- Setup never replaces a program you keep in `~/.local/bin`, such as your own pnpm.
+
+**Money and limits:**
+- A goal on Auto assignment keeps its dollar limit when its own agent is Antigravity, and shows what it has cost.
+- A video is paid for once, also when Goalyx restarts or your network drops while it is made.
+- A picture or video that costs more than the goal has left is not ordered.
+- A limit you typed that cannot be read is shown as a problem. It used to count as no limit.
+
+**Delivery and deploy:**
+- A pull request waits for checks that run outside GitHub too, such as CircleCI or Vercel.
+- A goal that had nothing to change ends well, with no empty pull request.
+- Long descriptions, branches with the same name as a tag, and clones of a single branch no longer stop a delivery.
+- Deliver, Resume and Start over take one press at a time.
+- A deploy takes git submodules along. A production deploy to Cloudflare Pages goes to the project's own production branch.
+
+**Preview and shared links:**
+- An app keeps its usual port after each step, also with Tailscale on.
+- One app that cannot start yet no longer stops the others.
+- A picture in Git LFS shows on the goal's page and in a shared link.
+- Who leaves your team loses an open shared page within a minute.
+
+**Pages:**
+- A goal that takes minutes to make no longer pulls you off the page you went to.
+- Code you edit shows what you type at once. Very big files open quickly, with the rest one press away.
+- A new goal started from a design, or carried on from another one, waits until that is read, and says so when it cannot be.
+- Pressing **Pause** twice pauses the goal once, and does not start it again.
+- In a long conversation, an answer being written no longer slows your typing.
+
+**Updates and connections:**
+- An update whose download is cut off, or whose link has run out, goes on from where it stopped.
+- Goalyx uses the proxy set in `HTTP_PROXY` for `https` addresses too.
+- The Discord bot connects again by itself when its old session is gone.
+- A design larger than 25 MB can be started from the Inbox. A layer Figma cannot draw is left out and named, and the rest comes in.
+- A team that renews after a month without a licence sees all its goals in the cloud again.
+
+**问题修复，Goalyx 的每个部分都有。** 我们把整个 Goalyx 重新读了几遍，修了 150 多个问题。用法和以前一样。
+
+**你的东西不会丢：**
+- 目标已经交付的文件，在你跳过或重做后来又写过它的那一步时，会留着。以前可能被删掉。
+- 计划调整的同时，你给还没开始的步骤补充的话会保留。
+- 你取消的目标就是取消了，哪怕“继续”还在处理中。
+- **在这里初始化 git** 会收进你的全部文件，收不进的会告诉你是哪一个。以前可能做出一个空的第一版。
+- 手动解决冲突时，不再弄坏不是 UTF-8 编码的文件，比如旧的中文文本。请选其中一边，或者用你自己的编辑器解决。
+- 导入的目标要么完整进来，要么完全不进来。
+- 安装向导不会替换你自己放在 `~/.local/bin` 里的程序，比如你的 pnpm。
+
+**费用和限额：**
+- 自动分配的目标，如果自己的 agent 是 Antigravity，也会守住金额限额，并显示花了多少。
+- 视频只付一次钱，制作途中 Goalyx 重启或断网也一样。
+- 图片或视频的价格超过目标剩下的钱，就不会下单。
+- 你填的限额如果读不懂，会标成问题。以前会当作没有限额。
+
+**交付和部署：**
+- PR 也会等 GitHub 以外的检查，比如 CircleCI 和 Vercel。
+- 没有东西要改的目标会正常结束，不会开一个空的 PR。
+- 描述太长、分支和标签同名、只克隆了一个分支，都不会再让交付失败。
+- 交付、继续和重新开始，一次只接受一次点击。
+- 部署会带上 git 子模块。发布到 Cloudflare Pages 正式环境时，用项目自己的正式分支。
+
+**预览和分享链接：**
+- 每一步完成后，应用仍用原来的端口，开着 Tailscale 也一样。
+- 有一个应用还不能启动时，不再影响其他应用。
+- 放在 Git LFS 里的图片，会显示在目标页和分享链接里。
+- 离开团队的人，一分钟内就看不到正开着的分享页面了。
+
+**页面：**
+- 有的目标要几分钟才能建好，建好后不再把你从正在看的页面拉走。
+- 编辑代码时，打的字马上显示。很大的文件也能很快打开，其余部分按一下就出来。
+- 从设计稿开始的，或者接着另一个目标做的新目标，会等内容读完再开始；读不到会告诉你。
+- 连按两下 **暂停**，目标只会暂停，不会又跑起来。
+- 对话很长时，正在写的回答不再拖慢你打字。
+
+**更新和连接：**
+- 更新下载断了，或者下载链接过期了，会从断开的地方接着下载。
+- `HTTP_PROXY` 里设的代理，也会用在 `https` 地址上。
+- Discord 机器人的旧会话失效后，会自己重新连上。
+- 大于 25 MB 的设计稿可以从待处理里开始。Figma 画不出的图层会略过并列出名字，其余照常进来。
+- 团队的许可证停了一个月以上，续费后，云端会重新显示全部目标。
+
 ## 4.43.0 — 2026-12-28
 
 **Share a link with your whole team.** Tick **Everyone in …** when you share a result or a plan for feedback. Your colleagues open the link with their own sign-in: you type no addresses, they need no passcode, and their comments carry their own names. People outside the team still get in with their e-mail address and a passcode.
