@@ -1,5 +1,18 @@
 # Goalyx releases
 
+## 4.42.0 — 2026-12-28
+
+**Goalyx keeps your computer awake while goals are at work.** A computer that falls asleep stops every goal on it, so you no longer have to change its sleep settings by hand. The screen still goes dark and locks as usual. When the last work is done, the computer may fall asleep again.
+
+**You choose how, in Settings → Keep awake.** While goals are at work (already chosen), always while Goalyx runs, or never. You can keep the screen on too. The install assistant asks the same on a new computer.
+
+**What needs you is a list.** On the Goals page, the big yellow cards are now rows, like the goals at work below them, each with a yellow hand and its button. The Developer view shows for each goal what it asks for, how long it has waited, its stage and tasks, and its cost and time. The Product view shows how long it has waited, its kind, its project and its tasks. Your team's Goals page has the same list.
+
+**Good to know:**
+- A laptop still falls asleep when you close its lid. Settings → Keep awake says what to do about that on your computer.
+- A laptop on battery is kept awake as well, so it runs down sooner. Choose **Never** if you do not want that.
+- Goalyx changes none of the system's own settings. When Goalyx quits, the computer sleeps as it did before.
+
 ## 4.41.0 — 2026-12-28
 
 **One look for both pages your client reviews.** The proposal and the finished result now share one design: a smaller top bar, a wider comment panel that folds away, and a button for light or dark.
