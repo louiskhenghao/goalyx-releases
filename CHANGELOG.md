@@ -1,5 +1,33 @@
 # Goalyx releases
 
+## 4.44.0 — 2026-12-29
+
+**Let a colleague start goals on your computer.** Under **Settings → Cloud → Trusted people**, add somebody from your team and choose what they may do. You can also set the most each person may spend in a month.
+
+- **Can start goals**: they start goals in new project folders and in the folders you open to them, and look after their own goals.
+- **Full control**: they look after every goal of the team on this computer, and the computer's settings too.
+- Your GitHub sign-in, Antigravity and your MCP servers stay closed to their goals until you open them. Nobody sees your goals under **Personal**.
+
+**Open an office computer to the whole team.** Tick **Whole team** on a Mac mini or a Linux desktop, and everyone in the team can start goals on it, from a phone too. It stays awake and updates itself when no goal is at work. You need no server.
+
+**Start goals from app.goalyx.ai.** **New goal** is now on the Inbox and Goals pages there. It first asks which computer does the work: yours, one that is open to you, or the team's cloud computer.
+
+**Approve commands for your own goals.** On a computer that trusts you, make a passkey under **Team → Computers → Passkeys**. Its owner approves the passkey once. From then on you answer for your own goals.
+
+**Send a goal to a colleague's computer.** A goal at work on your computer can go on at one that is open to you, and come back later.
+
+**Hand a computer to somebody else.** **Team → Computers → Hand over…** gives it to a colleague, with its goals and settings. When the owner of a computer that is open to the whole team leaves the team, it passes to the team's owner by itself.
+
+**You may also notice:**
+- The **Cloud computer** add-on is now called **Team computer**. It covers cloud computers and every computer that is open to others. Each computer counts once.
+- When two people in a team have the same name, lists show their email addresses too.
+- On somebody else's computer, the menus and buttons show only what you may use there.
+
+**Good to know:**
+- Trusted people need a team licence with the **Team computer** add-on, and this version on the computer you open.
+- A goal's code runs as the person that computer is signed in as. Add only people you would let sit at the computer. For a computer that several people use, make a user account and a GitHub account that reach only what the team needs.
+- An AI subscription belongs to one person. Read its provider's terms before you let others use it. An API key is meant for this.
+
 ## 4.43.1 — 2026-12-28
 
 **Faults put right, in every part of Goalyx.** More than 150 of them, found by reading all of Goalyx again. Nothing works differently from before.
