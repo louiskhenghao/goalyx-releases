@@ -1,5 +1,26 @@
 # Goalyx releases
 
+## 4.45.0 — 2026-12-29
+
+**Turn a meeting into goals.** Press **Import a meeting** in the box you start a goal from, and paste what was said or choose the file your meeting tool saved (TXT, MD, VTT, SRT, DOCX or PDF). The summary such a tool writes works too, though a transcript holds more. Goalyx lists the work it finds: something new, something to add, something to mend. What was agreed is ticked already, what was only mentioned is not, and every item shows the lines it comes from. Change the list as you like, press **Start**, and each item becomes a goal. What was decided in the meeting is in the plan already and is not asked again.
+
+**The next meeting carries on from the last one.** When an item is about a goal in the same project, no second goal is made. It becomes a change to the plan that waits for your yes, one more step of the work, or a goal that carries on from a finished one.
+
+**Few get to read what people said.** You can open a meeting, and so can whoever you gave full control of your computer. Beside you, only the AI that finds the work and the AI that writes the plan read it. Your other colleagues see the goals and what was decided. Delete the words, or the whole meeting, whenever you like; the goals stay.
+
+It comes with every licence. How it works: **Help → Turn a meeting into goals**.
+
+**You may also notice:**
+- When a change to a plan is ready, it stands at the top of **Decisions**, above the notes it was made for.
+- A new project's folder is named after the goal's title when it has one.
+- The review at the end of a goal knows about the steps you added while it was at work.
+- The AI that changes a plan for a client's feedback has no way to send anything out any more, with every coding agent.
+- A goal that a colleague sends to your computer opens its own logs and files there, and no others.
+- In a narrow window, the names in the Business view's top bar no longer cover each other.
+- When the app a goal builds stops as soon as it starts, the self-check says why.
+
+**Good to know:** we have not tried it with a real client's meeting yet, nor with Antigravity. Connecting Granola, Fireflies and Lark comes next.
+
 ## 4.44.0 — 2026-12-29
 
 **Let a colleague start goals on your computer.** Under **Settings → Cloud → Trusted people**, add somebody from your team and choose what they may do. You can also set the most each person may spend in a month.
