@@ -1,5 +1,30 @@
 # Goalyx releases
 
+## 4.46.0 — 2026-12-30
+
+**Pick a meeting where it was written down.** If Granola, Fireflies or Lark (飞书) writes down your meetings, you need no file any more. In **Import a meeting**, press the tool's name, connect it once, and from then on pick the meeting from its list. Granola and Fireflies take a key you make there. Lark takes a sign-in in your browser. From there it goes on as before: Goalyx lists the work in the meeting, you tick, and each item becomes a goal.
+
+**Goalyx reads the one you pick, and nothing else.** It never looks at your account by itself and changes nothing there. The key or the sign-in stays on your computer. Only you see the list: somebody you gave full control opens the meetings you brought in, but does not see what else is in your account. On a team's cloud computer, all its administrators can pick from what one of them connected.
+
+**In several teams, connect the tool in each.** Every team has a connection of its own, and so has **Personal**. When your computer leaves a team, or goes to a colleague in one, Goalyx forgets that team's connection. It then forgets the one under **Personal** too, and also when the computer joins a team: connect the tool there once more.
+
+It comes with every licence. How it works: **Help → Turn a meeting into goals**.
+
+**On a meeting's page:**
+- Once you have started something from the list, Goalyx ticks nothing there by itself any more. What you left out stays out.
+- When the list was changed in another window, nothing starts before you have seen it as it is now.
+- **Merge…** keeps the first item's folder or goal. For **It changes a goal…** you can also choose a goal that is in no project.
+- The windows for editing and splitting ask before they close over something you typed.
+
+**You may also notice:**
+- When you are in several teams, the import window says which one the meeting goes to, and what you pasted stays when you switch.
+- The meetings of a team your computer has left are always there under **Personal**.
+- In a chat saved by Zoom, each message now stands with the person who wrote it.
+- A note you add to a plan at the very moment it is approved is no longer lost.
+- When something fails while you use Goalyx on the web, the page says why, and no longer only that the cloud could not be reached.
+
+**Good to know:** the three connections were built from the tools' own descriptions, and nobody has tried them with a real account yet. If one does not work, save the meeting as a file, import that, and tell us. Granola gives keys on its Business and Enterprise plans only. Your company may want an administrator to agree before you connect Lark.
+
 ## 4.45.0 — 2026-12-29
 
 **Turn a meeting into goals.** Press **Import a meeting** in the box you start a goal from, and paste what was said or choose the file your meeting tool saved (TXT, MD, VTT, SRT, DOCX or PDF). The summary such a tool writes works too, though a transcript holds more. Goalyx lists the work it finds: something new, something to add, something to mend. What was agreed is ticked already, what was only mentioned is not, and every item shows the lines it comes from. Change the list as you like, press **Start**, and each item becomes a goal. What was decided in the meeting is in the plan already and is not asked again.
