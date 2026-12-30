@@ -1,5 +1,27 @@
 # Goalyx releases
 
+## 4.47.0 — 2026-12-30
+
+**Clients can answer you right on the proposal.** What you need from them, a menu with prices for example, now has a box of its own beside the text. They answer in words, photos or files, up to 10 files an answer. You see the answers in the feedback list, open the photos large, and when you take one into the plan, its files become attachments of the goal.
+
+**A proposal is easier to read.** Each part of the panel has its own colour: blue for what you need from the client, yellow for comments, violet for their overall opinion.
+
+**Far fewer notifications.** They come in six kinds now, and you choose each one for yourself and for your team's group:
+- **Milestones** are a kind of their own and start switched off. When a goal stops at a milestone and waits for you, you are still told under **Needs you**.
+- **Delivery** is split into its result and its steps. The steps start switched off.
+- A milestone and a delivery are each told once, not several times.
+
+**More of the page on a phone held sideways.** The bars at the top of a goal are much thinner. What stood on several lines there is now one line that you slide with a finger, and the message box is one line until you write.
+
+**A new look for the page of a meeting.** What was agreed, what was only mentioned, what people do themselves and what is still open are four panels, each in its own colour.
+
+**Also fixed**
+- The bar for approving a plan no longer squeezes its words into one narrow column, and the round chat button no longer covers its buttons.
+- A preview no longer takes a port that a database or another program is using.
+- Checks that start an app for a moment no longer slow a Mac down over time.
+- A Mac that is given the code of a team computer in the wrong place now tells you which code to use.
+- A meeting brought in from Lark no longer begins with its day and keywords, as if somebody had said them.
+
 ## 4.46.1 — 2026-12-30
 
 **Faults put right, in every part of Goalyx.** About 100 of them, found by reading all of Goalyx twice more. One thing works differently: see **Good to know** below.
