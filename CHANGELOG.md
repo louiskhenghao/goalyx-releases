@@ -1,5 +1,97 @@
 # Goalyx releases
 
+## 4.46.1 — 2026-12-30
+
+**Faults put right, in every part of Goalyx.** About 100 of them, found by reading all of Goalyx twice more. One thing works differently: see **Good to know** below.
+
+**Your goals:**
+- **Pause** also works while a usage limit is reached. The goal could stay on "pausing" until the limit ended.
+- A power cut no longer blocks a goal. What git left behind made every new try fail, and each try cost money.
+- When **Restart** or **Skip** is cut off in the middle, by a restart of Goalyx for example, the goal still goes on.
+- Every goal has a requirements document (PRD) of its own. Two goals with Chinese titles could end up in the same one.
+- A scheduled run that is cut off as it starts stays one goal. It could start twice.
+- Two diagrams or two decks in one goal no longer overwrite each other's pictures.
+- A harmless command is no longer refused as a deploy, such as copying a folder called `areas`.
+- An app that answers with an error page is no longer shown to the reviewer as the result. It also gets the values you entered for its preview.
+
+**Sending a goal to another computer:**
+- When the connection or Goalyx stops at the wrong moment, the goal no longer ends up on both computers, or on neither.
+- The copy of the repository that came along is deleted with the goal. It stays when something in it is yours.
+- Before you send a goal, the page says that changes you made by hand and did not commit stay behind.
+
+**Money and limits:**
+- What pictures, videos and template drafts cost counts for each person's monthly limit.
+- **Reports** count a step that ran as a goal of its own once, not twice.
+- A licence shows the same last day on every page.
+- When a usage limit is reached, Goalyx says which day it ends. An API key without credit says so too.
+
+**Pages:**
+- When something is refused, the reason stands beside the button you pressed, on a phone too. It was often far below, out of sight.
+- On a colleague's computer you no longer see buttons that it refuses you.
+- Opening **New goal**, **Goals** or the **Inbox** on app.goalyx.ai no longer asks for your passkey.
+- The list of goals opens faster on a slow connection.
+
+**Updates and connections:**
+- An update waits until a deploy or an install has ended, and says what it waits for.
+- The install script no longer moves a busy Goalyx to another port.
+- The Mac app opens on a full disk too.
+- What you write under a photo in Telegram is read.
+- Codex can fill in a template.
+
+**The cloud:**
+- Somebody who is removed from a team can no longer finish a request they had begun.
+- One team's busy computer, or a stranger's wrong passwords, no longer slow down everybody else.
+
+**Good to know:**
+- A goal you start from the command line, a chat or a schedule in a folder inside a repository now works in the whole repository, as it does from the page. A project that was listed by such a folder goes on under the whole repository. Enter the values for its preview once more.
+- An AI app that you connect to app.goalyx.ai and that nobody allows within a day has to be connected again.
+- To send goals between two computers, update both.
+
+**问题修复，Goalyx 的每个部分都有。** 我们又把整个 Goalyx 读了两遍，修了约 100 个问题。只有一处用法不同，见下面的**请留意**。
+
+**你的目标：**
+- 到了用量上限时，**暂停**也会生效。以前目标可能一直停在“正在暂停”，直到上限解除。
+- 停电后，目标不再卡住。git 留下的锁会让每次重试都失败，而每次都要花钱。
+- **重做**或**跳过**做到一半被打断，比如 Goalyx 重启了，目标也会接着走。
+- 每个目标都有自己的需求文档（PRD）。以前两个中文标题的目标可能写进同一份。
+- 定时运行刚开始就被打断，也只会是一个目标。以前可能开始两次。
+- 同一个目标里的两张图表或两份幻灯片，不再互相覆盖图片。
+- 无害的命令不再被当成部署拦下，比如复制一个叫 `areas` 的文件夹。
+- 应用返回错误页时，不再当作成果交给审查。它也会拿到你为预览填的值。
+
+**把目标送到另一台电脑：**
+- 中途断网，或者 Goalyx 停了，目标不再同时留在两台电脑上，也不会两边都没有。
+- 跟着目标过去的仓库副本，会和目标一起删除。里面有你自己的东西时会留下。
+- 送走之前，页面会告诉你：你手动改了但没有提交的内容会留在原来的电脑上。
+
+**费用和限额：**
+- 图片、视频和起草模版的费用，都算进每个人的每月限额。
+- 作为单独目标去做的步骤，**报告**里只算一次，不再算两次。
+- 许可证的最后一天，在每个页面上都一样。
+- 到了用量上限时，会告诉你哪天解除。API key 没有余额了，也会直接说明。
+
+**页面：**
+- 操作被拒绝时，原因就在你按的按钮旁边，手机上也一样。以前常常在很下面，看不到。
+- 在同事的电脑上，不再显示你按了也会被拒绝的按钮。
+- 在 app.goalyx.ai 打开新目标、目标列表或待处理，不再要求通行密钥。
+- 网络慢时，目标列表打开得更快。
+
+**更新和连接：**
+- 更新会等部署或安装做完，并告诉你在等什么。
+- 电脑很忙时，安装脚本不再把 Goalyx 换到别的端口。
+- 磁盘满了，Mac 应用也能打开。
+- 在 Telegram 里，写在照片下面的话也会被读到。
+- Codex 也能填写模版。
+
+**云端：**
+- 被移出团队的人，已经发出一半的操作也不会再生效。
+- 一个团队的电脑很忙，或者有人不断输错密码，都不再拖慢其他人。
+
+**请留意：**
+- 从命令行、聊天或定时运行里，在仓库的子文件夹开始的目标，现在会用整个仓库，和在页面上开始的一样。以前按子文件夹列出的项目，会归到整个仓库下面。预览用的值请再填一次。
+- 连接到 app.goalyx.ai 的 AI 应用，如果一天内没有人允许，需要重新连接。
+- 要在两台电脑之间送目标，请把两台都更新。
+
 ## 4.46.0 — 2026-12-30
 
 **Pick a meeting where it was written down.** If Granola, Fireflies or Lark (飞书) writes down your meetings, you need no file any more. In **Import a meeting**, press the tool's name, connect it once, and from then on pick the meeting from its list. Granola and Fireflies take a key you make there. Lark takes a sign-in in your browser. From there it goes on as before: Goalyx lists the work in the meeting, you tick, and each item becomes a goal.
