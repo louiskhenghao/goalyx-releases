@@ -1,5 +1,17 @@
 # Goalyx releases
 
+## 4.48.0 — 2026-12-30
+
+**Your team can talk among themselves on a shared page.** What you or a colleague write on a proposal, or on a shared result, is now internal: the client sees nothing of it, not even that it is there. To answer the client, turn on the switch at that one comment. They read it in your team's name.
+
+**See the page as the client does.** A button in the bar puts everything internal away, for when you share your screen in a meeting.
+
+**Every piece of feedback says who wrote it.** It begins with a name or an email address, and with **Team** or **Client**, on the page and in Goalyx.
+
+**What you write on your own result is no longer lost under Handled.** Feedback from you and your colleagues now arrives as new, as a client's does, so you can hand it over for a change. You are not notified of what you wrote yourself.
+
+Comments written before this update stay as visible as they were. The client now reads all of your team's comments in the team's name.
+
 ## 4.47.0 — 2026-12-30
 
 **Clients can answer you right on the proposal.** What you need from them, a menu with prices for example, now has a box of its own beside the text. They answer in words, photos or files, up to 10 files an answer. You see the answers in the feedback list, open the photos large, and when you take one into the plan, its files become attachments of the goal.
