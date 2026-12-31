@@ -1,5 +1,48 @@
 # Goalyx releases
 
+## 4.49.0 — 2026-12-31
+
+**Tell the AI something while it works.** The page of a step at work has a box under what the AI is doing. The AI reads your words after what it is doing now, and nothing is stopped for them. When it cannot wait, **Stop it, and tell it now** lets it go on at once with what you said.
+
+**Point at a part of a slide, a picture, a film or a report.** A result that is files has **Point at a part** now, as a web page does: click a spot or drag over an area, and say what should change. In a film, the second you are at goes along.
+
+**A film's preview is the film.** **Open the preview** shows the finished film. The HyperFrames editor has a button of its own, **Open the editor**.
+
+**See and change a preview at app.goalyx.ai.** A goal's preview shows in the web page itself, and you can point at a part of it there, on a phone too. With Full control of a computer you can start the preview of every goal on it.
+
+**A client can agree with a proposal.** At its foot they press **I agree with this version**. It is a record only: nothing starts until you approve the plan, which says who agreed and whether it has changed since.
+
+**Your logo on what your clients open.** The team's owner puts it on the Team page. It stands on proposals and shared results in place of the team's name.
+
+**A proposal as a PDF.** Your client presses **Save as PDF** on the page, and you press **Download** on the proposal's card.
+
+**A project can give its goals instructions and files.** How the words should sound, the currency, the logo: say it once under **⋯ → Instructions and files**, and every goal started in the project from then on has it. What you say to a goal itself comes first.
+
+**Choosing an existing folder begins where your projects are.** The window opens at your New projects folder. A folder that macOS keeps closed to Goalyx says so, and where to allow it.
+
+**We went through the whole of Goalyx and mended what we found.** The most important:
+
+- **Your work.** Publishing an older goal to production no longer takes newer work offline: the project goes online as it stands now, and the window says so before you press. Taking one side of a conflict, a clean-up after a merge, a commit in a submodule, a full disk or a computer that goes off in the middle no longer lose work.
+- **Private files.** No hidden file of a project, such as `.env`, opens through a shared link, a preview link or app.goalyx.ai, and no PHP page shows its source. A deploy to your own server keeps secret values beside the project's folder, not in it.
+- **Memory** keeps only what you said yourself, not what the AI suggested, a colleague answered or somebody said in a meeting.
+- **Nothing runs on unseen.** Stopping a goal ends all of its sessions, also one that still waits for its turn, and what a crash left at work ends at the next start. Resume no longer pays twice for work that was done already.
+- **Guards.** More commands that publish something or change what is online wait for your approval, and dry runs go through. A session whose guard did not start is stopped.
+- **Accounts.** An account you added goes to its own service, also when your Claude Code or Codex settings name another provider.
+- **Previews.** More kinds of projects open: a page and its API started by one command, Laravel with Vite, apps on https, and apps that choose their own port.
+- **Git, networks, app.goalyx.ai.** Submodules, empty repositories, a default branch that changed and a file renamed only in its letter case are handled. Downloads and installs go through your company's proxy. The web app stays fast with thousands of goals, and a mail that was refused is tried again.
+
+**You may notice:**
+- A colleague who opens a page shared with your team presses the sign-in button again after a day.
+- A goal that stood still after a Cancel goes on by itself after this update, within its budget.
+- Publishing a plain website leaves out files that only a server runs, such as PHP, and the window names them.
+- In a company that lets Claude Code run only its own hooks, sessions that need the guard stop at their start and say why.
+
+**Good to know:**
+- Did you deploy to a server of your own before? The images built there may still hold your secret values. Run `docker image prune` on it.
+- What Memory took for your words before this version stays until you remove it.
+
+**Fixed.** An open page kept showing the old picture, film or report after a change. A website's preview could come back without its server, or on its first page, after a change. A page with an API beside it loaded again from the start after every small change. **Show in Finder**, pressed on a phone or another computer, now says where the folder opened. The heads of a task and of the task list no longer take most of a phone or a low window.
+
 ## 4.48.0 — 2026-12-30
 
 **Your team can talk among themselves on a shared page.** What you or a colleague write on a proposal, or on a shared result, is now internal: the client sees nothing of it, not even that it is there. To answer the client, turn on the switch at that one comment. They read it in your team's name.
