@@ -1,5 +1,30 @@
 # Goalyx releases
 
+## 4.49.1 — 2027-01-01
+
+**What you answer counts to the end.** A goal stops and asks, and you write "leave the prices out" with **Retry with hint**, or answer what a step asked for. The final review and the test at the end are told so now. Before, they could fail the result for what the plan had said, and a fix step put the prices back. A check that runs a command still goes by the command: drop it on the card when it no longer applies.
+
+**One final review begins at most eight fix steps.** It had no limit, and each step costs money. The review's notes name the rest. The next review looks at those points again, and asks you about what still fails.
+
+**More commands wait for your approval.** Publishing with Azure, Google Cloud Storage, Heroku, AWS Elastic Beanstalk, Surge, Mercurial or Subversion, `npm unpublish`, copying files to another computer with `scp` or `rsync`, and work done on one over `ssh`. A look at a server, such as reading a log, goes through. So do searches and commit messages that only name such a command.
+
+**Easier to follow.** A goal that moved to another computer says it was transferred, not paused. While a change you asked for is being checked, the goal says so and for how long. The **Tasks** tab shows what was asked for since first. A file that a session looked at outside the goal's folders opens from its log.
+
+**We went through the whole of Goalyx twice more and mended what we found.** The most important:
+
+- **Work that could be lost.** What a session saved on a git branch of its own comes back into the result. A file with git's conflict marks in it is never taken for finished. A session can no longer take changes you put aside with `git stash`.
+- **Goals that stood still.** Finished work lands in projects with slow git hooks or a partial checkout. A commit that a hook or a signing key refuses asks you after ten minutes. A busy provider no longer uses up a step's tries within seconds.
+- **Time and money.** The hours your computer slept no longer count as a goal's working time. A goal approved from the terminal has its limits. A monthly cap below what was already spent holds. A cost with sessions missing says so.
+- **Once is once.** Start pressed again after the connection broke makes no second goal. A button pressed just as the computer fell asleep is not carried out days later. Questions answered in two windows say which answers were not sent.
+- **Private.** More secrets in logs are blanked, in Chinese sentences too. An empty `GOALYX_HOST` no longer opens Goalyx to every network. Somebody removed from a team cannot open its clients' pages.
+- **Files you and your clients give.** Word and Excel files of a client are read before the plan changes. Zips with Chinese names keep them. A photo, a locked zip or a file that cannot be read says so.
+- **Checks and previews** find the tools your own terminal finds. A Python server keeps its usual port. What an app's users uploaded stays when Goalyx tidies up.
+- **Pages.** A bad connection gives a plain message, not a broken page. Goalyx stays quick while a coding agent prints hundreds of thousands of lines.
+- **On a team's computer,** Goalyx no longer stands still when a colleague with full control opens **Ports** while an app such as Dropbox runs there.
+- **On Linux,** films pass their loudness check with ffmpeg 5.
+
+**You may notice:** work that a session leaves inside a git submodule still does not arrive in the result. The goal's activity says so now.
+
 ## 4.49.0 — 2026-12-31
 
 **Tell the AI something while it works.** The page of a step at work has a box under what the AI is doing. The AI reads your words after what it is doing now, and nothing is stopped for them. When it cannot wait, **Stop it, and tell it now** lets it go on at once with what you said.
